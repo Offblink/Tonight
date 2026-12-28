@@ -1,0 +1,7 @@
+build/
+build-*/
+/dist/
+*.user
+*.log
+*.tmp
+.qt/

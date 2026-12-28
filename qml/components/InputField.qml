@@ -1,0 +1,83 @@
+import QtQuick
+import Tender
+
+Rectangle {
+    id: root
+    property alias text: input.text
+    property string placeholderText: ""
+    property int echoMode: TextInput.Normal
+    property int maxLength: 128
+    property bool inputFocus: input.activeFocus
+    signal accepted()
+    signal tabPressed()
+    signal edited(string value)
+
+    function forceFocus() {
+        input.forceActiveFocus()
+    }
+    function clear() {
+        input.text = ""
+    }
+
+    implicitHeight: 48
+    radius: Expressive.shapeLg
+    color: fieldHover.hovered
+        ? Expressive.surfaceContainerHighest
+        : Expressive.surfaceContainerHighLight
+    border.width: input.activeFocus ? 1.5 : (fieldHover.hovered ? 1 : 0)
+    border.color: input.activeFocus
+        ? TenderTheme.accentColor
+        : Expressive.withAlpha(TenderTheme.accentColor, 0.55)
+
+    Behavior on color {
+        ColorAnimation { duration: TenderTheme.reducedMotion ? 1 : Expressive.motionExpressiveFastEffects }
+    }
+    Behavior on border.color {
+        ColorAnimation { duration: TenderTheme.reducedMotion ? 1 : Expressive.motionExpressiveFastEffects }
+    }
+
+    HoverHandler {
+        id: fieldHover
+        cursorShape: Qt.IBeamCursor
+    }
+
+    MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.LeftButton
+        cursorShape: Qt.IBeamCursor
+        onClicked: input.forceActiveFocus()
+    }
+
+    TextInput {
+        id: input
+        anchors.fill: parent
+        anchors.leftMargin: 16
+        anchors.rightMargin: 16
+        verticalAlignment: TextInput.AlignVCenter
+        color: Expressive.contentLight
+        selectionColor: TenderTheme.accentColor
+        selectedTextColor: TenderTheme.accentInk
+        font.family: Expressive.fontFamily
+        font.pixelSize: Expressive.type.body.size
+        echoMode: root.echoMode
+        maximumLength: root.maxLength
+        passwordCharacter: "●"
+        clip: true
+        onAccepted: root.accepted()
+        onTextEdited: root.edited(text)
+        Keys.onTabPressed: (event) => {
+            root.tabPressed()
+            event.accepted = true
+        }
+    }
+
+    TenderText {
+        role: "body"
+        visible: input.text.length === 0
+        anchors.left: parent.left
+        anchors.leftMargin: 16
+        anchors.verticalCenter: parent.verticalCenter
+        text: root.placeholderText
+        color: Expressive.contentVariantLight
+    }
+}
