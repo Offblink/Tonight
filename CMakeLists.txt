@@ -30,3 +30,21 @@ qt_add_qml_module(Tonight
     VERSION 1.0
     QML_FILES ${QML_FILES}
 )
+
+# Make build/Release/Tonight.exe runnable directly (double-click) by deploying
+# the Qt runtime + QML modules next to the executable.
+if(WIN32)
+    get_filename_component(_tonight_qt_root "${Qt6_DIR}/../../.." ABSOLUTE)
+    find_program(WINDEPLOYQT_EXECUTABLE NAMES windeployqt
+        HINTS "${_tonight_qt_root}/bin")
+    if(WINDEPLOYQT_EXECUTABLE)
+        add_custom_command(TARGET Tonight POST_BUILD
+            COMMAND "${WINDEPLOYQT_EXECUTABLE}" --release --no-translations
+                    --no-system-d3d-compiler --qmldir "${CMAKE_CURRENT_SOURCE_DIR}/qml"
+                    "$<TARGET_FILE:Tonight>"
+            COMMENT "Deploying Qt runtime for Tonight"
+            VERBATIM)
+    else()
+        message(WARNING "windeployqt not found; run it manually so Tonight.exe can start outside Qt PATH")
+    endif()
+endif()

@@ -17,10 +17,14 @@ cmake -S . -B build -G "Visual Studio 17 2022" -A x64 `
   -DCMAKE_PREFIX_PATH=C:/Qt/6.8.3/msvc2022_64
 cmake --build build --config Release --parallel 8
 
-# 运行组件画廊（运行时需 Qt bin 在 PATH 中）
-$env:PATH = "C:\Qt\6.8.3\msvc2022_64\bin;$env:PATH"
+# 构建后会自动调用 windeployqt 把 Qt 运行时与 QML 模块部署到 build\Release，
+# 直接双击或运行即可
 .\build\Release\Tonight.exe
 ```
+
+> 若构建输出出现 `windeployqt not found` 警告，手动部署一次：
+> `C:\Qt\6.8.3\msvc2022_64\bin\windeployqt.exe --release --qmldir qml build\Release\Tonight.exe`
+> （缺 Qt6*.dll 时 exe 会以 `0xC0000135` 秒退）。
 
 命令行选项：
 
