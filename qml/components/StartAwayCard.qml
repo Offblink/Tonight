@@ -8,18 +8,35 @@ Rectangle {
     readonly property bool hovered: awayCardMouse.containsMouse
         && dragRoot.dragId === ""
     readonly property var recent: {
+        var list = Away.sessions || []
+        var sorted = []
+        for (var i = 0; i < list.length; ++i)
+            sorted.push(list[i])
+        sorted.sort(function(a, b) {
+            var ta = String(a.updatedAt || a.createdAt || "")
+            var tb = String(b.updatedAt || b.createdAt || "")
+            if (ta < tb)
+                return 1
+            if (ta > tb)
+                return -1
+            return 0
+        })
         var out = []
-        var list = Away.exchanges || []
-        for (var i = 0; i < list.length && out.length < 3; ++i) {
-            var e = list[i]
-            if (e.summary && e.summary.length > 0 && e.status !== "open")
-                out.push(e)
+        for (var j = 0; j < sorted.length && out.length < 3; ++j) {
+            if (sorted[j].lastText && sorted[j].lastText.length > 0)
+                out.push(sorted[j])
         }
         return out
     }
     readonly property real naturalWidth: Math.max(272, Math.min(340,
         Math.max(awayTitle.implicitWidth, awaySubtitle.implicitWidth,
-                 awayRecentLabel.implicitWidth, 180) + 40))
+                 awayRecentLabel.implicitWidth, awayEmptyHint.implicitWidth, 180) + 40))
+
+    function previewText(md) {
+        if (!md || md.length === 0)
+            return ""
+        return Away.renderMarkdownPreview(String(md))
+    }
     x: dragRoot.dragId === "away"
         ? dragRoot.dragX("away")
         : dragRoot.visualSlotX("away")
@@ -153,7 +170,22 @@ Rectangle {
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             preventStealing: true
-            onClicked: App.openPage("settings")
+            onClicked: {
+                App.settingsSection = "away"
+                App.openPage("settings")
+            }
+        }
+
+        TenderText {
+            role: "caption"
+            id: awayEmptyHint
+            anchors.top: awaySubtitle.bottom
+            anchors.topMargin: 10
+            width: parent.width
+            visible: awayCard.recent.length === 0
+            elide: Text.ElideRight
+            text: "还没有对话 · 点击开始聊天"
+            color: Expressive.withAlpha(Expressive.content, 0.6)
         }
 
         TenderText {
@@ -202,14 +234,14 @@ Rectangle {
                         anchors.leftMargin: 8
                         anchors.top: parent.top
                         anchors.topMargin: 4
-                        text: modelData.role === "requester" ? "→" : "←"
-                        color: modelData.status === "closed"
-                               ? Expressive.primaryLight
-                               : Expressive.error
+                        text: modelData.lastSender === "me"
+                              ? (modelData.lastVia === "courier" ? "我·信使" : "我")
+                              : (modelData.lastVia === "courier" ? "对方信使" : "对方")
+                        color: Expressive.primaryLight
                     }
 
                     Rectangle {
-                        visible: index === 0 && Away.unread > 0
+                        visible: Number(modelData.unreadCount || 0) > 0
                         anchors.left: awayRoleIcon.right
                         anchors.leftMargin: 3
                         anchors.top: parent.top
@@ -217,21 +249,20 @@ Rectangle {
                         width: 6
                         height: 6
                         radius: 3
-                        color: Expressive.primaryLight
+                        color: Expressive.error
                     }
 
                     TenderText {
                         role: "caption"
                         anchors.left: awayRoleIcon.right
-                        anchors.leftMargin: (index === 0 && Away.unread > 0) ? 14 : 6
+                        anchors.leftMargin: Number(modelData.unreadCount || 0) > 0 ? 14 : 6
                         anchors.right: awayTimeText.left
                         anchors.rightMargin: 6
                         anchors.top: parent.top
                         anchors.topMargin: 3
                         elide: Text.ElideRight
-                        text: (modelData.peerName && modelData.peerName.length > 0
-                               ? modelData.peerName : modelData.peerDeviceId)
-                              + (modelData.role === "requester" ? " · 我请求" : " · 请求我")
+                        text: modelData.peerName && modelData.peerName.length > 0
+                              ? modelData.peerName : modelData.peerDeviceId
                         color: Expressive.withAlpha(Expressive.content, 0.75)
                     }
 
@@ -242,12 +273,11 @@ Rectangle {
                         anchors.rightMargin: 8
                         anchors.top: parent.top
                         anchors.topMargin: 3
-                        text: host.formatAwayTime(modelData.closedAt)
+                        text: host.formatAwayTime(modelData.lastAt)
                         color: Expressive.withAlpha(Expressive.content, 0.55)
                     }
 
-                    TenderText {
-                        role: "caption"
+                    Text {
                         anchors.left: awayRoleIcon.right
                         anchors.leftMargin: 6
                         anchors.right: parent.right
@@ -255,33 +285,16 @@ Rectangle {
                         anchors.top: parent.top
                         anchors.topMargin: 20
                         elide: Text.ElideRight
-                        text: modelData.summary
+                        wrapMode: Text.NoWrap
+                        maximumLineCount: 1
+                        text: awayCard.previewText(modelData.lastText)
                         color: Expressive.content
+                        font.family: Expressive.fontFamily
+                        font.pixelSize: Expressive.type.caption.size
+                        font.weight: Expressive.type.caption.weight
                     }
                 }
             }
-        }
-
-        TenderText {
-            role: "caption"
-            id: awayEmptyText
-            visible: awayCard.recent.length === 0
-            anchors.top: awaySubtitle.bottom
-            anchors.topMargin: 14
-            width: parent.width
-            wrapMode: Text.Wrap
-            text: Away.error.length > 0 && !Away.busy
-                  ? Away.error
-                  : (!Away.apiConfigured
-                     ? "在设置中填写 API 地址、模型和 API Key 后即可启用。"
-                     : ((Away.trustedPeers || []).length === 0
-                        ? "需要先在「附近传输」配对并信任至少一台设备。"
-                        : (Away.enabled
-                           ? "已开启，等待已信任设备发来请求。处理过程和总结会显示在这里。"
-                           : "已关闭。开启后，已信任设备可请求本机文件操作。")))
-            color: (Away.error.length > 0 && !Away.busy)
-                   ? Expressive.error
-                   : Expressive.withAlpha(Expressive.content, 0.72)
         }
     }
 }

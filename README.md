@@ -1,12 +1,16 @@
 # Tonight
 
-**Tender is tonight.** Tender 的 QML 组件库与设计系统 —— M3 Expressive tokens、主题单例、交互层、手绘 glyph、窗口动效原语，以及 81 个可复用 QML 组件。
+**Tender is tonight.** Tender 的 QML 组件库与设计系统 —— M3 Expressive tokens、主题单例、交互层、手绘 glyph、窗口动效原语，以及 84 个可复用 QML 组件。另附一套零构建的 **Web / WebView 端口**（`web/`：HTML / CSS / JS，直接双击或拷进 WebView）。
 
-全部代码是纯 Qt 6 / QML（无 QtQuick.Controls 依赖），既能独立运行 `Gallery` 组件画廊，也直接作为 [Tender](https://github.com/Offblink/Tender) 的 UI 组件库使用。
+QML 部分是纯 Qt 6 / QML（无 QtQuick.Controls 依赖），既能独立运行 `Gallery` 组件画廊，也直接作为 [Tender](https://github.com/Offblink/Tender) 的 UI 组件库使用。
 
-| Dark | Light |
+| QML Dark | QML Light |
 | :---: | :---: |
 | ![Gallery · Dark](docs/screenshots/gallery-dark.png) | ![Gallery · Light](docs/screenshots/gallery-light.png) |
+
+| Web Dark | Web Light |
+| :---: | :---: |
+| ![Web Gallery · Dark](docs/screenshots/web-gallery-dark.png) | ![Web Gallery · Light](docs/screenshots/web-gallery-light.png) |
 
 ## 快速开始
 
@@ -35,6 +39,28 @@ cmake --build build --config Release --parallel 8
 | `--reduced-motion` | 关闭动画（所有 duration 折叠为 1ms） |
 | `--grab <png> [--grab-delay <ms>]` | 把画廊渲染为 PNG 后退出（README 截图由此生成） |
 
+## Web 端口（HTML / WebView）
+
+`web/` 是同一套设计系统的静态 HTML / CSS / JS 实现：零构建、无外部依赖、无图标字体（内嵌 SVG），可直接用浏览器打开或整体拷进 WebView（如 Tender WebView2 / InTend 手机端）。
+
+```text
+web/
+├── index.html          # 画廊页面（全部组件预览，直接双击打开）
+├── css/
+│   ├── expressive.css  # 设计令牌（Expressive.qml 的 Web 版：颜色/形状/排版/动效/玻璃）
+│   ├── tonight.css     # 组件样式（对应 qml/components/*.qml）
+│   └── gallery.css     # 仅画廊页面的布局（复用组件时不需要）
+├── js/
+│   ├── icons.js        # 图标 / FileGlyph / TenderGlyph（内嵌 SVG，挂载 [data-icon]）
+│   └── gallery.js      # 画廊的交互演示（主题/强调色/动效 + 各组件行为参考实现）
+└── README.md           # Web 端口说明、QML ↔ Web 对照表、与 QML 的已知差异
+```
+
+- 直接打开：`web/index.html`（默认深色主题 + 强调色 `#0050EF`，与 `Tonight.exe` 默认一致）。
+- URL 参数对应当前 CLI：`?theme=dark|light`、`?accent=%23AA00FF`、`?motion=reduced`；右上角也可实时切换主题、强调色（含自定义取色）与减少动效。
+- 复用：只引 `css/expressive.css` + `css/tonight.css`，以及可选的 `js/icons.js`；`gallery.css` / `gallery.js` 属于演示页，不要带进应用。
+- 覆盖：全部通用组件（排版…按钮…列表…磁贴…时间轮…月历…对话框…菜单…Tooltip…Select…Toast…折叠预览侧栏），含本次从 Tender 新同步的 `SettingsLinkRow` / `PreviewToggleButton` / `PreviewSidebar`。桌面窗口原语与 Tender 外壳专有卡片（`WindowResizeFrame`、`WindowSnapDrag`、`Start*`、`File*` 等）不提供 Web 版，清单见 `web/README.md`。
+
 ## 目录结构
 
 ```
@@ -46,8 +72,9 @@ Tonight/
 │   ├── TenderTheme.qml    # 主题单例：dark / accentColor / accentInk / reducedMotion / ms()
 │   ├── ThemeBridge.qml    # 把外壳的 App.darkTheme 等绑定进 TenderTheme
 │   ├── Gallery.qml        # 组件画廊（全部组件预览）
-│   └── components/        # 81 个组件（与 Tender 的 qml/components 逐字节一致）
-└── docs/screenshots/      # README 截图
+│   └── components/        # 84 个组件（与 Tender 的 qml/components 逐字节一致）
+├── web/                   # Web / WebView 端口（HTML + CSS + JS 画廊，零构建）
+└── docs/screenshots/      # README 截图（QML 画廊 + Web 画廊）
 ```
 
 `qml/` 下的组件库文件是 Tender 仓的只读快照副本（模块 URI 仍为 `Tender`，类型名保留 `Tender*` 前缀），同步时直接覆盖同名文件即可；`src/main.cpp`、`CMakeLists.txt`、README 与截图是本项目独有的独立运行外壳。
@@ -60,7 +87,7 @@ Tonight/
 - **StateLayer**：自绘控件的统一交互层（hover/press tint、键盘 focus ring、Enter/Space 激活）。
 - **手绘 glyph**：`TenderGlyph`（任务栏/状态 24×24 Canvas 动画）、`FileGlyph`（文件类型 24×24）、`FeelIcon`（媒体查看器线性图标）三套手绘家族；`Icon` 门面按名称自动分派，也可直传 Segoe MDL2 码点。
 
-## 组件清单（81 个）
+## 组件清单（84 个）
 
 ### 排版与基础 · 14
 
@@ -92,13 +119,14 @@ Tonight/
 | `InputField` / `SearchBox` | 输入框 / 搜索框 |
 | `TimeWheel` | 滚轮时间选择器 |
 
-### 容器、设置与列表 · 11
+### 容器、设置与列表 · 12
 
 | 组件 | 说明 |
 |---|---|
 | `PageHeader` / `AppBar` | 页面标题头 / 应用栏 |
 | `Breadcrumb` | 路径面包屑（`navigate(path)` 信号） |
 | `SettingSection` / `SettingRow` | 设置分组 / 设置行（可带副标题） |
+| `SettingsLinkRow` | 可点击设置行（子页 / 工具入口 / 搜索结果；2027-01-02 同步） |
 | `PathRow` | 目录选择行 |
 | `ListRow` | 通用列表行（图标/标题/副标题/选中） |
 | `KeyValueRow` | 键值对行 |
@@ -142,11 +170,13 @@ Tonight/
 | `ReorderTileGrid` | 虚拟化可重排磁贴网格 |
 | `CardHoverTint` | 卡片悬停着色层 |
 
-### Tender 外壳专有 · 16
+### Tender 外壳专有 · 18
 
 这些组件依赖 Tender 外壳上下文（`App` / `File` / `Start*` 数据源等），随库保留以便与 Tender 同步；独立画廊不实例化它们。
 
-`DesktopIconCard`、`FileBreadcrumb`、`FileCard`、`FilePreviewPane`、`FileSidebar`、`FileStatusBar`、`FileTitleBar`、`StartAwayCard`、`StartClockCard`、`StartHelpCard`、`StartLockCard`、`StartNearbyCard`、`StartRoutineCard`、`StartStateCard`、`StartUsageCard`、`StartWeatherCard`
+`DesktopIconCard`、`FileBreadcrumb`、`FileCard`、`FilePreviewPane`、`FileSidebar`、`FileStatusBar`、`FileTitleBar`、`PreviewSidebar`、`PreviewToggleButton`、`StartAwayCard`、`StartClockCard`、`StartHelpCard`、`StartLockCard`、`StartNearbyCard`、`StartRoutineCard`、`StartStateCard`、`StartUsageCard`、`StartWeatherCard`
+
+> 快照同步时间：2026-12-28 首次抽取，2027-01-02 与 Tender 重新对齐：新增 `SettingsLinkRow`、`PreviewSidebar`、`PreviewToggleButton`；更新 `FileHoverTip`、`FilePreviewPane`、`StartAwayCard`、`StartNearbyCard`、`Tooltip`。`qml/components/` 现与 Tender 逐字节一致。
 
 ## 独立运行说明
 

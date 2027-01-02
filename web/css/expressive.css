@@ -1,0 +1,165 @@
+/* Tonight · Expressive design tokens (web port of qml/Expressive.qml)
+ * Default theme: dark (matches Tonight/Tender defaults). [data-theme="light"] overrides.
+ * Accent: --t-accent / --t-accent-ink (default #0050EF / #FFFFFF).
+ * Reduced motion: [data-motion="reduced"] or prefers-reduced-motion -> 1ms durations.
+ */
+:root {
+  --t-font: "Segoe UI", Roboto, "Noto Sans SC", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --t-mono: "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
+
+  /* ---------- Shape scale (dp) ---------- */
+  --t-shape-none: 0px;
+  --t-shape-xs: 4px;
+  --t-shape-sm: 8px;
+  --t-shape-md: 12px;
+  --t-shape-lg: 16px;
+  --t-shape-lg-inc: 20px;
+  --t-shape-xl: 28px;
+  --t-shape-xl-inc: 32px;
+  --t-shape-xxl: 48px;
+  --t-shape-full: 9999px;
+
+  /* ---------- Accent ---------- */
+  --t-accent: #0050EF;
+  --t-accent-ink: #FFFFFF;
+
+  /* ---------- Layout grid ---------- */
+  --t-grid-unit: 20px;
+  --t-grid-gutter: 12px;
+  --t-grid-tile: 120px;
+  --t-grid-tile-wide: 252px;
+  --t-grid-tile-large: 252px;
+  --t-grid-margin: 24px;
+
+  /* ---------- Motion ---------- */
+  --t-motion-fast-spatial: 350ms;
+  --t-motion-default-spatial: 500ms;
+  --t-motion-slow-spatial: 650ms;
+  --t-motion-fast-effects: 150ms;
+  --t-motion-default-effects: 200ms;
+  --t-motion-slow-effects: 300ms;
+  --t-spring-overshoot: 1.12;
+  --t-ease-main: cubic-bezier(0.2, 0, 0, 1);
+  --t-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --t-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --t-ease-bell: cubic-bezier(0.65, 0, 0.35, 1);
+  /* approximation of Qt Easing.OutBack with overshoot 1.12 */
+  --t-ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---------- Type scale ---------- */
+  --t-type-display-size: 57px;   --t-type-display-lh: 64px;   --t-type-display-w: 400;
+  --t-type-headline-size: 32px;  --t-type-headline-lh: 40px;  --t-type-headline-w: 400;
+  --t-type-title-size: 28px;     --t-type-title-lh: 36px;     --t-type-title-w: 400;
+  --t-type-subtitle-size: 22px;  --t-type-subtitle-lh: 28px;  --t-type-subtitle-w: 500;
+  --t-type-title-medium-size: 16px; --t-type-title-medium-lh: 24px; --t-type-title-medium-w: 500;
+  --t-type-body-size: 16px;      --t-type-body-lh: 24px;      --t-type-body-w: 400;
+  --t-type-body-medium-size: 14px; --t-type-body-medium-lh: 20px; --t-type-body-medium-w: 400;
+  --t-type-caption-size: 12px;   --t-type-caption-lh: 16px;   --t-type-caption-w: 500;
+  --t-type-label-large-size: 14px; --t-type-label-large-lh: 20px; --t-type-label-large-w: 500;
+  --t-type-label-medium-size: 12px; --t-type-label-medium-lh: 16px; --t-type-label-medium-w: 500;
+
+  /* ---------- Colors: dark (Expressive.dark = true) ---------- */
+  color-scheme: dark;
+  --t-surface: #141218;
+  --t-surface-container-lowest: #0F0D13;
+  --t-surface-container-low: #1D1B20;
+  --t-surface-container: #211F26;
+  --t-surface-container-high: #2B2930;
+  --t-surface-container-highest: #36343B;
+  --t-content: #E6E0E9;
+  --t-content-variant: #CAC4D0;
+  --t-outline: #938F99;
+  --t-outline-variant: #49454F;
+  --t-primary: #D0BCFF;
+  --t-content-primary: #381E72;
+  --t-primary-container: #4F378B;
+  --t-content-primary-container: #EADDFF;
+  --t-secondary-container: #4A4458;
+  --t-content-secondary-container: #E8DEF8;
+  --t-tertiary-container: #633B48;
+  --t-content-tertiary-container: #FFD8E4;
+  --t-error: #F2B8B5;
+  --t-content-error: #601410;
+
+  /* glass recipe */
+  --t-glass-blur: 24px;
+  /* Qt uses #AARRGGBB; CSS uses rgba() — converted 1:1 */
+  --t-glass-dim: rgba(0, 0, 0, 0.349);
+  --t-glass-regular-bg: rgba(33, 31, 38, 0.702);
+  --t-glass-clear-bg: rgba(255, 255, 255, 0.302);
+  --t-glass-border: rgba(255, 255, 255, 0.18);
+  --t-glass-hairline: rgba(255, 255, 255, 0.251);
+  --t-glass-fallback-bg: #211F26;
+  --t-scrim: rgba(0, 0, 0, 0.549);
+
+  /* semantic aliases */
+  --t-ink: var(--t-content);
+  --t-paper: var(--t-surface);
+  --t-chrome: var(--t-surface-container);
+  --t-line: var(--t-outline-variant);
+  --t-muted: var(--t-content-variant);
+  --t-hover: rgba(255, 255, 255, 0.078);
+  --t-press: rgba(255, 255, 255, 0.133);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --t-surface: #FEF7FF;
+  --t-surface-container-lowest: #FFFFFF;
+  --t-surface-container-low: #F7F2FA;
+  --t-surface-container: #F3EDF7;
+  --t-surface-container-high: #ECE6F0;
+  --t-surface-container-highest: #E6E0E9;
+  --t-content: #1D1B20;
+  --t-content-variant: #49454F;
+  --t-outline: #79747E;
+  --t-outline-variant: #CAC4D0;
+  --t-primary: #6750A4;
+  --t-content-primary: #FFFFFF;
+  --t-primary-container: #EADDFF;
+  --t-content-primary-container: #21005D;
+  --t-secondary-container: #E8DEF8;
+  --t-content-secondary-container: #1D192B;
+  --t-tertiary-container: #FFD8E4;
+  --t-content-tertiary-container: #31111D;
+  --t-error: #B3261E;
+  --t-content-error: #FFFFFF;
+
+  --t-glass-dim: rgba(0, 0, 0, 0.2);
+  --t-glass-regular-bg: rgba(254, 247, 255, 0.8);
+  --t-glass-clear-bg: rgba(255, 255, 255, 0.4);
+  --t-glass-border: rgba(0, 0, 0, 0.141);
+  --t-glass-hairline: rgba(255, 255, 255, 0.702);
+  --t-glass-fallback-bg: #F4F4F8;
+  --t-scrim: rgba(0, 0, 0, 0.4);
+
+  --t-hover: rgba(0, 0, 0, 0.078);
+  --t-press: rgba(0, 0, 0, 0.133);
+}
+
+/* Reduced motion: collapse every duration token to 1ms (TenderTheme.ms). */
+[data-motion="reduced"] {
+  --t-motion-fast-spatial: 1ms;
+  --t-motion-default-spatial: 1ms;
+  --t-motion-slow-spatial: 1ms;
+  --t-motion-fast-effects: 1ms;
+  --t-motion-default-effects: 1ms;
+  --t-motion-slow-effects: 1ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-motion-fast-spatial: 1ms;
+    --t-motion-default-spatial: 1ms;
+    --t-motion-slow-spatial: 1ms;
+    --t-motion-fast-effects: 1ms;
+    --t-motion-default-effects: 1ms;
+    --t-motion-slow-effects: 1ms;
+  }
+  .t-skeleton,
+  .t-progress--indeterminate .t-progress__fill,
+  .t-ring5,
+  .t-ring5__dot {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
