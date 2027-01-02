@@ -1,4 +1,4 @@
-/* Tonight · Web gallery page layout (not part of the reusable component set) */
+/* InTend Web 组件库 · 画廊页面布局（演示专用，不要引入 InTend 应用） */
 html { scroll-behavior: smooth; }
 body { min-height: 100vh; background: var(--t-paper); }
 
@@ -25,8 +25,8 @@ body { min-height: 100vh; background: var(--t-paper); }
 .g-swatches { display: inline-flex; align-items: center; gap: 6px; }
 .g-swatch {
   width: 20px; height: 20px; border-radius: var(--t-shape-full); background: var(--sw);
-  cursor: pointer; flex: none; transition: transform 150ms var(--t-ease-out-back), box-shadow 150ms;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  cursor: pointer; flex: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  transition: transform 150ms var(--t-ease-out-back), box-shadow 150ms;
 }
 .g-swatch:hover { transform: scale(1.15); }
 .g-swatch.is-selected { transform: scale(1.12); box-shadow: 0 0 0 2px var(--t-surface), 0 0 0 3.5px var(--t-content); }
@@ -42,7 +42,7 @@ body { min-height: 100vh; background: var(--t-paper); }
 
 .g-nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .g-nav a {
-  display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--t-shape-full);
+  display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: var(--t-shape-full);
   color: var(--t-content-variant); text-decoration: none; font-size: 12px; line-height: 16px; font-weight: 500;
   background: var(--t-surface-container-low); border: 1px solid color-mix(in srgb, var(--t-outline-variant) 50%, transparent);
   transition: background-color var(--t-motion-fast-effects), color var(--t-motion-fast-effects);
@@ -58,13 +58,15 @@ body { min-height: 100vh; background: var(--t-paper); }
   border: 1px solid color-mix(in srgb, var(--t-outline-variant) 50%, transparent);
 }
 .g-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.g-row--center { align-items: center; }
 .g-row--top { align-items: flex-start; }
 .g-col { display: flex; flex-direction: column; gap: 12px; }
 .g-grow { flex: 1; min-width: 0; }
 .g-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start; }
 .g-note { margin: 0; color: var(--t-content-variant); }
 .g-out { color: var(--t-content-variant); font-family: var(--t-mono); }
+.g-stack { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 720px; }
+.g-demo-phone { width: 390px; max-width: 100%; flex: none; }
+.g-demo-mobile { width: 390px; max-width: 100%; }
 
 .g-type-grid { display: grid; grid-template-columns: 195px 1fr; gap: 10px 20px; align-items: baseline; }
 .g-type-name { color: var(--t-content-variant); font-family: var(--t-mono); }
@@ -80,49 +82,47 @@ body { min-height: 100vh; background: var(--t-paper); }
 .g-icon-cell .t-caption { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .g-icon-cell--static { cursor: default; }
 .g-icon-cell--static:hover { background: transparent; }
-.g-glyph-color { color: var(--t-content); display: inline-flex; }
-.g-glyph-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
-.g-glyph-state { display: flex; flex-wrap: wrap; gap: 8px; }
 
-.g-textarea-demo { width: 100%; max-width: 520px; }
-
-.g-timewheel-row { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
-.g-timewheel-col { display: flex; flex-direction: column; gap: 6px; align-items: center; }
-.g-calendar-wrap { width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 8px; }
-.g-calendar-head { display: flex; align-items: center; gap: 8px; }
-.g-calendar-head__title { flex: 1; color: var(--t-content); }
-
-.g-tile-row { display: flex; flex-wrap: wrap; gap: var(--t-grid-gutter); align-items: flex-start; }
-
-.g-popup-demo { width: 280px; max-width: 100%; }
-.g-tooltip-host { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-
-.g-preview-main__toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.g-preview-filelist { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
-.g-preview-item {
-  display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px;
-  border-radius: var(--t-shape-md); color: var(--t-content); background: transparent;
+/* ============ Phone frames (屏幕预览) ============ */
+.g-phones { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.g-phone-wrap { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.g-phone-label { color: var(--t-content-variant); }
+.g-phone {
+  position: relative; width: 390px; height: 844px; flex: none; overflow: hidden;
+  border-radius: 40px; border: 8px solid var(--t-surface-container-high);
+  background: var(--t-surface); display: flex; flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
-.g-preview-item:hover { background: var(--t-hover); }
-.g-preview-item.is-selected { background: color-mix(in srgb, var(--t-accent) 20%, transparent); }
-.g-preview-item__name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-.g-toast-host {
-  position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
-  z-index: 2000; display: flex; justify-content: center; pointer-events: none;
+.g-phone__status {
+  flex: none; height: 32px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px; color: var(--t-content); font-size: 12px; line-height: 16px; font-weight: 600;
+  font-family: var(--t-font);
 }
-.g-toast {
-  pointer-events: auto; opacity: 0; transform: translateY(8px);
-  transition: opacity var(--t-motion-fast-effects), transform var(--t-motion-fast-effects);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+.g-phone__status-icons { display: inline-flex; align-items: center; gap: 6px; color: var(--t-content); }
+.g-phone__body { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--t-surface); overflow: hidden; }
+.g-phone__scroll {
+  flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 20px;
+  display: flex; flex-direction: column; gap: 12px; scrollbar-width: none;
 }
-.g-toast.is-shown { opacity: 1; transform: translateY(0); }
+.g-phone__scroll::-webkit-scrollbar { display: none; }
+.g-phone__pad { padding: 0 16px; }
+.g-phone__chat { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 8px; scrollbar-width: none; }
+.g-phone__chat::-webkit-scrollbar { display: none; }
+.g-phone__bar { flex: none; }
+.g-phone .t-page-header { flex: none; }
+.g-phone .t-sheet,
+.g-phone .t-rescan,
+.g-phone .t-dialog { position: absolute; }
+.g-phone .t-sheet__panel { padding-bottom: 20px; }
+.g-phone .t-composer { position: relative; flex: none; }
+.g-phone .t-page-header__back { pointer-events: none; }
+.g-home-hero { display: flex; flex-direction: column; gap: 6px; padding: 4px 2px 0; }
+.g-home-gap { height: 2px; }
+.g-status-line { display: flex; align-items: center; gap: 6px; }
 
-.g-footer { display: flex; flex-direction: column; gap: 8px; color: var(--t-content-variant); }
-.g-footer h3 { margin: 0; color: var(--t-content); }
-.g-footer p { margin: 0; }
+.g-time { display: flex; gap: 12px; }
 
-.g-kbd { font-family: var(--t-mono); font-size: 12px; color: var(--t-content); }
+.g-toast-host-inline { display: flex; justify-content: center; padding: 4px 0; }
 
 @media (max-width: 760px) {
   .g-top__inner { padding: 10px 16px; }
@@ -130,4 +130,17 @@ body { min-height: 100vh; background: var(--t-paper); }
   .g-board { padding: 16px; }
   .g-type-grid { grid-template-columns: 1fr; gap: 2px 0; }
   .g-type-name { margin-top: 8px; }
+  .g-phone { width: 340px; height: 760px; }
 }
+
+/* Chat demo board */
+.g-chat-demo {
+  width: 390px; max-width: 100%; height: 600px; flex: none; display: flex; flex-direction: column;
+  border-radius: var(--t-shape-xl); overflow: hidden; background: var(--t-surface);
+  border: 1px solid color-mix(in srgb, var(--t-outline-variant) 50%, transparent);
+}
+.g-chat-demo__scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; scrollbar-width: none; }
+.g-chat-demo__scroll::-webkit-scrollbar { display: none; }
+.g-chat-demo .t-composer { position: relative; flex: none; }
+.g-ticket-variants { display: flex; flex-direction: column; gap: 12px; }
+.g-ticket-variants .t-ticket-card { max-width: 360px; }
