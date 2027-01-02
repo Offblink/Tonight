@@ -238,3 +238,16 @@ web/
 - 控制台 / 页面错误 0；**10 个手机画框**；页面 `scrollWidth - clientWidth = 0`，10 个画框均无横向溢出。
 - DOM：`.t-crumbs` 0；`.t-swatch-grid` ×2（第 10 画框 20 色 + 展台 8 色）、`.t-swatch` ×28；第 10 画框选中 `violet`、主题 segmented 带 droplet 指示条；首页画框无 `v0.1.0`、无副标题、有 settings 圆钮；点画框内 `cobalt` swatch → `--t-accent=#0050EF` 且选中项切换（再点回 violet）。
 - 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png` 重出（**1280×11484**）。
+
+### 第八轮补件（2027-01-02 深夜，水滴裁切 + 抽屉收回动效 + 外观切换过渡）
+
+- **水滴溢出**：`.t-segmented` 加 `overflow: hidden`（指示条在最右/最左项伸长 1.22× 时被容器圆角裁掉；`--sm` 同生效）。
+- **抽屉收回动效**：`.t-sheet.is-closing`（`display:block; pointer-events:none`；面板 `t-sheet-out` `translateY 0→100%` 180ms bell；遮罩 `t-fade-out` 160ms）；`gallery.js` `closeOverlayEl` 对 `.t-sheet` 加 `.is-closing`，面板 `animationend` 或 260ms 后移除；`openOverlay` 清 `.is-closing`。
+- **外观切换过渡**：`html.t-appearance-anim * { transition: background-color/color/border-color/box-shadow/fill/stroke 220ms !important }`；`gallery.js` 点击主题/强调色时加 class 260ms 后移除（boot 设置不加，reduced motion 不加）。
+
+### 第八轮验证（2027-01-02 深夜，无头 Chromium，`file://`，`?theme=dark&accent=%23AA00FF`）
+
+- 控制台 / 页面错误 0。
+- 分段：`#s-segmented .t-segmented` computed `overflow: hidden`、`border-radius: 9999px`；点击最右「设置」采样 60/120/200/320/600ms 指示条布局盒可超右缘（被裁），无视觉外溢。
+- 抽屉：`[data-sheet-open="sheetManual"]` 打开 → 关闭后立即 `is-open=false`、`is-closing=true`、面板 `animationName=t-sheet-out`、`pointer-events:none`；320ms 后 `is-closing=false`、`display:none`。
+- 过渡：点顶栏主题/强调色 → `<html>.t-appearance-anim` 出现，`body` `transitionDuration` `0.22s*6`（`background-color, color, border-color, box-shadow, fill, stroke`），~320ms 后 class 移除、主题/强调色生效。

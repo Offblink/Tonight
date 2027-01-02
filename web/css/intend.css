@@ -118,7 +118,7 @@ button:disabled { cursor: default; }
  * width 170ms OutCubic to target*1.22, then 120ms OutBack settle to target).
  * Without the indicator (old markup / no JS) the selected item keeps its accent fill. */
 .t-segmented {
-  position: relative; isolation: isolate;
+  position: relative; isolation: isolate; overflow: hidden;
   display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px;
   align-items: center; height: 44px; padding: 0 4px; border-radius: var(--t-shape-full);
   background: var(--t-surface-container-high);
@@ -295,6 +295,17 @@ button:disabled { cursor: default; }
 }
 .t-swatch.is-selected .t-swatch__label { color: var(--t-content); font-weight: 600; }
 
+/* ============ 外观切换过渡（主题/强调色平滑切换） ============
+ * 仅在切换瞬间由 JS 在 <html> 上加 .t-appearance-anim（~260ms 后移除），避免常驻全局 transition 干扰按压/布局动效。
+ * reduced motion 下 JS 不加该 class。 */
+html.t-appearance-anim *,
+html.t-appearance-anim *::before,
+html.t-appearance-anim *::after {
+  transition: background-color 220ms var(--t-ease-out), color 220ms var(--t-ease-out),
+    border-color 220ms var(--t-ease-out), box-shadow 220ms var(--t-ease-out),
+    fill 220ms var(--t-ease-out), stroke 220ms var(--t-ease-out) !important;
+}
+
 /* ============ Banners (DESIGN.md §4.8) ============ */
 .t-banner {
   display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 12px 14px;
@@ -411,6 +422,12 @@ button:disabled { cursor: default; }
   box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.32);
 }
 @keyframes t-sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+/* Closing state: JS removes .is-open, adds .is-closing, then removes the node after the panel animation ends. */
+.t-sheet.is-closing { display: block; pointer-events: none; }
+.t-sheet.is-closing .t-sheet__backdrop { animation: t-fade-out 160ms var(--t-ease-out) forwards; }
+.t-sheet.is-closing .t-sheet__panel { animation: t-sheet-out 180ms var(--t-ease-bell) forwards; }
+@keyframes t-sheet-out { from { transform: translateY(0); } to { transform: translateY(100%); } }
+@keyframes t-fade-out { from { opacity: 1; } to { opacity: 0; } }
 .t-sheet__handle { width: 32px; height: 4px; border-radius: var(--t-shape-full); background: var(--t-surface-container-highest); margin: 0 auto 2px; flex: none; }
 .t-sheet__title { margin: 0; color: var(--t-content); }
 .t-sheet__body { overflow: auto; display: flex; flex-direction: column; gap: 12px; min-height: 0; }

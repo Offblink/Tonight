@@ -17,9 +17,17 @@
     var lum = 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
     return lum > 0.36 ? '#1D1B20' : '#FFFFFF';
   }
-  function applyAccent(hex) {
+  var appearanceAnimTimer = null;
+  function animateAppearance() {
+    if (window.TonightUI && window.TonightUI.reducedMotion && window.TonightUI.reducedMotion()) return;
+    root.classList.add('t-appearance-anim');
+    clearTimeout(appearanceAnimTimer);
+    appearanceAnimTimer = setTimeout(function () { root.classList.remove('t-appearance-anim'); }, 260);
+  }
+  function applyAccent(hex, animate) {
     if (!hexToRgb(hex)) return;
     hex = hex.toUpperCase();
+    if (animate) animateAppearance();
     root.style.setProperty('--t-accent', hex);
     root.style.setProperty('--t-accent-ink', contrastInk(hex));
     document.querySelectorAll('[data-accent]').forEach(function (el) {
@@ -30,7 +38,8 @@
     var label = document.getElementById('accentHex');
     if (label) label.textContent = hex;
   }
-  function setTheme(mode) {
+  function setTheme(mode, animate) {
+    if (animate) animateAppearance();
     root.setAttribute('data-theme', mode === 'light' ? 'light' : 'dark');
     document.querySelectorAll('[data-set-theme]').forEach(function (el) {
       var on = el.dataset.setTheme === mode;
@@ -88,6 +97,7 @@
   function openOverlay(id, cls) {
     var el = document.getElementById(id);
     if (!el) return;
+    el.classList.remove('is-closing');
     el.classList.add('is-open');
     el.setAttribute('aria-hidden', 'false');
     var first = el.querySelector('button');
@@ -95,8 +105,23 @@
   }
   function closeOverlayEl(el, result) {
     if (!el) return;
+    var isSheet = el.classList.contains('t-sheet');
+    var reduce = window.TonightUI && window.TonightUI.reducedMotion && window.TonightUI.reducedMotion();
     el.classList.remove('is-open');
     el.setAttribute('aria-hidden', 'true');
+    if (isSheet && !reduce) {
+      el.classList.add('is-closing');
+      var done = false;
+      var finish = function () {
+        if (done) return;
+        done = true;
+        el.classList.remove('is-closing');
+      };
+      el.addEventListener('animationend', function (ev) {
+        if (ev.target && ev.target.classList && ev.target.classList.contains('t-sheet__panel')) finish();
+      });
+      setTimeout(finish, 260);
+    }
     if (result) showToast(result);
   }
 
@@ -167,8 +192,8 @@
   /* ---------------- Delegated events ---------------- */
   document.addEventListener('click', function (ev) {
     var t;
-    if ((t = ev.target.closest('[data-set-theme]'))) { setTheme(t.dataset.setTheme); return; }
-    if ((t = ev.target.closest('[data-accent]'))) { applyAccent(t.dataset.accent); return; }
+    if ((t = ev.target.closest('[data-set-theme]'))) { setTheme(t.dataset.setTheme, true); return; }
+    if ((t = ev.target.closest('[data-accent]'))) { applyAccent(t.dataset.accent, true); return; }
     if ((t = ev.target.closest('[data-dialog-open]'))) { openOverlay(t.dataset.dialogOpen); return; }
     if ((t = ev.target.closest('[data-sheet-open]'))) { openOverlay(t.dataset.sheetOpen); return; }
     if ((t = ev.target.closest('[data-rescan-open]'))) { openOverlay(t.dataset.rescanOpen); return; }
@@ -292,7 +317,7 @@
     }
 
     var picker = document.getElementById('accentPicker');
-    if (picker) picker.addEventListener('input', function () { applyAccent(picker.value); });
+    if (picker) picker.addEventListener('input', function () { applyAccent(picker.value, true); });
 
     document.querySelectorAll('[data-composer]').forEach(function (c) {
       var ta = c.querySelector('textarea');
