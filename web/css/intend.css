@@ -626,6 +626,46 @@ button:disabled { cursor: default; }
 .t-crumb.is-current { color: var(--t-primary); font-weight: 600; }
 .t-crumb__sep { color: var(--t-content-variant); font-size: 14px; flex: none; opacity: 0.7; }
 
+/* Folder browser navigation bar (DESIGN.md §6.7): back/forward/up + crumbs on one row.
+ * Mirrors Tender FileWindow NavButton: 36dp round ›‹↑ glyph buttons, disabled 0.35. */
+.t-dir-toolbar { display: flex; align-items: center; gap: 4px; width: 100%; min-width: 0; }
+.t-dir-nav { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+.t-dir-nav__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0; border-radius: var(--t-shape-full);
+  background: transparent; color: var(--t-content);
+  font-family: var(--t-font); font-size: 18px; line-height: 1; font-weight: 500;
+  transition: background-color var(--t-motion-fast-effects), opacity var(--t-motion-fast-effects);
+}
+.t-dir-nav__btn:active { background: color-mix(in srgb, var(--t-content) 10%, transparent); }
+.t-dir-nav__btn:disabled { opacity: 0.35; pointer-events: none; }
+.t-dir-toolbar .t-crumbs { flex: 1 1 auto; width: auto; }
+
+/* Search box (DESIGN.md §4.6, Tender SearchBox mobile port): pill 40dp, magnifier + input + clear. */
+.t-search {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; height: 40px;
+  padding: 0 4px 0 12px; border-radius: var(--t-shape-full);
+  background: var(--t-surface-container-high); border: 1.5px solid transparent;
+  transition: background-color var(--t-motion-fast-effects), border-color var(--t-motion-fast-effects);
+}
+.t-search:active { background: var(--t-surface-container-highest); }
+.t-search:focus-within { border-color: var(--t-accent); background: var(--t-surface-container-high); }
+.t-search__icon { display: inline-flex; flex: none; color: var(--t-content-variant); }
+.t-search:focus-within .t-search__icon { color: var(--t-content); }
+.t-search input {
+  flex: 1; min-width: 0; min-height: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent;
+  color: var(--t-content); font-family: var(--t-font); font-size: 14px; line-height: 20px;
+  -webkit-appearance: none; appearance: none;
+}
+.t-search input::-webkit-search-cancel-button, .t-search input::-webkit-search-decoration { display: none; }
+.t-search input::placeholder { color: var(--t-content-variant); opacity: 1; }
+.t-search__clear {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 32px; height: 32px; padding: 0; border-radius: var(--t-shape-full); color: var(--t-content-variant);
+  transition: background-color var(--t-motion-fast-effects);
+}
+.t-search__clear:active { background: color-mix(in srgb, var(--t-content) 10%, transparent); }
+
 /* ============ Rescan overlay (DESIGN.md §4.16) ============ */
 .t-rescan { position: fixed; inset: 0; z-index: 1100; display: none; align-items: center; justify-content: center; padding: 24px; }
 .t-rescan.is-open { display: flex; }

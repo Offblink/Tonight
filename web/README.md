@@ -100,7 +100,7 @@ web/
 | §4.15 聊天组件 | `.t-chat` / `.t-msg--self|--other` / `.t-bubble--self|--other`（`__meta` `__sender` `__time` `__status` `__unread` `__body` `__retry`）；`.t-reasoning`（`__head` `__label` `__toggle` `__body`，`.is-open`，`data-reasoning-toggle`；**DOM 顺序置顶** = 头行之后第一块：头行 → 思维链 → 正文 → 工具卡 → 传输说明 → 文件卡 → 重试；live 气泡同：头行 → 思维链 → 文本/占位 → 工具卡）；`.t-tool-card`（`__ok/__fail/__name/__op/__ms/__args/__result/__backup/__toggle`，`.is-expanded`，`data-tool-toggle`）；文件卡 `.t-ticket-card`（列：`__main` 行含 `__icon/__info(__name/__meta/__meta.is-error/__done)/__actions` + `__progress` 进度条；状态 idle 下载 / running 进度+取消 / done ✓已保存+打开 / error 重试；`.t-ticket-card--upload` = 本地上传凭据，无操作按钮）；Markdown 渲染：`.t-bubble__body` 与 `.t-md` 共用一套排版（h1–h4 / 段落 / 粗体 / 斜体 / 粗斜体 / 删除线 / 行内代码 / 围栏代码块 / 有序·无序·嵌套·任务列表 / 引用块 / 分隔线 / 表格 `.t-md__table-wrap` + `.t-md__table` / http(s) 链接）；`.t-system-line`（`.is-multiline`）；`.t-live-bubble`（`t-live-dots` 3 点 / `t-live-placeholder` / `t-live-text`）；`.t-stream-error`；`.t-composer`（`__row`）+ `.t-input--composer` + `.t-composer__upload`（输入框右侧上传圆钮）+ `.t-send-btn`；`.t-upload-tray`（输入栏上方临时上传任务区，无持久记录） | 气泡 max-width 82%、圆角 16、内边距 10/12；自己 `primaryContainer` + accent 35% 边，对方 `surfaceContainerHigh` + outlineVariant 50% 边；正文支持 Markdown（h1–h4 / 段落 / 粗体 / 斜体 / 粗斜体 / 删除线 / 行内代码 / 围栏代码块 / 有序·无序·嵌套·任务列表 / 引用块 / 分隔线 / 表格 / http(s) 链接）（聊天内不再把路径做成下载链接：会话下载只经文件卡）；输入栏玻璃底 + blur 24；`.t-relay-card` 已移除（中转请求并入普通对话） |
 | §4.16 rescan 覆盖层 | `.t-rescan`（`.is-open`）/ `__backdrop` / `__card` / `__icon` / `__title` / `__message` | 遮罩点击不关闭；Esc = 返回设备列表；401 / 403 unauthorized 时由应用触发 |
 | §6.5 会话卡 / 左滑操作 | `.t-swipe-row` > `__actions`（`.t-swipe-action` / `--favorite` / `--delete`，72dp 三键）+ `__content`；`.t-session-card`（`.is-unread`，`__title-row` / `__title`（单行省略）/ `__star`（收藏标记）/ `__meta` / `__unread` / `__preview`（display:block 单行省略）） | 左滑露出 收藏 / 重命名 / 删除；42% 阈值吸附、同时只开一行、焦点进操作区自动展开、拖动后点击被吞；`TonightUI.bindSwipeRows(root)`；标题与预览都 min-width:0 + overflow hidden，不撑破卡片；未读边框 error 55% |
-| §6.7 目录浏览 / 最近下载 / 输入栏上传 | `.t-crumbs` + `.t-crumb`（`.is-current`）/ `.t-crumb__sep`；`.t-file-row`（`__icon/__text/__name/__meta/__action/__chev`）；`.t-upload-card`（`__head/__name/__status/__meta/__path/__error`，现用于聊天输入栏上方 `.t-upload-tray` 的临时上传任务） | 文件页 = 从电脑取文件（面包屑 + 目录/文件行，取代路径输入框）+ 最近下载；默认进入电脑桌面（`GET /fs?path=@desktop`），设置在「文件 → 默认地址」复用同一目录树（底部抽屉：面包屑 + 仅文件夹行 + 恢复默认（桌面）/取消/使用此文件夹）；上传并入聊天输入栏（右侧 `.t-composer__upload`），上传记录不持久显示 |
+| §6.7 目录浏览 / 最近下载 / 输入栏上传 | `.t-dir-toolbar` + `.t-dir-nav` / `.t-dir-nav__btn`（‹ › ↑ 目录导航 36dp 圆钮，禁用 0.35，与面包屑同排）；`.t-search`（`__icon` / `input` / `__clear`，40dp 胶囊搜索框）；`.t-crumbs` + `.t-crumb`（`.is-current`）/ `.t-crumb__sep`；`.t-file-row`（`__icon/__text/__name/__meta/__action/__chev`）；`.t-upload-card`（`__head/__name/__status/__meta/__path/__error`，现用于聊天输入栏上方 `.t-upload-tray` 的临时上传任务） | 文件页 = 从电脑取文件（面包屑 + 目录/文件行，取代路径输入框）+ 最近下载；默认进入电脑桌面（`GET /fs?path=@desktop`），设置在「文件 → 默认地址」复用同一目录树（底部抽屉：面包屑 + 仅文件夹行 + 恢复默认（桌面）/取消/使用此文件夹）；上传并入聊天输入栏（右侧 `.t-composer__upload`），上传记录不持久显示 |
 | 图标 | `TonightIcon.icon(name, size)`；`[data-icon="name"][data-icon-size="20"]` + `TonightIcon.mountIcons(root)` | 46 个线性图标子集（含 `add`；24×24，线宽 1.75，圆端，currentColor）；`icons.js` 同时保留 `fileGlyph` / `tenderGlyph` 供其他场景 |
 | §6.11 启动页 | `.t-splash` + `__mark` / `__tile` / `__t`（`--a`/`--b`）/ `__word`；`.is-play` 启动入场动画（两个 T 飞入合成图标 → 字标） | 基线态 = 终态；116×116 图标（32 圆角 tile + 双 T 46×46 内嵌 SVG）；`.is-play` 动效 ~1.2s；reduced-motion 不加动画；画廊第 8 个画框 + 「重播动画」按钮 |
 
@@ -109,12 +109,12 @@ web/
 1. 首页 · 设备与配对（PageHeader 无返回 / 大按钮 / 文字按钮 / 设备卡）
 2. 设备页 · 会话列表（PageHeader 返回 + SegmentedControl droplet 指示条 + 会话卡标题/收藏星/未读态 + 超长标题省略）
 3. 聊天页（气泡 / 工具卡 / 文件卡 / 上传文件卡 / live 气泡 / 思维链置顶 / 玻璃输入栏：上传圆钮 + 发送钮）
-4. 文件页（目录浏览：面包屑 + 文件夹/文件行 / 最近下载打开）
+4. 文件页（目录浏览：‹ › ↑ 导航 + 面包屑 + 搜索当前文件夹；文件夹/文件行 / 最近下载打开）
 5. 设置页（本机名称 / KeyValueRow / 文件·默认地址 LinkRow / 权限 / 数据 LinkRow / 关于）
 6. 底部抽屉 · 下载详情（遮罩 + 拖柄 + 进度 + 暂停/取消）
 7. 令牌失效覆盖层 rescan（lock 图标 / 标题 / 说明 / 重新扫码 / 返回设备列表）
 8. 启动页 Splash（双 T 图标 + InTend 字标；画框下「重播动画」可看入场动效）
-9. 默认地址选择（底部抽屉复用目录树：面包屑 + 文件夹行 + 恢复默认（桌面）/ 取消 / 使用此文件夹）
+9. 默认地址选择（底部抽屉复用目录树：‹ › ↑ 导航 + 面包屑 + 搜索框 + 文件夹行 + 恢复默认（桌面）/ 取消 / 使用此文件夹）
 
 > 手机画框里的界面是静态拼装；组件展台里的同名组件带实时交互（对话框 / 抽屉 / rescan / Toast / 聊天演示 / 开关 / 分段）。
 
@@ -164,6 +164,13 @@ web/
 - **第 9 个画框 · 默认地址选择**：底部抽屉（`.t-sheet` + `.t-sheet__actions`）内复用 `.t-crumbs`（电脑 › C: › Users › … › Desktop）、`.t-file-row`（仅文件夹行，`folder` 20 + 名称 + `›`）、`.t-banner--error` 重试与骨架行；动作区「恢复默认（桌面）」「取消」「使用此文件夹」（仅实有目录可选）。
 - **无新增组件类**：完全复用 `.t-link-row` / `.t-crumbs` / `.t-file-row` / `.t-sheet` / `.t-btn`；`InTend` 侧 `main.js` 抽出 `createDirBrowser` 统一文件页与选择抽屉。
 
+### 第五轮补件（2027-01-02，PC 文件浏览：‹ › ↑ 目录导航 + 当前文件夹搜索）
+
+- **目录导航条**：`.t-dir-toolbar`（flex 行）+ `.t-dir-nav`（`group`）+ `.t-dir-nav__btn`（36dp 圆钮，字形 `‹` `›` `↑`，`aria-label` 后退/前进/上一级，禁用态 opacity 0.35 不响应点击；对齐 Tender FileWindow `NavButton.qml`）；`.t-dir-toolbar .t-crumbs` 撑满剩余宽度并可横向滚动。
+- **搜索框**：`.t-search`（40dp 胶囊、`--t-surface-container-high` 底、聚焦 1.5px `accent` 边框、`__icon`（`search` 18dp）+ `input` + `.t-search__clear`（32dp 圆钮 `close` 16dp））；回退输入面为 `.t-input`（48dp 圆角 16）；Tender `SearchBox.qml` 的移动化移植。
+- **画廊**：文件页画框与第 9 画框（默认地址选择）加入导航条 + 搜索框；`#s-inputs` 展台新增带输入值的 `.t-search` 示例与说明；画框标签更新。
+- **限制**：搜索只过滤当前目录条目（不递归）；文件页与默认地址抽屉共用同一实现（`InTend` 侧 `createDirBrowser`），无新增图标。
+
 ## 验证记录（2027-01-02，无头 Chromium，`file://`）
 
 - 控制台 / 页面错误：0；DOM：8 个手机画框（含启动页 Splash）、46 个图标格（含 `add`）、50 个 `data-icon` 全部挂载；`ol` / 骨架气泡 / 进度错误态 / 页面转场类 / `ticket-card` 左对齐均实测存在。
@@ -193,3 +200,9 @@ web/
 - 控制台 / 页面错误 0；**9 个手机画框**；页面 `scrollWidth - clientWidth = 0`。
 - 设置画框含「文件」分组 + `.t-link-row`「默认地址 / 桌面」；第 9 画框 `.t-sheet.is-open.g-static-sheet` 内含 `.t-crumbs`（5 段，末段 `.is-current` Desktop）、3 条 `.t-file-row`（仅 folder 行，无文件行）、动作区三按钮「恢复默认（桌面）」「取消」「使用此文件夹」。
 - 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png` 重出（**1280×10285**）。
+
+### 第五轮验证（2027-01-02 晚，无头 Chromium，`file://`，`?theme=dark|light&accent=%23AA00FF`）
+
+- 控制台 / 页面错误 0；**9 个手机画框**；`.t-dir-toolbar` ×2、`.t-dir-nav__btn` ×6、`.t-search` ×3（文件页 / 默认地址选择抽屉 / 输入展台）；`data-icon` 已挂载（含 `search` / `close`）；页面 `scrollWidth - clientWidth = 0`，`.g-phone` 内 `.t-dir-toolbar` 溢出 0。
+- 几何：导航按钮 36×36 圆角 9999px、禁用 opacity 0.35；搜索框 316×40（文件画框）/ 342×40（抽屉）+ 展台；深色底 `rgb(43, 41, 48)`。
+- 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png` 重出（**1280×10381**）。
