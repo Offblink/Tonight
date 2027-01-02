@@ -25,7 +25,8 @@ web/
 │   └── gallery.css     仅画廊的布局与手机画框（应用不要引入）
 ├── js/
 │   ├── icons.js        内嵌 24×24 线性 SVG 图标（window.TonightIcon.icon / mountIcons；无图标字体）
-│   └── gallery.js      画廊交互与组件行为参考接线（仅画廊页面）
+│   ├── components.js   组件行为（window.TonightUI：分段 droplet 指示条 / 左滑操作行；应用也要引）
+│   └── gallery.js      画廊交互（仅画廊页面）
 └── README.md
 ```
 
@@ -35,6 +36,7 @@ web/
 <link rel="stylesheet" href="web/css/expressive.css">
 <link rel="stylesheet" href="web/css/intend.css">
 <script src="web/js/icons.js"></script>
+<script src="web/js/components.js"></script>
 
 <!-- 顶栏 + 分段 + 卡片 -->
 <header class="t-page-header t-page-header--sub">
@@ -49,11 +51,15 @@ web/
   <button type="button" class="t-segmented__item">文件</button>
   <button type="button" class="t-segmented__item">设置</button>
 </div>
-<script>TonightIcon.mountIcons(document);</script>
+<script>
+  TonightIcon.mountIcons(document);
+  TonightUI.mountSegmented(document);   // droplet 指示条（点击自动跟随选中项）
+  TonightUI.bindSwipeRows(document);    // 左滑会话操作行
+</script>
 ```
 
-- 替换 InTend 旧 `www/css/app.css` 的 DOM/样式层；**逻辑模块不动**（`api.js` / `protocol.js` / `ndjson.js` / `upload.js` / `download.js` / `storage.js` / `platform.js`，37 项 Node 单测）。
-- `gallery.css`、`gallery.js` 属于演示页，不要带入应用；组件行为（`is-checked` 切换、对话框/抽屉开关、抽屉 Esc、聊天输入栏自增高与发送按钮启用、思维链/工具卡展开）的参考接线在 `gallery.js`，可整段借用或抄袭需要片段。
+- 替换 InTend 旧 `www/css/app.css` 的 DOM/样式层；**逻辑模块不动**（`api.js` / `protocol.js` / `ndjson.js` / `upload.js` / `download.js` / `storage.js` / `platform.js`，Node 单测）。
+- `components.js` 是通用组件行为（分段 droplet 指示条、左滑行），**应用也要引入**；`gallery.css`、`gallery.js` 属于演示页，不要带入应用。其余演示接线（`is-checked` 切换、对话框/抽屉开关、抽屉 Esc、聊天输入栏自增高与发送按钮启用、思维链/工具卡展开）在 `gallery.js` 里可整段借用。
 - 保留的行为契约见 `InTend/docs/DESIGN.md` §10.2（`/session?after=N` 只 append、零 DOM 变更、rescan 仅 401/401…、msgId 幂等、`stale_meta` 重试一次等）。
 
 ## 令牌对照（QML → CSS）
@@ -80,7 +86,7 @@ web/
 | §4.1 按钮 | `.t-btn` + `--primary` / `--outline` / `--text` / `--danger`；尺寸 `--sm`(36) / `--xs`(28) / `--block` | 触屏主按钮 44dp；按下 scale 0.96（90ms OutCubic）；busy 用 `.t-spinner` |
 | §4.2 交互层 StateLayer | `:active` / `:focus-visible` | 按压 14% content 叠色，焦点环 2px accent，150ms 色彩过渡 |
 | §4.3 顶栏 PageHeader | `.t-page-header`（`--sub` 76dp / 默认 60dp / `.is-glass` 滚动玻璃态）、`__back`(44×44) / `__titles` / `__title` / `__sub` / `__actions` | 返回图标按下左移 2dp + 缩放 1.12 |
-| §4.4 分段控件 | `.t-segmented`（grid 等分，`align-items:center`，高 44） + `.t-segmented__item`（高 36，`padding: 0 18px`、`min-width: max-content`、`.is-selected`）；`--sm` 紧凑变体（高 38 / 项 30，仅画廊顶栏用） | 选中 accent 底 accentInk；JS 交互需在容器加 `data-segmented`；**注意 base 的 `button{padding:0}` 会抹掉 padding，item 必须显式写 padding**（否则 item 只有文字宽 28px、高 36 → 竖椭圆） |
+| §4.4 分段控件 | `.t-segmented`（`position:relative`、grid 等分 `minmax(0,1fr)`、高 44） + `.t-segmented__indicator`（共享指示条，`components.js` 注入并驱动）+ `.t-segmented__item`（高 36，`padding: 0 12px`、`min-width:0`、单行省略、`.is-selected` 字 accentInk）；`--sm` 紧凑变体（高 38 / 项 30，仅画廊顶栏用） | droplet 动效（参照 Tender `CaptureOverlay.qml` DropletBar）：x → 目标 260ms OutCubic；宽度 170ms OutCubic 伸长到目标×1.22，再 120ms OutBack(1.04) 收回；颜色 150ms。`TonightUI.mountSegmented(root)` 自动测选中项并对齐，点击后跟随 `.is-selected`；容器带 `data-segmented` 时组件自行切换选中；无 JS / 无指示条时回退到选中项 accent 底。**注意 base 的 `button{padding:0}` 会抹掉 padding，item 必须显式写 padding** |
 | §4.5 卡片与分组 | `.t-section` / `__title`（SettingSection）；`.t-setting-row`（`--sub` 68dp）；`.t-link-row`（`--icon/__text/__title/__sub/__meta/__arrow`，`.is-danger`）；`.t-device-card`（状态点 `.t-status-dot.is-online/.is-offline/.is-error`）；`.t-kv-row`；`.t-info-card` | 圆角 28 / 16 / 16；按下 0.997 + 叠层 |
 | §4.6 输入框 | `.t-input`（48dp、圆角 16、聚焦 1.5px accent；`.is-error`）；`.t-input--area`（多行）；`.t-input--composer`；`.t-field` / `__label` / `__hint`；`.t-field-row` | 多行 48dp 起、最高 120dp 自增高（`gallery.js` 参考） |
 | §4.7 开关 | `.t-toggle` + `.is-checked`（`__track` / `__knob`） | 52×32；开：knob 24×24 圆形贴右 4dp top 4dp（accentInk）；关：16×16 距左 8dp（contentVariant）；350ms curveMain，按下 1.06 |
@@ -91,19 +97,19 @@ web/
 | §4.12 Toast | `.t-toast-card`；浮层宿主 `.t-toast-host` + `.t-toast`（`.is-shown`） | 48dp 全圆角，停留 2.2s，淡入 + 上移 8dp（`gallery.js`） |
 | §4.13 对话框 | `.t-dialog`（`.is-open`）/ `__backdrop` / `__card` / `__title` / `__message` / `__actions` | 宽 `min(360, 100vw-48)`；确认 primary、危险 `.t-btn--danger`；入场 Y+12 OutBack；Esc/遮罩取消 |
 | §4.14 底部抽屉 | `.t-sheet`（`.is-open`）/ `__backdrop` / `__panel` / `__handle` / `__title` / `__body` / `__actions` | 顶部圆角 28、拖柄 32×4、180ms bellEase 进场、最高 88% |
-| §4.15 聊天组件 | `.t-chat` / `.t-msg--self|--other` / `.t-bubble--self|--other`（`__meta` `__sender` `__time` `__status` `__unread` `__body` `__retry`）；`.t-reasoning`（`__head` `__label` `__toggle` `__body`，`.is-open`，`data-reasoning-toggle`）；`.t-tool-card`（`__ok/__fail/__name/__op/__ms/__args/__result/__backup/__toggle`，`.is-expanded`，`data-tool-toggle`）；`.t-ticket-card`（`__icon/__info/__name/__meta/__done/__progress`，`data-ticket-download`）；`.t-system-line`（`.is-multiline`）；`.t-live-bubble`（`t-live-dots` 3 点 / `t-live-placeholder` / `t-live-text`）；`.t-stream-error`；`.t-composer`（`__row`）+ `.t-input--composer` + `.t-send-btn`；`.t-relay-card`（`__head/__title/__status/__body/__result/__error`） | 气泡 max-width 82%、圆角 16、内边距 10/12；自己 `primaryContainer` + accent 35% 边，对方 `surfaceContainerHigh` + outlineVariant 50% 边；正文支持 `b/strong/code/pre/ul/ol/a/span.t-link`；输入栏玻璃底 + blur 24 |
+| §4.15 聊天组件 | `.t-chat` / `.t-msg--self|--other` / `.t-bubble--self|--other`（`__meta` `__sender` `__time` `__status` `__unread` `__body` `__retry`）；`.t-reasoning`（`__head` `__label` `__toggle` `__body`，`.is-open`，`data-reasoning-toggle`；**DOM 顺序置底** = 回答最后一块）；`.t-tool-card`（`__ok/__fail/__name/__op/__ms/__args/__result/__backup/__toggle`，`.is-expanded`，`data-tool-toggle`）；文件卡 `.t-ticket-card`（列：`__main` 行含 `__icon/__info(__name/__meta/__meta.is-error/__done)/__actions` + `__progress` 进度条；状态 idle 下载 / running 进度+取消 / done ✓已保存+分享 / error 重试）；`.t-system-line`（`.is-multiline`）；`.t-live-bubble`（`t-live-dots` 3 点 / `t-live-placeholder` / `t-live-text`）；`.t-stream-error`；`.t-composer`（`__row`）+ `.t-input--composer` + `.t-composer__upload`（输入框右侧上传圆钮）+ `.t-send-btn`；`.t-upload-tray`（输入栏上方临时上传任务区，无持久记录） | 气泡 max-width 82%、圆角 16、内边距 10/12；自己 `primaryContainer` + accent 35% 边，对方 `surfaceContainerHigh` + outlineVariant 50% 边；正文支持 `b/strong/code/pre/ul/ol/a`（聊天内不再把路径做成下载链接：会话下载只经文件卡）；输入栏玻璃底 + blur 24；`.t-relay-card` 已移除（中转请求并入普通对话） |
 | §4.16 rescan 覆盖层 | `.t-rescan`（`.is-open`）/ `__backdrop` / `__card` / `__icon` / `__title` / `__message` | 遮罩点击不关闭；Esc = 返回设备列表；401 / 403 unauthorized 时由应用触发 |
-| §6.5 会话卡 | `.t-session-card`（`.is-unread`，`__meta` / `__unread` / `__preview`） | 未读边框 error 55% |
-| §6.7 上传任务 / 最近下载 | `.t-upload-card`（`__head/__name/__status/__meta/__path/__error`）；`.t-file-row`（`__icon/__text/__name/__meta/__action`） | 状态色 is-ok→primary，is-error→error |
+| §6.5 会话卡 / 左滑操作 | `.t-swipe-row` > `__actions`（`.t-swipe-action` / `--favorite` / `--delete`，72dp 三键）+ `__content`；`.t-session-card`（`.is-unread`，`__title-row` / `__title`（单行省略）/ `__star`（收藏标记）/ `__meta` / `__unread` / `__preview`（display:block 单行省略）） | 左滑露出 收藏 / 重命名 / 删除；42% 阈值吸附、同时只开一行、焦点进操作区自动展开、拖动后点击被吞；`TonightUI.bindSwipeRows(root)`；标题与预览都 min-width:0 + overflow hidden，不撑破卡片；未读边框 error 55% |
+| §6.7 目录浏览 / 最近下载 / 输入栏上传 | `.t-crumbs` + `.t-crumb`（`.is-current`）/ `.t-crumb__sep`；`.t-file-row`（`__icon/__text/__name/__meta/__action/__chev`）；`.t-upload-card`（`__head/__name/__status/__meta/__path/__error`，现用于聊天输入栏上方 `.t-upload-tray` 的临时上传任务） | 文件页 = 从电脑取文件（面包屑 + 目录/文件行，取代路径输入框）+ 最近下载；上传并入聊天输入栏（右侧 `.t-composer__upload`），上传记录不持久显示 |
 | 图标 | `TonightIcon.icon(name, size)`；`[data-icon="name"][data-icon-size="20"]` + `TonightIcon.mountIcons(root)` | 46 个线性图标子集（含 `add`；24×24，线宽 1.75，圆端，currentColor）；`icons.js` 同时保留 `fileGlyph` / `tenderGlyph` 供其他场景 |
 | §6.11 启动页 | `.t-splash` + `__mark` / `__tile` / `__t`（`--a`/`--b`）/ `__word`；`.is-play` 启动入场动画（两个 T 飞入合成图标 → 字标） | 基线态 = 终态；116×116 图标（32 圆角 tile + 双 T 46×46 内嵌 SVG）；`.is-play` 动效 ~1.2s；reduced-motion 不加动画；画廊第 8 个画框 + 「重播动画」按钮 |
 
 ### 屏幕预览（`web/index.html` §屏幕预览，390×844 画框，对应 DESIGN.md §6）
 
 1. 首页 · 设备与配对（PageHeader 无返回 / 大按钮 / 文字按钮 / 设备卡）
-2. 设备页 · 会话列表（PageHeader 返回 + SegmentedControl + 会话卡 + 未读态）
-3. 聊天页（气泡 / 思维链折叠 / 工具卡 / 票据卡 / 系统行 / live 气泡 / 玻璃输入栏）
-4. 文件页（上传任务卡 进度·完成·失败 / 直连路径输入 / 最近下载分享）
+2. 设备页 · 会话列表（PageHeader 返回 + SegmentedControl droplet 指示条 + 会话卡标题/收藏星/未读态 + 超长标题省略）
+3. 聊天页（气泡 / 工具卡 / 文件卡 / live 气泡 / 思维链置底 / 玻璃输入栏：上传圆钮 + 发送钮）
+4. 文件页（目录浏览：面包屑 + 文件夹/文件行 / 最近下载分享）
 5. 设置页（本机名称 / KeyValueRow / 权限 / 数据 LinkRow / 关于）
 6. 底部抽屉 · 下载详情（遮罩 + 拖柄 + 进度 + 暂停/取消）
 7. 令牌失效覆盖层 rescan（lock 图标 / 标题 / 说明 / 重新扫码 / 返回设备列表）
@@ -133,6 +139,16 @@ web/
 - `.t-page-enter-forward` / `.t-page-enter-back`（DESIGN.md §5 页面转场：160ms bellEase，±18% 宽；reduced-motion 关闭）。
 - `.t-splash*` 启动页组件 + 画廊第 8 个手机画框（2027-01-02，DESIGN.md §6.11：两个 T 动画合成应用图标 → 底部 InTend 字标；基线态=终态，`.is-play` 播动画，`[data-motion="reduced"]` / reduced-motion 不动画；画框下「重播动画」按钮由 `gallery.js` 重启 `.is-play`；双 T 颜色在飞行前段（10%–32%）由 `accent` 变 `accentInk`，不与同色图标底重合成隐形）。
 
+### 第二轮补件（2027-01-02 晚，InTend 反馈）
+
+- **分段 droplet 指示条**：新增 `js/components.js`（`window.TonightUI`）；`.t-segmented__indicator` + `.t-segmented.is-droplet`；参照 Tender `CaptureOverlay.qml` 的 `DropletBar`（x 260ms OutCubic、宽度 170ms OutCubic 到 1.22×、120ms OutBack(1.04) 收回）；`data-segmented` 约定保留（组件负责切 `.is-selected`）；item 去掉 `min-width:max-content` 改为等分 + 省略号；无 JS 回退旧填色。
+- **会话卡 + 左滑操作**：`.t-swipe-row`（`__actions` / `__content`）+ `.t-swipe-action`（`--favorite` accent 底 / `--delete` error 底，72dp 三键）；`.t-session-card__title-row` / `__title` / `__star`；标题与预览单行省略、`min-width:0` 防溢出；`TonightUI.bindSwipeRow(s)`（拖动跟手 / 42% 吸附 / 只开一行 / 焦点进操作区展开 / 吞掉拖动后的 click）。画廊新增 `#s-sessions` 展区。
+- **文件卡（会话内下载卡）**：`.t-ticket-card` 改列为 `__main`（icon / info / actions）+ `__progress`；状态 idle / running / done / error；`.t-ticket-card__meta.is-error` `__actions`；画廊更新三态示例。
+- **聊天输入栏**：`.t-composer__upload`（输入框右侧 48dp 圆钮）+ `.t-upload-tray`（输入栏上方临时上传任务，复用 `.t-upload-card`）；画廊聊天画框/交互演示同步。
+- **目录浏览**：`.t-crumbs` / `.t-crumb`（`.is-current`）/ `.t-crumb__sep`、`.t-file-row__chev`；文件页画框改为面包屑 + 文件夹/文件行 + 最近下载（移除上传区与路径输入框）。
+- **移除中转请求**：删 `.t-relay-card*`、画廊中转卡示例、抽屉按钮 `sheetRelay` 与 `#sheetRelay` 实体；聊天顶栏 relay 按钮示例换成 `more`。
+- **思维链置底**：画廊聊天气泡/演示与 live 气泡都把 `.t-reasoning` 放到回答最后；路径文字不再作为下载链接（会话下载只经文件卡）。
+
 ## 验证记录（2027-01-02，无头 Chromium，`file://`）
 
 - 控制台 / 页面错误：0；DOM：8 个手机画框（含启动页 Splash）、46 个图标格（含 `add`）、50 个 `data-icon` 全部挂载；`ol` / 骨架气泡 / 进度错误态 / 页面转场类 / `ticket-card` 左对齐均实测存在。
@@ -140,3 +156,11 @@ web/
 - 交互实测：主题深↔浅、强调色 `#AA00FF` ↔ `#0050EF`、减少动效、确认/危险对话框（开/关 + 结果 Toast）、手动输入抽屉（开/关）、rescan 覆盖层（开/关）、分段控件选择、思维链展开/收起、工具卡展开/收起、聊天输入栏（空禁用 → 输入启用 → 发送追加自己气泡并清空）、Ticket 演示按钮、Switch 开启态几何（knob 24×24 圆形，距右 4px，距上 4px）——全部通过。
 - 布局实测：分段控件竖向居中（容器 44 / 项 36，item 相对容器上下内距各 3px + 1px 边框 = 4px）且项有足够横向 padding（顶栏 `--sm`：124×38 容器、每项 56×30；展台：390×44 容器、每项 124×36；手机画框：342×44 容器、每项 108×36；均 `overflow=0`，不再出现「文字撑满竖向椭圆」）；原生滚动条全局隐藏（`* { scrollbar-width: none }` + `*::-webkit-scrollbar { display: none }`，textarea、页面、手机画框均无轨道/箭头，页面 `scrollWidth - clientWidth = 0`）。
 - 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png`（1280×8905 全页，含启动页画框）。
+
+### 第二轮验证（2027-01-02 晚，无头 Chromium，`file://`，`?theme=dark&accent=%23AA00FF`）
+
+- 控制台 / 页面错误 0；DOM：8 个手机画框、46 个图标格、63 个 `data-icon` 已挂载、5 个 `.t-segmented` 全部带 `.t-segmented__indicator` 且初始指示条与选中项矩形逐像素对齐；`.t-swipe-row` ×2；`.t-ticket-card` 7 个（5 个带 `__main`）；`.t-relay-card` 0、`#sheetRelay` 不存在；聊天演示第一颗对方气泡最后一块是 `.t-reasoning`；`.t-composer__upload` ×2、`.t-upload-tray` ×1、`.t-crumbs` ×1；页面 `scrollWidth - clientWidth = 0`。
+- droplet 动效实测（展台分段点「设置」）：点击后 2 条 WAAPI 动画（left / width）；~180ms 时指示条宽 150.98px（目标 124×1.22≈151）；~580ms 后收回到 124px、left=260px（与 item.offsetLeft 一致）、动画清空并写回内联样式。
+- 左滑实测（`#s-sessions` 第一行）：合成 PointerEvent 拖动 -130px 后 `pointerup` → `.is-open`、`transform: translateX(-216px)`、操作区 216px（收藏 / 重命名 / 删除）；在外部 pointerdown 后收回 `translateX(0)`、`.is-open` 移除。
+- 溢出实测：会话列表手机画框 `scrollWidth 374 = clientWidth 374`，三张卡均 342px；超长标题 `scrollWidth > clientWidth`（省略号生效，不撑破卡片）。
+- 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png` 重出（1280×9074）。

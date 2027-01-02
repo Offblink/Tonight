@@ -112,26 +112,39 @@ button:disabled { cursor: default; }
 .t-page-header__sub { color: var(--t-content-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t-page-header__actions { display: inline-flex; align-items: center; gap: 2px; flex: none; margin-top: 2px; }
 
-/* ============ SegmentedControl (DESIGN.md §4.4) ============ */
+/* ============ SegmentedControl (DESIGN.md §4.4, droplet indicator) ============ */
+/* Shared indicator (span.t-segmented__indicator, injected by js/components.js): stretches
+ * toward the newly selected item (Tender CaptureOverlay DropletBar: x 260ms OutCubic,
+ * width 170ms OutCubic to target*1.22, then 120ms OutBack settle to target).
+ * Without the indicator (old markup / no JS) the selected item keeps its accent fill. */
 .t-segmented {
-  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
+  position: relative; isolation: isolate;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px;
   align-items: center; height: 44px; padding: 0 4px; border-radius: var(--t-shape-full);
   background: var(--t-surface-container-high);
   border: 1px solid color-mix(in srgb, var(--t-outline-variant) 50%, transparent);
 }
+.t-segmented__indicator {
+  position: absolute; left: 4px; top: 3px; width: 0; height: 36px; z-index: 0;
+  border-radius: var(--t-shape-full); background: var(--t-accent);
+  pointer-events: none; will-change: left, width;
+}
 .t-segmented__item {
+  position: relative; z-index: 1;
   display: inline-flex; align-items: center; justify-content: center;
-  height: 36px; padding: 0 18px; min-width: max-content; white-space: nowrap;
-  border-radius: var(--t-shape-full);
+  height: 36px; padding: 0 12px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border-radius: var(--t-shape-full); background: transparent;
   color: var(--t-content-variant);
   font-family: var(--t-font); font-size: 14px; line-height: 20px; font-weight: 500;
   transition: background-color var(--t-motion-fast-effects), color var(--t-motion-fast-effects);
 }
 .t-segmented__item:active { background: color-mix(in srgb, var(--t-content) 12%, transparent); }
-.t-segmented__item.is-selected { background: var(--t-accent); color: var(--t-accent-ink); }
+.t-segmented__item.is-selected { color: var(--t-accent-ink); }
+.t-segmented:not(.is-droplet) .t-segmented__item.is-selected { background: var(--t-accent); }
 /* Compact toolbar variant (gallery top bar only; in-app keeps the 44/36 spec) */
 .t-segmented--sm { height: 38px; padding: 0 4px; gap: 2px; }
 .t-segmented--sm .t-segmented__item { height: 30px; padding: 0 14px; }
+.t-segmented--sm .t-segmented__indicator { height: 30px; top: 3px; }
 
 /* ============ Sections / rows (DESIGN.md §4.5) ============ */
 .t-section {
@@ -453,21 +466,27 @@ button:disabled { cursor: default; }
 .t-tool-card__toggle { color: color-mix(in srgb, var(--t-content) 55%, transparent); align-self: flex-start; }
 .t-bubble--self .t-tool-card { background: color-mix(in srgb, var(--t-content) 6%, transparent); }
 
+/* File card (in-chat download card, DESIGN.md §4.15). Column: __main row (icon / info / actions)
+ * + __progress bar while downloading. States: idle (下载) / running (progress + 取消) /
+ * done (✓ 已保存 + 分享) / error (__meta.is-error + 重试). */
 .t-ticket-card {
-  display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 8px; width: 100%; min-width: 0; padding: 10px 12px;
   border-radius: var(--t-shape-md); background: var(--t-surface-container-low);
   border: 1px solid color-mix(in srgb, var(--t-outline-variant) 50%, transparent);
   color: var(--t-content);
   text-align: left;
 }
 .t-bubble--self .t-ticket-card { background: color-mix(in srgb, var(--t-content) 6%, transparent); }
+.t-ticket-card__main { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .t-ticket-card__icon { display: inline-flex; color: var(--t-content-variant); flex: none; }
 .t-ticket-card__info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .t-ticket-card__name { color: var(--t-content); font-family: var(--t-font); font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t-ticket-card__meta { color: var(--t-content-variant); font-family: var(--t-font); font-size: 12px; line-height: 16px; font-weight: 500; }
+.t-ticket-card__meta.is-error { color: var(--t-error); }
 .t-ticket-card__done { color: var(--t-primary); }
+.t-ticket-card__actions { display: inline-flex; align-items: center; gap: 4px; flex: none; }
 .t-ticket-card .t-btn { height: 32px; padding: 0 12px; min-width: 0; flex: none; }
-.t-ticket-card__progress { width: 100%; margin-top: 4px; }
+.t-ticket-card__progress { width: 100%; }
 
 .t-system-line {
   align-self: center; max-width: 92%; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
@@ -512,20 +531,19 @@ button:disabled { cursor: default; }
 .t-send-btn:active { transform: scale(0.96); background: color-mix(in srgb, #000 12%, var(--t-accent)); }
 .t-send-btn:disabled { background: var(--t-surface-container-highest); color: color-mix(in srgb, var(--t-content-variant) 45%, transparent); transform: none; }
 .t-send-btn .t-spinner { width: 18px; height: 18px; }
-
-.t-relay-card {
-  display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 12px;
-  border-radius: var(--t-shape-lg); background: var(--t-surface-container-low);
+/* Upload button right of the composer input (secondary circle). */
+.t-composer__upload {
+  width: 48px; height: 48px; border-radius: var(--t-shape-full); flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--t-surface-container-high); color: var(--t-content);
   border: 1px solid color-mix(in srgb, var(--t-outline-variant) 50%, transparent);
+  transition: background-color var(--t-motion-fast-effects), transform 160ms var(--t-ease-out);
 }
-.t-relay-card__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.t-relay-card__title { color: var(--t-content); font-family: var(--t-font); font-size: 14px; line-height: 20px; font-weight: 500; }
-.t-relay-card__status { color: var(--t-primary); white-space: nowrap; }
-.t-relay-card__status.is-ok { color: var(--t-content-variant); }
-.t-relay-card__status.is-err { color: var(--t-error); }
-.t-relay-card__body { color: var(--t-content); font-family: var(--t-font); font-size: 14px; line-height: 20px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.t-relay-card__result { color: var(--t-content-variant); font-family: var(--t-font); font-size: 12px; line-height: 16px; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
-.t-relay-card__error { color: var(--t-error); }
+.t-composer__upload:active { transform: scale(0.96); background: var(--t-surface-container-highest); }
+.t-composer__upload:disabled { opacity: 0.45; pointer-events: none; }
+/* Transient upload tasks shown above the composer while uploading / failed. */
+.t-upload-tray { display: flex; flex-direction: column; gap: 8px; }
+.t-upload-tray .t-upload-card { padding: 10px 12px; }
 
 /* ============ Upload task / file row ============ */
 .t-upload-card {
@@ -554,6 +572,22 @@ button:disabled { cursor: default; }
 .t-file-row__name { color: var(--t-content); font-family: var(--t-font); font-size: 14px; line-height: 20px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t-file-row__meta { color: var(--t-content-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t-file-row__action { flex: none; }
+.t-file-row__chev { color: var(--t-content-variant); font-size: 20px; line-height: 1; flex: none; }
+
+/* Folder browser breadcrumb (DESIGN.md §6.7): horizontal scroll, current = primary 600. */
+.t-crumbs {
+  display: flex; align-items: center; gap: 2px; width: 100%; min-width: 0;
+  overflow-x: auto; padding: 2px 0; -webkit-overflow-scrolling: touch;
+}
+.t-crumb {
+  display: inline-flex; align-items: center; height: 32px; padding: 0 10px; flex: none;
+  border-radius: var(--t-shape-full); background: transparent; color: var(--t-content-variant);
+  font-family: var(--t-font); font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap;
+  transition: background-color var(--t-motion-fast-effects), color var(--t-motion-fast-effects);
+}
+.t-crumb:active { background: color-mix(in srgb, var(--t-content) 10%, transparent); }
+.t-crumb.is-current { color: var(--t-primary); font-weight: 600; }
+.t-crumb__sep { color: var(--t-content-variant); font-size: 14px; flex: none; opacity: 0.7; }
 
 /* ============ Rescan overlay (DESIGN.md §4.16) ============ */
 .t-rescan { position: fixed; inset: 0; z-index: 1100; display: none; align-items: center; justify-content: center; padding: 24px; }
@@ -571,9 +605,40 @@ button:disabled { cursor: default; }
 .t-rescan__message { margin: 0 0 8px; color: var(--t-content-variant); }
 .t-rescan__card .t-btn { width: 100%; }
 
+/* ============ Swipe row (mobile session actions, DESIGN.md §6.5) ============ */
+/* Structure: .t-swipe-row > .t-swipe-row__actions (behind, right-aligned) + .t-swipe-row__content.
+ * Swipe left reveals 收藏 / 重命名 / 删除; behavior in js/components.js (TonightUI.bindSwipeRow). */
+.t-swipe-row {
+  position: relative; width: 100%; max-width: 100%; min-width: 0;
+  overflow: hidden; border-radius: var(--t-shape-lg);
+}
+.t-swipe-row__actions {
+  position: absolute; top: 0; right: 0; bottom: 0; display: flex; align-items: stretch;
+  border-radius: 0 var(--t-shape-lg) var(--t-shape-lg) 0; overflow: hidden;
+}
+.t-swipe-action {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  width: 72px; flex: none; padding: 0; border: 0; height: 100%;
+  background: var(--t-surface-container-high); color: var(--t-content);
+  font-family: var(--t-font); font-size: 12px; line-height: 16px; font-weight: 500;
+  transition: filter var(--t-motion-fast-effects);
+}
+.t-swipe-action:active { filter: brightness(1.12); }
+.t-swipe-action--favorite { background: var(--t-accent); color: var(--t-accent-ink); }
+.t-swipe-action--delete { background: var(--t-error); color: var(--t-content-error); }
+.t-swipe-row__content {
+  position: relative; z-index: 1; width: 100%; min-width: 0;
+  touch-action: pan-y;
+  transition: transform 240ms var(--t-ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-swipe-row__content { transition: none; }
+}
+
 /* ============ Session card (DESIGN.md §6.5) ============ */
 .t-session-card {
-  display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 10px 14px;
+  display: flex; flex-direction: column; gap: 3px; width: 100%; max-width: 100%; min-width: 0;
+  padding: 10px 14px; overflow: hidden;
   border-radius: var(--t-shape-lg); background: var(--t-surface-container-low);
   border: 1px solid color-mix(in srgb, var(--t-outline-variant) 35%, transparent);
   text-align: left; transition: background-color var(--t-motion-fast-effects), border-color var(--t-motion-fast-effects),
@@ -581,10 +646,21 @@ button:disabled { cursor: default; }
 }
 .t-session-card:active { background: var(--t-surface-container-high); transform: scale(0.997); }
 .t-session-card.is-unread { border-color: color-mix(in srgb, var(--t-error) 55%, transparent); }
-.t-session-card__meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.t-session-card__title-row { display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
+.t-session-card__title {
+  flex: 1; min-width: 0; color: var(--t-content);
+  font-family: var(--t-font); font-size: 14px; line-height: 20px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.t-session-card__star { display: inline-flex; flex: none; color: var(--t-accent); }
+.t-session-card__meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
 .t-session-card__unread { display: inline-flex; align-items: center; gap: 4px; color: var(--t-error); }
 .t-session-card__unread .t-bubble__unread { width: 8px; height: 8px; }
-.t-session-card__preview { color: var(--t-content); font-family: var(--t-font); font-size: 14px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-session-card__preview {
+  display: block; min-width: 0; max-width: 100%;
+  color: var(--t-content); font-family: var(--t-font); font-size: 14px; line-height: 20px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
 
 /* ============ Page transition (DESIGN.md §5: 160ms bellEase, ±18% width) ============ */
 .t-page-enter-forward { animation: t-page-in-forward 160ms var(--t-ease-bell); }

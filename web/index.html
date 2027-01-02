@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./css/intend.css">
   <link rel="stylesheet" href="./css/gallery.css">
   <script defer src="./js/icons.js"></script>
+  <script defer src="./js/components.js"></script>
   <script defer src="./js/gallery.js"></script>
 </head>
 <body>
@@ -64,6 +65,7 @@
     <a href="#s-pageheader">顶栏</a>
     <a href="#s-segmented">分段</a>
     <a href="#s-cards">卡片</a>
+    <a href="#s-sessions">会话与左滑</a>
     <a href="#s-inputs">输入</a>
     <a href="#s-banners">横幅</a>
     <a href="#s-feedback">反馈</a>
@@ -144,6 +146,10 @@
                   <span class="t-btn t-btn--primary t-btn--sm">新建会话</span>
                 </div>
                 <div class="t-session-card is-unread">
+                  <div class="t-session-card__title-row">
+                    <span class="t-session-card__title">季度报表整理</span>
+                    <span class="t-session-card__star" data-icon="favorite" data-icon-size="14"></span>
+                  </div>
                   <div class="t-session-card__meta">
                     <span class="t-session-card__unread"><span class="t-bubble__unread"></span><span class="t-caption">2 条未读</span></span>
                     <span class="t-caption t-muted">3 条消息</span>
@@ -152,6 +158,9 @@
                   <span class="t-session-card__preview">对方信使：好的，我把文件发你</span>
                 </div>
                 <div class="t-session-card">
+                  <div class="t-session-card__title-row">
+                    <span class="t-session-card__title">我的手机</span>
+                  </div>
                   <div class="t-session-card__meta">
                     <span class="t-caption t-muted">1 条消息</span>
                     <span class="t-caption t-muted">昨天 20:10</span>
@@ -159,6 +168,9 @@
                   <span class="t-session-card__preview">我：帮我整理桌面截图…</span>
                 </div>
                 <div class="t-session-card">
+                  <div class="t-session-card__title-row">
+                    <span class="t-session-card__title">一个非常非常长的会话名称用来验证省略号不会把卡片撑出屏幕</span>
+                  </div>
                   <div class="t-session-card__meta">
                     <span class="t-caption t-muted">1 条消息</span>
                     <span class="t-caption t-muted">1 月 1 日</span>
@@ -180,11 +192,8 @@
               <div class="t-page-header t-page-header--sub">
                 <button type="button" class="t-page-header__back" data-icon="back" data-icon-size="24" aria-label="返回"></button>
                 <div class="t-page-header__titles">
-                  <h2 class="t-headline t-page-header__title">我的电脑</h2>
+                  <h2 class="t-headline t-page-header__title">季度报表整理</h2>
                   <span class="t-body-md t-page-header__sub">12 条消息 · 14:32</span>
-                </div>
-                <div class="t-page-header__actions">
-                  <button type="button" class="t-icon-btn t-icon-btn--sm" data-icon="relay" data-icon-size="20" aria-label="请求另一台电脑"></button>
                 </div>
               </div>
               <div class="g-phone__chat">
@@ -197,22 +206,24 @@
                         <span class="t-caption t-bubble__time">14:30</span>
                       </div>
                       <div class="t-bubble__body"><p>好的，我把<b>报表</b>发给你。</p></div>
-                      <div class="t-reasoning">
-                        <div class="t-reasoning__head"><span class="t-reasoning__label">思维链</span><span class="t-reasoning__toggle">展开</span></div>
-                        <div class="t-reasoning__body">用户要报表，先确认文件位置，再生成文件卡。</div>
-                      </div>
                       <div class="t-tool-card">
                         <div class="t-tool-card__head"><span class="t-tool-card__ok">✓</span><span class="t-tool-card__name">读取文件</span><span class="t-tool-card__op">read</span><span class="t-tool-card__ms">12 ms</span></div>
                         <span class="t-caption t-tool-card__args">C:\Users\Public\报表.xlsx</span>
                         <span class="t-caption t-tool-card__result">工作簿：3 个工作表 · 128 行</span>
                       </div>
                       <div class="t-ticket-card">
-                        <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
-                        <span class="t-ticket-card__info">
-                          <span class="t-ticket-card__name">报表.xlsx</span>
-                          <span class="t-ticket-card__meta">2.1 MB · 点击下载</span>
-                        </span>
-                        <button type="button" class="t-btn t-btn--primary">下载</button>
+                        <div class="t-ticket-card__main">
+                          <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
+                          <span class="t-ticket-card__info">
+                            <span class="t-ticket-card__name">报表.xlsx</span>
+                            <span class="t-ticket-card__meta">2.1 MB</span>
+                          </span>
+                          <span class="t-ticket-card__actions"><button type="button" class="t-btn t-btn--primary t-btn--sm">下载</button></span>
+                        </div>
+                      </div>
+                      <div class="t-reasoning">
+                        <div class="t-reasoning__head"><span class="t-reasoning__label">思维链</span><span class="t-reasoning__toggle">展开</span></div>
+                        <div class="t-reasoning__body">用户要报表，先确认文件位置，再生成文件卡。</div>
                       </div>
                     </div>
                   </div>
@@ -222,10 +233,9 @@
                         <span class="t-caption t-bubble__sender">我</span>
                         <span class="t-caption t-bubble__time">14:31</span>
                       </div>
-                      <div class="t-bubble__body"><p>把 <span class="t-link">C:\Users\Public\报表.xlsx</span> 发我</p></div>
+                      <div class="t-bubble__body"><p>把 C:\Users\Public\报表.xlsx 发我</p></div>
                     </div>
                   </div>
-                  <div class="t-system-line">已上传 report.zip</div>
                   <div class="t-msg t-msg--other">
                     <div class="t-bubble t-bubble--other t-live-bubble">
                       <div class="t-bubble__meta">
@@ -243,12 +253,13 @@
               <div class="t-composer g-phone__bar">
                 <div class="t-composer__row">
                   <div class="t-input t-input--composer"><textarea rows="1" placeholder="输入消息…" aria-label="输入消息"></textarea></div>
+                  <button type="button" class="t-composer__upload" aria-label="上传文件"><span data-icon="upload" data-icon-size="20"></span></button>
                   <button type="button" class="t-send-btn" disabled aria-label="发送"><span data-icon="send" data-icon-size="20"></span></button>
                 </div>
               </div>
             </div>
           </div>
-          <span class="t-caption g-phone-label">聊天页 · 气泡 / 思维链 / 工具卡 / 票据 / live / 输入栏</span>
+          <span class="t-caption g-phone-label">聊天页 · 气泡 / 工具卡 / 文件卡 / live / 思维链置底 / 输入栏（上传 + 发送）</span>
         </div>
 
         <!-- 4. 文件 -->
@@ -272,44 +283,32 @@
               </div>
               <div class="g-phone__scroll">
                 <div class="t-section">
-                  <h3 class="t-title-md t-section__title">上传到电脑</h3>
-                  <button type="button" class="t-btn t-btn--primary t-btn--block"><span data-icon="upload" data-icon-size="18"></span>选择文件上传</button>
-                  <span class="t-caption t-muted">文件会保存到电脑的接收目录</span>
-                  <div class="t-upload-card">
-                    <div class="t-upload-card__head">
-                      <span class="t-upload-card__name">report.zip</span>
-                      <span class="t-caption t-upload-card__status">上传中 60%</span>
-                    </div>
-                    <div class="t-progress" style="--value:0.6"><span class="t-progress__fill"></span></div>
-                    <div class="t-upload-card__meta">
-                      <span class="t-caption">已发送 60 / 100 MB</span>
-                      <button type="button" class="t-btn t-btn--text t-btn--xs">取消</button>
-                    </div>
-                  </div>
-                  <div class="t-upload-card">
-                    <div class="t-upload-card__head">
-                      <span class="t-upload-card__name">截图.png</span>
-                      <span class="t-caption t-upload-card__status is-ok">✓ 已存到电脑</span>
-                    </div>
-                    <span class="t-caption t-upload-card__path">C:\Users\Public\Documents\截图.png</span>
-                  </div>
-                  <div class="t-upload-card">
-                    <div class="t-upload-card__head">
-                      <span class="t-upload-card__name">视频.mp4</span>
-                      <span class="t-caption t-upload-card__status is-error">上传失败</span>
-                    </div>
-                    <div class="t-upload-card__meta">
-                      <span class="t-caption">连接中断，已上传的部分会保留</span>
-                      <button type="button" class="t-btn t-btn--outline t-btn--xs">重试</button>
-                    </div>
-                  </div>
-                </div>
-                <div class="t-section">
                   <h3 class="t-title-md t-section__title">从电脑取文件</h3>
-                  <div class="t-field-row">
-                    <label class="t-input"><input type="text" placeholder="粘贴文件路径，如 C:\…\a.zip" aria-label="从电脑取文件路径"></label>
-                    <button type="button" class="t-btn t-btn--primary">获取</button>
+                  <div class="t-crumbs">
+                    <button type="button" class="t-crumb is-current">C:\</button>
+                    <span class="t-crumb__sep">›</span>
+                    <button type="button" class="t-crumb">Users</button>
+                    <span class="t-crumb__sep">›</span>
+                    <button type="button" class="t-crumb">Public</button>
                   </div>
+                  <button type="button" class="t-file-row">
+                    <span class="t-file-row__icon" data-icon="folder" data-icon-size="20"></span>
+                    <span class="t-file-row__text"><span class="t-file-row__name">Documents</span></span>
+                    <span class="t-file-row__chev">›</span>
+                  </button>
+                  <button type="button" class="t-file-row">
+                    <span class="t-file-row__icon" data-icon="folder" data-icon-size="20"></span>
+                    <span class="t-file-row__text"><span class="t-file-row__name">图片</span></span>
+                    <span class="t-file-row__chev">›</span>
+                  </button>
+                  <button type="button" class="t-file-row">
+                    <span class="t-file-row__icon" data-icon="file" data-icon-size="20"></span>
+                    <span class="t-file-row__text">
+                      <span class="t-file-row__name">报表.xlsx</span>
+                      <span class="t-caption t-file-row__meta">2.1 MB</span>
+                    </span>
+                    <span class="t-ticket-card__icon" data-icon="download" data-icon-size="18"></span>
+                  </button>
                 </div>
                 <div class="t-section">
                   <h3 class="t-title-md t-section__title">最近下载</h3>
@@ -333,7 +332,7 @@
               </div>
             </div>
           </div>
-          <span class="t-caption g-phone-label">文件页 · 上传任务 / 直连路径 / 最近下载</span>
+          <span class="t-caption g-phone-label">文件页 · 目录浏览（面包屑 + 文件夹/文件行）/ 最近下载</span>
         </div>
 
         <!-- 5. 设置 -->
@@ -526,7 +525,7 @@
         <button type="button" class="t-btn t-btn--outline t-btn--xs">重试</button>
         <button type="button" class="t-btn t-btn--danger">移除</button>
         <button type="button" class="t-icon-btn" data-icon="back" data-icon-size="24" aria-label="返回"></button>
-        <button type="button" class="t-icon-btn" data-icon="relay" data-icon-size="22" aria-label="请求另一台电脑"></button>
+        <button type="button" class="t-icon-btn" data-icon="share" data-icon-size="20" aria-label="分享"></button>
         <button type="button" class="t-icon-btn" data-icon="more" data-icon-size="20" aria-label="更多" disabled></button>
       </div>
       <p class="t-caption g-note">StateLayer：按压 14% / 12% content 叠色，焦点环 2px accent；按下缩放 0.96（90ms OutCubic）。触屏不依赖 hover。</p>
@@ -548,7 +547,7 @@
                 <span class="t-body-md t-page-header__sub">192.168.1.8:47658 · 已连接</span>
               </div>
               <div class="t-page-header__actions">
-                <button type="button" class="t-icon-btn t-icon-btn--sm" data-icon="relay" data-icon-size="20" aria-label="请求另一台电脑"></button>
+                <button type="button" class="t-icon-btn t-icon-btn--sm" data-icon="more" data-icon-size="20" aria-label="更多"></button>
               </div>
             </div>
           </div>
@@ -573,7 +572,7 @@
                 <span class="t-body-md t-page-header__sub">12 条消息 · 14:32</span>
               </div>
               <div class="t-page-header__actions">
-                <button type="button" class="t-icon-btn t-icon-btn--sm" data-icon="relay" data-icon-size="20" aria-label="请求另一台电脑"></button>
+                <button type="button" class="t-icon-btn t-icon-btn--sm" data-icon="more" data-icon-size="20" aria-label="更多"></button>
               </div>
             </div>
             <div style="padding:14px 16px; display:flex; flex-direction:column; gap:8px">
@@ -589,13 +588,14 @@
 
   <!-- ==================== 分段控件 ==================== -->
   <section class="g-section" id="s-segmented">
-    <p class="t-caption g-label">分段控件 · SegmentedControl（替代桌面侧栏：会话 | 文件 | 设置；高 44，项高 36，等分）</p>
+    <p class="t-caption g-label">分段控件 · SegmentedControl（替代桌面侧栏：会话 | 文件 | 设置；高 44，项高 36，等分；共享 droplet 指示条：x 260ms OutCubic，宽度 170ms OutCubic 伸长到 1.22× 再 120ms OutBack 收回 —— 参照 Tender CaptureOverlay DropletBar）</p>
     <div class="g-board">
       <div class="t-segmented" data-segmented role="tablist" aria-label="设备页面" style="max-width:390px">
         <button type="button" class="t-segmented__item is-selected" aria-selected="true">会话</button>
         <button type="button" class="t-segmented__item" aria-selected="false">文件</button>
         <button type="button" class="t-segmented__item" aria-selected="false">设置</button>
       </div>
+      <p class="t-caption g-note">指示条 span.t-segmented__indicator 由 js/components.js（TonightUI.mountSegmented）创建与驱动；无 JS 时回退到选中项填 accent 底色。点击切换可见伸长回弹动效。</p>
     </div>
   </section>
 
@@ -668,6 +668,73 @@
             <h3 class="t-title-md t-info-card__title">InfoCard · 说明块</h3>
             <p class="t-body-md t-muted" style="margin:0">同 SettingSection 但无条目；正文用 caption / bodyMedium 的 contentVariant。</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 会话与左滑 ==================== -->
+  <section class="g-section" id="s-sessions">
+    <p class="t-caption g-label">会话卡与左滑操作 · Session card + SwipeRow（移动端左滑露出 收藏 / 重命名 / 删除；标题与预览单行省略，不撑破卡片）</p>
+    <div class="g-board">
+      <div class="g-grid-2">
+        <div class="g-col">
+          <span class="t-caption g-muted">左滑第一张卡（拖动或点按钮）；标题/预览过长时单行省略</span>
+          <div class="t-swipe-row" data-swipe-row style="max-width:390px">
+            <div class="t-swipe-row__actions" role="group" aria-label="会话操作">
+              <button type="button" class="t-swipe-action t-swipe-action--favorite" onclick="window.IntendGallery && window.IntendGallery.showToast('已收藏（演示）')"><span data-icon="favorite" data-icon-size="18"></span><span>收藏</span></button>
+              <button type="button" class="t-swipe-action" onclick="window.IntendGallery && window.IntendGallery.showToast('重命名（演示）')"><span data-icon="edit" data-icon-size="18"></span><span>重命名</span></button>
+              <button type="button" class="t-swipe-action t-swipe-action--delete" onclick="window.IntendGallery && window.IntendGallery.showToast('删除（演示）')"><span data-icon="delete" data-icon-size="18"></span><span>删除</span></button>
+            </div>
+            <div class="t-swipe-row__content">
+              <button type="button" class="t-session-card is-unread">
+                <div class="t-session-card__title-row">
+                  <span class="t-session-card__title">一个非常非常长的会话名称用来验证省略号不会把卡片撑出屏幕</span>
+                  <span class="t-session-card__star" data-icon="favorite" data-icon-size="14"></span>
+                </div>
+                <div class="t-session-card__meta">
+                  <span class="t-session-card__unread"><span class="t-bubble__unread"></span><span class="t-caption">2 条未读</span></span>
+                  <span class="t-caption t-muted">3 条消息</span>
+                  <span class="t-caption t-muted">14:32</span>
+                </div>
+                <span class="t-session-card__preview">对方信使：好的，我把季度报表与明细一起发你，记得先解压再核对一遍金额。</span>
+              </button>
+            </div>
+          </div>
+          <div class="t-swipe-row" data-swipe-row style="max-width:390px">
+            <div class="t-swipe-row__actions" role="group" aria-label="会话操作">
+              <button type="button" class="t-swipe-action t-swipe-action--favorite"><span data-icon="favorite" data-icon-size="18"></span><span>取消收藏</span></button>
+              <button type="button" class="t-swipe-action"><span data-icon="edit" data-icon-size="18"></span><span>重命名</span></button>
+              <button type="button" class="t-swipe-action t-swipe-action--delete"><span data-icon="delete" data-icon-size="18"></span><span>删除</span></button>
+            </div>
+            <div class="t-swipe-row__content">
+              <button type="button" class="t-session-card">
+                <div class="t-session-card__title-row">
+                  <span class="t-session-card__title">我的手机</span>
+                  <span class="t-session-card__star" data-icon="favorite" data-icon-size="14"></span>
+                </div>
+                <div class="t-session-card__meta">
+                  <span class="t-caption t-muted">1 条消息</span>
+                  <span class="t-caption t-muted">昨天 20:10</span>
+                </div>
+                <span class="t-session-card__preview">我：帮我整理桌面截图…</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="g-col">
+          <span class="t-caption g-muted">普通会话卡（未收藏 / 未读边框 error 55%）</span>
+          <div class="t-session-card" style="max-width:390px">
+            <div class="t-session-card__title-row">
+              <span class="t-session-card__title">季度报表整理</span>
+            </div>
+            <div class="t-session-card__meta">
+              <span class="t-caption t-muted">3 条消息</span>
+              <span class="t-caption t-muted">14:32</span>
+            </div>
+            <span class="t-session-card__preview">对方信使：好的，我把文件发你</span>
+          </div>
+          <p class="t-caption g-note">SwipeRow：<span class="t-mono">.t-swipe-row &gt; .t-swipe-row__actions + .t-swipe-row__content</span>；拖动跟手，松手按 42% 阈值吸附；同时只开一行；焦点进入操作区也会展开；横向拖动后的 click 被吞掉不会误进会话。收藏 = accent 底，删除 = error 底。</p>
         </div>
       </div>
     </div>
@@ -812,14 +879,13 @@
       <div class="g-row">
         <button type="button" class="t-btn t-btn--outline" data-sheet-open="sheetManual">手动输入地址</button>
         <button type="button" class="t-btn t-btn--outline" data-sheet-open="sheetDownload">下载详情</button>
-        <button type="button" class="t-btn t-btn--outline" data-sheet-open="sheetRelay">请求另一台电脑</button>
       </div>
     </div>
   </section>
 
   <!-- ==================== 聊天组件 ==================== -->
   <section class="g-section" id="s-chat">
-    <p class="t-caption g-label">聊天组件 · 气泡 / Markdown / 思维链 / 工具卡 / 票据卡 / 系统行 / live / 流错误 / 中转卡 / 输入栏（DESIGN.md §4.15）</p>
+    <p class="t-caption g-label">聊天组件 · 气泡 / Markdown / 工具卡 / 文件卡 / 思维链（置底）/ 系统行 / live / 流错误 / 输入栏（上传 + 发送）（DESIGN.md §4.15）</p>
     <div class="g-board">
       <div class="g-grid-2">
         <div class="g-col">
@@ -834,15 +900,7 @@
                       <span class="t-caption t-bubble__sender">对方信使</span>
                       <span class="t-caption t-bubble__time">14:30</span>
                     </div>
-                    <div class="t-bubble__body"><p>好的，我把<b>报表</b>发给你。路径：<span class="t-link">C:\Users\Public\报表.xlsx</span></p><ol><li>核对文件</li><li>发送票据</li></ol></div>
-                    <div class="t-reasoning">
-                      <button type="button" class="t-reasoning__head" data-reasoning-toggle>
-                        <span class="t-reasoning__label">思维链</span>
-                        <span class="t-reasoning__toggle" data-reasoning-label>展开</span>
-                      </button>
-                      <div class="t-reasoning__body">用户要季度报表。
-我先在公共文档中找到报表.xlsx，确认存在后调用 send_files 生成票据。</div>
-                    </div>
+                    <div class="t-bubble__body"><p>好的，我把<b>报表</b>发给你。路径：C:\Users\Public\报表.xlsx</p><ol><li>核对文件</li><li>发送文件卡</li></ol></div>
                     <div class="t-tool-card">
                       <div class="t-tool-card__head">
                         <span class="t-tool-card__ok">✓</span>
@@ -855,12 +913,24 @@
                       <button type="button" class="t-caption t-tool-card__toggle" data-tool-toggle data-tool-label>展开</button>
                     </div>
                     <div class="t-ticket-card">
-                      <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
-                      <span class="t-ticket-card__info">
-                        <span class="t-ticket-card__name">报表.xlsx</span>
-                        <span class="t-ticket-card__meta">2.1 MB · 点击下载</span>
-                      </span>
-                      <button type="button" class="t-btn t-btn--primary" data-ticket-download>下载</button>
+                      <div class="t-ticket-card__main">
+                        <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
+                        <span class="t-ticket-card__info">
+                          <span class="t-ticket-card__name">报表.xlsx</span>
+                          <span class="t-ticket-card__meta">2.1 MB</span>
+                        </span>
+                        <span class="t-ticket-card__actions">
+                          <button type="button" class="t-btn t-btn--primary t-btn--sm" data-ticket-download>下载</button>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="t-reasoning">
+                      <button type="button" class="t-reasoning__head" data-reasoning-toggle>
+                        <span class="t-reasoning__label">思维链</span>
+                        <span class="t-reasoning__toggle" data-reasoning-label>展开</span>
+                      </button>
+                      <div class="t-reasoning__body">用户要季度报表。
+我先在公共文档中找到报表.xlsx，确认存在后调用 send_files 生成文件卡。</div>
                     </div>
                   </div>
                 </div>
@@ -871,7 +941,7 @@
                       <span class="t-caption t-bubble__time">14:31</span>
                       <span class="t-caption t-bubble__status">发送中</span>
                     </div>
-                    <div class="t-bubble__body"><p>把 <span class="t-link">C:\Users\Public\报表.xlsx</span> 发我</p></div>
+                    <div class="t-bubble__body"><p>把 C:\Users\Public\报表.xlsx 发我</p></div>
                   </div>
                 </div>
                 <div class="t-msg t-msg--self">
@@ -885,7 +955,6 @@
                     <button type="button" class="t-btn t-btn--outline t-btn--xs t-bubble__retry">重试</button>
                   </div>
                 </div>
-                <div class="t-system-line">已上传 report.zip</div>
                 <div class="t-msg t-msg--other">
                   <div class="t-bubble t-bubble--other t-live-bubble">
                     <div class="t-bubble__meta">
@@ -905,8 +974,22 @@
               </div>
             </div>
             <div class="t-composer" data-composer data-chat-target="#chatDemoList">
+              <div class="t-upload-tray">
+                <div class="t-upload-card">
+                  <div class="t-upload-card__head">
+                    <span class="t-upload-card__name">report.zip</span>
+                    <span class="t-caption t-upload-card__status">上传中 60%</span>
+                  </div>
+                  <div class="t-progress" style="--value:0.6"><span class="t-progress__fill"></span></div>
+                  <div class="t-upload-card__meta">
+                    <span class="t-caption">已发送 60 / 100 MB</span>
+                    <button type="button" class="t-btn t-btn--text t-btn--xs" data-toast="已取消上传（演示）">取消</button>
+                  </div>
+                </div>
+              </div>
               <div class="t-composer__row">
                 <div class="t-input t-input--composer"><textarea rows="1" placeholder="输入消息…" aria-label="输入消息"></textarea></div>
+                <button type="button" class="t-composer__upload" aria-label="上传文件" data-toast="演示：选择文件上传"><span data-icon="upload" data-icon-size="20"></span></button>
                 <button type="button" class="t-send-btn" data-send disabled aria-label="发送"><span data-icon="send" data-icon-size="20"></span></button>
               </div>
             </div>
@@ -927,54 +1010,42 @@
               </div>
             </div>
           </div>
-          <span class="t-caption g-muted">中转请求卡（进行中 / 失败）</span>
-          <div class="t-relay-card">
-            <div class="t-relay-card__head">
-              <span class="t-relay-card__title">请求另一台电脑 · 办公室电脑</span>
-              <span class="t-caption t-relay-card__status">进行中</span>
-            </div>
-            <div class="t-relay-card__body">把季度报表发给我</div>
-            <div class="t-progress t-progress--indeterminate"><span class="t-progress__fill"></span></div>
-          </div>
-          <div class="t-relay-card">
-            <div class="t-relay-card__head">
-              <span class="t-relay-card__title">请求另一台电脑 · 办公室电脑</span>
-              <span class="t-caption t-relay-card__status is-err">失败</span>
-            </div>
-            <div class="t-relay-card__body">把季度报表发给我</div>
-            <span class="t-relay-card__error">电脑正忙，稍后再试</span>
-          </div>
-          <span class="t-caption g-muted">票据卡（下载中 / 已完成）</span>
+          <span class="t-caption g-muted">文件卡（下载中 / 已完成 / 失败）</span>
           <div class="g-ticket-variants">
             <div class="t-ticket-card">
-              <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
-              <span class="t-ticket-card__info">
-                <span class="t-ticket-card__name">季度汇总.xlsx</span>
-                <span class="t-ticket-card__meta">已下载 1.0 / 2.1 MB</span>
-                <div class="t-progress t-ticket-card__progress" style="--value:0.48"><span class="t-progress__fill"></span></div>
-              </span>
+              <div class="t-ticket-card__main">
+                <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
+                <span class="t-ticket-card__info">
+                  <span class="t-ticket-card__name">季度汇总.xlsx</span>
+                  <span class="t-ticket-card__meta">下载中 48% · 1.0 / 2.1 MB</span>
+                </span>
+                <span class="t-ticket-card__actions"><button type="button" class="t-btn t-btn--text t-btn--xs">取消</button></span>
+              </div>
+              <div class="t-progress t-ticket-card__progress" style="--value:0.48"><span class="t-progress__fill"></span></div>
             </div>
             <div class="t-ticket-card">
-              <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
-              <span class="t-ticket-card__info">
-                <span class="t-ticket-card__name">报表.xlsx</span>
-                <span class="t-ticket-card__meta t-ticket-card__done">✓ 已保存 · 2.1 MB</span>
-              </span>
-              <button type="button" class="t-btn t-btn--text t-btn--sm">分享</button>
+              <div class="t-ticket-card__main">
+                <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
+                <span class="t-ticket-card__info">
+                  <span class="t-ticket-card__name">报表.xlsx</span>
+                  <span class="t-ticket-card__meta t-ticket-card__done">✓ 已保存 · 2.1 MB</span>
+                </span>
+                <span class="t-ticket-card__actions"><button type="button" class="t-btn t-btn--text t-btn--xs">分享</button></span>
+              </div>
             </div>
             <div class="t-ticket-card">
-              <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
-              <span class="t-ticket-card__info">
-                <span class="t-ticket-card__name">旧报告.pdf</span>
-                <span class="t-ticket-card__meta">480 KB · 已过期，请让电脑重新发送</span>
-              </span>
-              <button type="button" class="t-btn t-btn--primary" disabled>下载</button>
+              <div class="t-ticket-card__main">
+                <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
+                <span class="t-ticket-card__info">
+                  <span class="t-ticket-card__name">旧报告.pdf</span>
+                  <span class="t-ticket-card__meta is-error">文件已过期，请让电脑重新发送</span>
+                </span>
+                <span class="t-ticket-card__actions"><button type="button" class="t-btn t-btn--primary t-btn--sm" disabled>下载</button></span>
+              </div>
             </div>
           </div>
-          <span class="t-caption g-muted">系统行（多行）与工具卡失败态</span>
-          <div class="t-system-line is-multiline">
-            <span>已上传 报表.zip →</span><span class="t-link">C:\Users\Public\Documents\报表.zip</span>
-          </div>
+          <span class="t-caption g-muted">系统行与工具卡失败态</span>
+          <div class="t-system-line">已生成 2 个文件卡</div>
           <div class="t-tool-card">
             <div class="t-tool-card__head">
               <span class="t-tool-card__fail">✗</span>
@@ -1015,7 +1086,7 @@
   <section class="g-section" id="s-notes">
     <div class="t-info-card g-footer">
       <h3 class="t-title-md">关于 InTend 组件库（Web）</h3>
-      <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">按 <span class="t-mono">InTend/docs/DESIGN.md</span> §4 组件规范实现：按钮 / 顶栏 / 分段 / 卡片与分组 / 输入与开关 / 横幅 / 反馈 / Toast / 对话框 / 底部抽屉 / 聊天组件 / rescan 覆盖层 / 图标；§6 的 7 个屏幕规格用这些组件拼成手机画框预览。</span></div>
+      <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">按 <span class="t-mono">InTend/docs/DESIGN.md</span> §4 组件规范实现：按钮 / 顶栏 / 分段（droplet 指示条）/ 卡片与分组 / 会话卡与左滑操作 / 输入与开关 / 横幅 / 反馈 / Toast / 对话框 / 底部抽屉 / 聊天组件（工具卡 / 文件卡 / 思维链置底）/ 目录浏览 / rescan 覆盖层 / 图标；§6 的屏幕规格用这些组件拼成手机画框预览。</span></div>
       <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">令牌与 Tender 同源（<span class="t-mono">Expressive.qml</span>）：<span class="t-mono">css/expressive.css</span>（颜色 / 玻璃 / 形状 / 排版 / 动效）+ <span class="t-mono">css/intend.css</span>（触屏组件，类名 <span class="t-mono">.t-*</span>）。玻璃等 Qt 8 位色已由 <span class="t-mono">#AARRGGBB</span> 换算为 CSS <span class="t-mono">rgba()</span>。</span></div>
       <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">应用到 InTend：引 <span class="t-mono">css/expressive.css</span> + <span class="t-mono">css/intend.css</span> + <span class="t-mono">js/icons.js</span>，替换旧 <span class="t-mono">css/app.css</span> 的 DOM/样式层；逻辑模块（api / protocol / ndjson / upload / download / storage / platform）与 37 项单测不动。<span class="t-mono">gallery.css</span> / <span class="t-mono">gallery.js</span> 仅演示页，不要带入应用。</span></div>
       <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">默认跟随系统深浅（无偏好为深色），强调色 <span class="t-mono">#AA00FF</span>（Tender 出厂 violet）；表单 / 弹层 / 聊天等交互的参考接线在 <span class="t-mono">js/gallery.js</span>。</span></div>
@@ -1106,27 +1177,6 @@
     <div class="t-sheet__actions">
       <button type="button" class="t-btn t-btn--outline" data-dialog-close data-result="已暂停，可随时继续">暂停</button>
       <button type="button" class="t-btn t-btn--text" data-dialog-close>取消</button>
-    </div>
-  </div>
-</div>
-
-<div class="t-sheet" id="sheetRelay" aria-hidden="true">
-  <div class="t-sheet__backdrop"></div>
-  <div class="t-sheet__panel">
-    <div class="t-sheet__handle"></div>
-    <h2 class="t-title-md t-sheet__title">请求另一台电脑</h2>
-    <div class="t-sheet__body">
-      <span class="t-caption t-muted">让这台电脑去联系另一台已信任的电脑。</span>
-      <div class="g-row">
-        <button type="button" class="t-chip is-selected" data-chip-toggle>办公室电脑</button>
-        <button type="button" class="t-chip" data-chip-toggle>客厅电脑</button>
-        <button type="button" class="t-chip" data-chip-toggle>我的电脑</button>
-      </div>
-      <label class="t-input t-input--area"><textarea placeholder="例如：把报告发给我" aria-label="请求文本"></textarea></label>
-    </div>
-    <div class="t-sheet__actions">
-      <button type="button" class="t-btn t-btn--text" data-dialog-close>取消</button>
-      <button type="button" class="t-btn t-btn--primary" data-dialog-close data-result="已发送请求">发送请求</button>
     </div>
   </div>
 </div>

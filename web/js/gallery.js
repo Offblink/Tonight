@@ -1,4 +1,4 @@
-/* InTend Web 组件库 · 画廊交互（演示用；应用只引 css/intend.css + js/icons.js） */
+/* InTend Web 组件库 · 画廊交互（演示用；应用引 css/expressive.css + css/intend.css + js/icons.js + js/components.js） */
 (function () {
   var ICON = window.TonightIcon;
   var root = document.documentElement;
@@ -37,6 +37,11 @@
       el.classList.toggle('is-selected', on);
       el.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    var themeSeg = document.querySelector('[data-set-theme]');
+    if (themeSeg && window.TonightUI) {
+      var seg = themeSeg.closest('.t-segmented');
+      if (seg) window.TonightUI.segmentedSync(seg, true);
+    }
   }
   function setMotion(reduced) {
     if (reduced) root.setAttribute('data-motion', 'reduced');
@@ -195,13 +200,8 @@
       t.classList.toggle('is-selected');
       return;
     }
-    if ((t = ev.target.closest('[data-segmented] .t-segmented__item'))) {
-      var seg = t.closest('.t-segmented');
-      seg.querySelectorAll('.t-segmented__item').forEach(function (i) {
-        var sel = i === t;
-        i.classList.toggle('is-selected', sel);
-        i.setAttribute('aria-selected', sel ? 'true' : 'false');
-      });
+    if ((t = ev.target.closest('.t-swipe-action'))) {
+      if (window.TonightUI) window.TonightUI.closeSwipeRows(null);
       return;
     }
     if ((t = ev.target.closest('[data-reasoning-toggle]'))) {
@@ -286,6 +286,10 @@
 
     buildIconGrid();
     if (ICON) ICON.mountIcons(document);
+    if (window.TonightUI) {
+      window.TonightUI.mountSegmented(document);
+      window.TonightUI.bindSwipeRows(document);
+    }
 
     var picker = document.getElementById('accentPicker');
     if (picker) picker.addEventListener('input', function () { applyAccent(picker.value); });
