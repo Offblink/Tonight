@@ -270,6 +270,31 @@ button:disabled { cursor: default; }
 .t-toggle:active .t-toggle__knob { transform: scale(1.06); }
 [data-theme="light"] .t-toggle:not(.is-checked) .t-toggle__track { background: var(--t-surface-container-high); }
 
+/* ============ Accent swatches (DESIGN.md §4.17 外观设置；Tender SettingsAppearancePage 强调色移动化) ============
+ * 4 列网格：44dp 圆形色块（--sw）+ 名称 caption；选中项 content 色描边环（与 Tender 3px 描边同义）。 */
+.t-swatch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; width: 100%; }
+.t-swatch {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 0 4px;
+  border-radius: var(--t-shape-md); background: transparent; min-width: 0;
+  transition: background-color var(--t-motion-fast-effects);
+}
+.t-swatch:active { background: color-mix(in srgb, var(--t-content) 8%, transparent); }
+.t-swatch__dot {
+  width: 44px; height: 44px; border-radius: var(--t-shape-full); flex: none;
+  background: var(--sw, var(--t-accent));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.10);
+  transition: transform 160ms var(--t-ease-out-back), box-shadow var(--t-motion-fast-effects);
+}
+.t-swatch:active .t-swatch__dot { transform: scale(0.94); }
+.t-swatch.is-selected .t-swatch__dot {
+  box-shadow: 0 0 0 2px var(--t-surface-container-low), 0 0 0 4px var(--t-content), inset 0 0 0 1px rgba(0, 0, 0, 0.10);
+}
+.t-swatch__label {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--t-content-variant); font-family: var(--t-font); font-size: 12px; line-height: 16px; font-weight: 500;
+}
+.t-swatch.is-selected .t-swatch__label { color: var(--t-content); font-weight: 600; }
+
 /* ============ Banners (DESIGN.md §4.8) ============ */
 .t-banner {
   display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 12px 14px;

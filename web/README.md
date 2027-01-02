@@ -1,6 +1,6 @@
 # InTend Web 组件库（Tonight · HTML / CSS / JS）
 
-Tender 手机端 **InTend** 的 WebView 组件实现：按 `InTend/docs/DESIGN.md` §4（组件规范）与 §6（页面规格）落地，供 InTend `www/` 的 UI 层重写直接复用。零构建、无外部依赖、无图标字体、无 CDN；可直接双击打开，也可整体拷进 WebView。
+Tender 局域网配套端 **InTend** 的 WebView 组件实现：按 `InTend/docs/DESIGN.md` §4（组件规范）与 §6（页面规格）落地，供 InTend `www/` 的 UI 层重写直接复用。零构建、无外部依赖、无图标字体、无 CDN；可直接双击打开，也可整体拷进 WebView。
 
 与 `qml/` 的关系：`qml/` 是 Tender 桌面（PC）的 QML 组件与 Tonight 快照；`web/` 是 **InTend 手机端** 的 HTML / CSS / JS 端口（共用同一套 `Expressive.qml` 设计令牌：色板 / 形状 / 排版 / 动效 / 玻璃）。
 
@@ -99,6 +99,7 @@ web/
 | §4.14 底部抽屉 | `.t-sheet`（`.is-open`）/ `__backdrop` / `__panel` / `__handle` / `__title` / `__body` / `__actions` | 顶部圆角 28、拖柄 32×4、180ms bellEase 进场、最高 88% |
 | §4.15 聊天组件 | `.t-chat` / `.t-msg--self|--other` / `.t-bubble--self|--other`（`__meta` `__sender` `__time` `__status` `__unread` `__body` `__retry`）；`.t-reasoning`（`__head` `__label` `__toggle` `__body`，`.is-open`，`data-reasoning-toggle`；**DOM 顺序置顶** = 头行之后第一块：头行 → 思维链 → 正文 → 工具卡 → 传输说明 → 文件卡 → 重试；live 气泡同：头行 → 思维链 → 文本/占位 → 工具卡）；`.t-tool-card`（`__ok/__fail/__name/__op/__ms/__args/__result/__backup/__toggle`，`.is-expanded`，`data-tool-toggle`）；文件卡 `.t-ticket-card`（列：`__main` 行含 `__icon/__info(__name/__meta/__meta.is-error/__done)/__actions` + `__progress` 进度条；状态 idle 下载 / running 进度+取消 / done ✓已保存+打开 / error 重试；`.t-ticket-card--upload` = 本地上传凭据，无操作按钮）；Markdown 渲染：`.t-bubble__body` 与 `.t-md` 共用一套排版（h1–h4 / 段落 / 粗体 / 斜体 / 粗斜体 / 删除线 / 行内代码 / 围栏代码块 / 有序·无序·嵌套·任务列表 / 引用块 / 分隔线 / 表格 `.t-md__table-wrap` + `.t-md__table` / http(s) 链接）；`.t-system-line`（`.is-multiline`）；`.t-live-bubble`（`t-live-dots` 3 点 / `t-live-placeholder` / `t-live-text`）；`.t-stream-error`；`.t-composer`（`__row`）+ `.t-input--composer` + `.t-composer__upload`（输入框右侧上传圆钮）+ `.t-send-btn`；`.t-upload-tray`（输入栏上方临时上传任务区，无持久记录） | 气泡 max-width 82%、圆角 16、内边距 10/12；自己 `primaryContainer` + accent 35% 边，对方 `surfaceContainerHigh` + outlineVariant 50% 边；正文支持 Markdown（h1–h4 / 段落 / 粗体 / 斜体 / 粗斜体 / 删除线 / 行内代码 / 围栏代码块 / 有序·无序·嵌套·任务列表 / 引用块 / 分隔线 / 表格 / http(s) 链接）（聊天内不再把路径做成下载链接：会话下载只经文件卡）；输入栏玻璃底 + blur 24；`.t-relay-card` 已移除（中转请求并入普通对话） |
 | §4.16 rescan 覆盖层 | `.t-rescan`（`.is-open`）/ `__backdrop` / `__card` / `__icon` / `__title` / `__message` | 遮罩点击不关闭；Esc = 返回设备列表；401 / 403 unauthorized 时由应用触发 |
+| §4.17 外观设置（第七轮） | `.t-swatch-grid`（4 列）+ `.t-swatch`（`--sw` 自定义属性 + `__dot` 44dp 圆色块 + `__label`，`.is-selected` content 描边环）；配合 `.t-field` + `.t-segmented`（主题模式）、`.t-setting-row` + `.t-toggle`（减少动效） | 20 色镜像 Tender `MetroTokens.h`（默认 violet `#AA00FF`）；应用设置页（应用级）用它选强调色；`#s-cards` 有 AccentSwatches 展台 + 第 10 画框 |
 | §6.5 会话卡 / 左滑操作 | `.t-swipe-row` > `__actions`（`.t-swipe-action` / `--favorite` / `--delete`，72dp 三键）+ `__content`；`.t-session-card`（`.is-unread`，`__title-row` / `__title`（单行省略）/ `__star`（收藏标记）/ `__meta` / `__unread` / `__preview`（display:block 单行省略）） | 左滑露出 收藏 / 重命名 / 删除；42% 阈值吸附、同时只开一行、焦点进操作区自动展开、拖动后点击被吞；`TonightUI.bindSwipeRows(root)`；标题与预览都 min-width:0 + overflow hidden，不撑破卡片；未读边框 error 55% |
 | §6.7 目录浏览 / 最近下载 / 输入栏上传 | `.t-dir-toolbar` + `.t-dir-nav` / `.t-dir-nav__btn`（‹ › ↑ 目录导航 36dp 圆钮，禁用 0.35，与搜索框同排）；`.t-search`（`__icon` / `input` / `__clear`，40dp 胶囊搜索框；在 `.t-dir-toolbar` 内 `flex:1` 占满剩余宽度）；`.t-file-row`（`__icon/__text/__name/__meta/__action/__chev`）；`.t-upload-card`（`__head/__name/__status/__meta/__path/__error`，现用于聊天输入栏上方 `.t-upload-tray` 的临时上传任务） | 文件页 = 从电脑取文件（目录/文件行，取代路径输入框；无路径条）+ 最近下载；默认进入电脑桌面（`GET /fs?path=@desktop`），设置在「文件 → 默认地址」复用同一目录树（底部抽屉：仅文件夹行 + 恢复默认（桌面）/取消/使用此文件夹）；上传并入聊天输入栏（右侧 `.t-composer__upload`），上传记录不持久显示 |
 | 图标 | `TonightIcon.icon(name, size)`；`[data-icon="name"][data-icon-size="20"]` + `TonightIcon.mountIcons(root)` | 46 个线性图标子集（含 `add`；24×24，线宽 1.75，圆端，currentColor）；`icons.js` 同时保留 `fileGlyph` / `tenderGlyph` 供其他场景 |
@@ -106,15 +107,16 @@ web/
 
 ### 屏幕预览（`web/index.html` §屏幕预览，390×844 画框，对应 DESIGN.md §6）
 
-1. 首页 · 设备与配对（PageHeader 无返回 / 大按钮 / 文字按钮 / 设备卡）
+1. 首页 · 设备与配对（顶栏仅标题 InTend + 右上角 settings 圆钮 → 应用设置；无副标题、无版本号；大按钮 / 文字按钮 / 设备卡）
 2. 设备页 · 会话列表（PageHeader 返回 + SegmentedControl droplet 指示条 + 会话卡标题/收藏星/未读态 + 超长标题省略）
 3. 聊天页（气泡 / 工具卡 / 文件卡 / 上传文件卡 / live 气泡 / 思维链置顶 / 玻璃输入栏：上传圆钮 + 发送钮）
 4. 文件页（目录浏览：‹ › ↑ 导航 + 搜索框同排；文件夹/文件行 / 最近下载打开）
-5. 设置页（本机名称 / KeyValueRow / 文件·默认地址 LinkRow / 权限 / 数据 LinkRow / 关于）
+5. 设置页（设备级：本机名称 / KeyValueRow / 文件·默认地址 LinkRow / 权限 / 数据 LinkRow；第七轮起无「关于」）
 6. 底部抽屉 · 下载详情（遮罩 + 拖柄 + 进度 + 暂停/取消）
 7. 令牌失效覆盖层 rescan（lock 图标 / 标题 / 说明 / 重新扫码 / 返回设备列表）
 8. 启动页 Splash（双 T 图标 + InTend 字标；画框下「重播动画」可看入场动效）
 9. 默认地址选择（底部抽屉复用目录树：‹ › ↑ 导航 + 搜索框同排 + 文件夹行 + 恢复默认（桌面）/ 取消 / 使用此文件夹）
+10. 应用设置（应用级 `#/app-settings`：外观 = 主题模式 segmented + 20 色强调色 swatch 网格 + 减少动效 toggle；关于 = 应用 / 版本）
 
 > 手机画框里的界面是静态拼装；组件展台里的同名组件带实时交互（对话框 / 抽屉 / rescan / Toast / 聊天演示 / 开关 / 分段）。
 
@@ -221,3 +223,18 @@ web/
 - 控制台 / 页面错误 0；**9 个手机画框**；页面 `scrollWidth - clientWidth = 0`。
 - DOM：`.t-crumbs` / `.t-crumb` / `.t-crumb__sep` 0 个；`.t-dir-toolbar` ×2 各含 `.t-dir-nav` + `.t-search` 作为直接子级；`.t-search` ×3（文件页画框 / 默认地址选择抽屉 / 输入展台）；`.g-phone` 内 `.t-dir-toolbar` 溢出 0，`.t-search` 与 `.t-dir-nav` 顶边对齐同一行（`top` 差 ≤ 2px）。
 - 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png` 重出（高度见下轮变更记录）。
+
+### 第七轮补件（2027-01-02 深夜，应用级设置：外观与关于 + 首页右上角入口；不写副标题小字）
+
+- **新组件**：`.t-swatch-grid`（`repeat(4, minmax(0,1fr))`、gap 4）+ `.t-swatch`（`--sw` 色值；`__dot` 44dp 圆形；`__label` caption 单行省略；`.is-selected` = content 4dp 描边环 + 名称 600；按压 0.94）。
+- **首页画框**：顶栏只留标题 `InTend` + 右上角 `.t-icon-btn.t-icon-btn--sm`（`settings` 20，aria-label 应用设置）—— 去掉版本号 `v0.1.0` 与副标题「Tender 手机端」；`顶栏` 展台的「无返回（首页）」示例同步。
+- **设备设置画框**：删除「关于」区（版本与定位语移入应用设置）；标签注明「设备级」。
+- **第 10 画框 · 应用设置**：PageHeader（返回 + 标题 设置 + 副标题 外观与关于）→「外观」section（主题模式 `.t-field` + 3 项 `.t-segmented` + 当前说明；强调色 `.t-field` + 20 色 `.t-swatch-grid` + `当前：violet`；减少动效 `.t-setting-row--sub` + `.t-toggle`）→「关于」section（应用 InTend / 版本 0.1.0 两行 `.t-kv-row`，无定位语小字）。
+- **#s-cards 展台**：新增 AccentSwatches 示例（8 色可选，点选切换页面强调色，与顶栏 `[data-accent]` 联动）。
+- **文案**：品牌/文档副标题里的「Tender 手机端」改为「Tender 局域网配套端」；应用内不再写定位语小字。
+
+### 第七轮验证（2027-01-02 深夜，无头 Chromium，`file://`，`?theme=dark&accent=%23AA00FF`）
+
+- 控制台 / 页面错误 0；**10 个手机画框**；页面 `scrollWidth - clientWidth = 0`，10 个画框均无横向溢出。
+- DOM：`.t-crumbs` 0；`.t-swatch-grid` ×2（第 10 画框 20 色 + 展台 8 色）、`.t-swatch` ×28；第 10 画框选中 `violet`、主题 segmented 带 droplet 指示条；首页画框无 `v0.1.0`、无副标题、有 settings 圆钮；点画框内 `cobalt` swatch → `--t-accent=#0050EF` 且选中项切换（再点回 violet）。
+- 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png` 重出（**1280×11484**）。

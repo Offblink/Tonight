@@ -17,7 +17,7 @@
   <div class="g-top__inner">
     <div class="g-brand">
       <span class="t-title-md g-brand__title">Tonight · InTend 组件库</span>
-      <span class="t-caption g-brand__sub">Tender 手机端 / WebView 组件（对应 InTend/docs/DESIGN.md §4）</span>
+      <span class="t-caption g-brand__sub">Tender 局域网配套端 / WebView 组件（对应 InTend/docs/DESIGN.md §4）</span>
     </div>
     <div class="g-controls">
       <div class="g-control">
@@ -55,7 +55,7 @@
 <main class="g-main">
   <header class="g-header">
     <h1 class="t-headline g-header__title">InTend · 组件库</h1>
-    <p class="t-body-md g-header__sub">Tender 手机端的 WebView 组件 —— 按 InTend/docs/DESIGN.md 实现：手机屏幕预览 + 组件展台，可直接用于 InTend 的 UI 层重写。</p>
+    <p class="t-body-md g-header__sub">Tender 局域网配套端的 WebView 组件 —— 按 InTend/docs/DESIGN.md 实现：手机屏幕预览 + 组件展台，可直接用于 InTend 的 UI 层重写。</p>
     <p class="t-caption g-header__meta">默认跟随系统深浅（无偏好深色），强调色 #AA00FF（Tender 出厂 violet，按 WCAG 亮度推导 ink）；URL 参数 ?theme=dark|light · ?accent=%23AA00FF · ?motion=reduced</p>
   </header>
 
@@ -92,9 +92,10 @@
               <div class="t-page-header t-page-header--sub">
                 <div class="t-page-header__titles">
                   <h2 class="t-headline t-page-header__title">InTend</h2>
-                  <span class="t-body-md t-page-header__sub">Tender 手机端</span>
                 </div>
-                <div class="t-page-header__actions"><span class="t-caption t-muted">v0.1.0</span></div>
+                <div class="t-page-header__actions">
+                  <button type="button" class="t-icon-btn t-icon-btn--sm" data-icon="settings" data-icon-size="20" aria-label="应用设置"></button>
+                </div>
               </div>
               <div class="g-phone__scroll">
                 <button type="button" class="t-btn t-btn--primary t-btn--block"><span data-icon="scan" data-icon-size="18"></span>扫码配对</button>
@@ -428,15 +429,10 @@
                     <span class="t-link-row__arrow">›</span>
                   </button>
                 </div>
-                <div class="t-section">
-                  <h3 class="t-title-md t-section__title">关于</h3>
-                  <span class="t-body-md">InTend v0.1.0</span>
-                  <span class="t-caption t-muted">Tender 的移动端配套</span>
-                </div>
               </div>
             </div>
           </div>
-          <span class="t-caption g-phone-label">设置页 · Section / KV / LinkRow</span>
+          <span class="t-caption g-phone-label">设置页 · Section / KV / LinkRow（设备级：本机名称 / 当前电脑 / 文件 / 权限 / 数据）</span>
         </div>
 
         <!-- 6. 下载抽屉 -->
@@ -496,7 +492,6 @@
               <div class="t-page-header t-page-header--sub">
                 <div class="t-page-header__titles">
                   <h2 class="t-headline t-page-header__title">InTend</h2>
-                  <span class="t-body-md t-page-header__sub">Tender 手机端</span>
                 </div>
               </div>
               <div class="g-phone__scroll">
@@ -615,6 +610,77 @@
           <span class="t-caption g-phone-label">默认地址选择 · 复用目录树（‹ › ↑ 导航 + 搜索框同排 + 仅文件夹行）+ 底部抽屉（恢复默认（桌面） / 取消 / 使用此文件夹）</span>
         </div>
 
+        <!-- 10. 应用设置（外观与关于） -->
+        <div class="g-phone-wrap">
+          <div class="g-phone" role="img" aria-label="应用设置 · 外观与关于">
+            <div class="g-phone__status"><span>9:41</span><span class="g-phone__status-icons"><span data-icon="wifi" data-icon-size="14"></span><span data-icon="battery" data-icon-size="16"></span></span></div>
+            <div class="g-phone__body">
+              <div class="t-page-header t-page-header--sub">
+                <button type="button" class="t-page-header__back" data-icon="back" data-icon-size="24" aria-label="返回"></button>
+                <div class="t-page-header__titles">
+                  <h2 class="t-headline t-page-header__title">设置</h2>
+                  <span class="t-body-md t-page-header__sub">外观与关于</span>
+                </div>
+              </div>
+              <div class="g-phone__scroll">
+                <div class="t-section">
+                  <h3 class="t-title-md t-section__title">外观</h3>
+                  <div class="t-field">
+                    <span class="t-caption t-field__label">主题模式</span>
+                    <div class="t-segmented" role="tablist" aria-label="主题模式">
+                      <button type="button" class="t-segmented__item is-selected" aria-selected="true">跟随系统</button>
+                      <button type="button" class="t-segmented__item" aria-selected="false">浅色</button>
+                      <button type="button" class="t-segmented__item" aria-selected="false">深色</button>
+                    </div>
+                    <span class="t-caption t-muted">当前：跟随系统（深色）</span>
+                  </div>
+                  <div class="t-field">
+                    <span class="t-caption t-field__label">强调色</span>
+                    <div class="t-swatch-grid">
+                      <button type="button" class="t-swatch" style="--sw:#FFB900" data-accent="#FFB900" aria-label="amber" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">amber</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#825A2C" data-accent="#825A2C" aria-label="brown" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">brown</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#0050EF" data-accent="#0050EF" aria-label="cobalt" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">cobalt</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#A20025" data-accent="#A20025" aria-label="crimson" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">crimson</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#1BA1E2" data-accent="#1BA1E2" aria-label="cyan" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">cyan</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#008A00" data-accent="#008A00" aria-label="emerald" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">emerald</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#60A917" data-accent="#60A917" aria-label="green" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">green</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#6A00FF" data-accent="#6A00FF" aria-label="indigo" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">indigo</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#A4C400" data-accent="#A4C400" aria-label="lime" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">lime</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#D80073" data-accent="#D80073" aria-label="magenta" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">magenta</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#76608A" data-accent="#76608A" aria-label="mauve" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">mauve</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#6D8764" data-accent="#6D8764" aria-label="olive" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">olive</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#FA6800" data-accent="#FA6800" aria-label="orange" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">orange</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#F472D0" data-accent="#F472D0" aria-label="pink" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">pink</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#7A3B7E" data-accent="#7A3B7E" aria-label="purple" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">purple</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#E51400" data-accent="#E51400" aria-label="red" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">red</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#A0522D" data-accent="#A0522D" aria-label="sienna" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">sienna</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#647687" data-accent="#647687" aria-label="steel" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">steel</span></button>
+                      <button type="button" class="t-swatch" style="--sw:#00ABA9" data-accent="#00ABA9" aria-label="teal" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">teal</span></button>
+                      <button type="button" class="t-swatch is-selected" style="--sw:#AA00FF" data-accent="#AA00FF" aria-label="violet" aria-pressed="true"><span class="t-swatch__dot"></span><span class="t-swatch__label">violet</span></button>
+                    </div>
+                    <span class="t-caption t-muted">当前：violet</span>
+                  </div>
+                  <div class="t-setting-row t-setting-row--sub">
+                    <div class="t-setting-row__text">
+                      <span class="t-body-md t-setting-row__label">减少动效</span>
+                      <span class="t-caption t-setting-row__sub">关闭界面过渡与动画</span>
+                    </div>
+                    <button type="button" class="t-toggle" role="switch" aria-checked="false" aria-label="减少动效">
+                      <span class="t-toggle__track"></span><span class="t-toggle__knob"></span>
+                    </button>
+                  </div>
+                </div>
+                <div class="t-section">
+                  <h3 class="t-title-md t-section__title">关于</h3>
+                  <div class="t-kv-row"><span class="t-caption t-kv-row__label">应用</span><span class="t-body-md t-kv-row__value">InTend</span></div>
+                  <div class="t-kv-row"><span class="t-caption t-kv-row__label">版本</span><span class="t-body-md t-kv-row__value">0.1.0</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="t-caption g-phone-label">应用设置 · 外观（主题模式 / 强调色 20 色 / 减少动效）+ 关于（版本号）</span>
+        </div>
+
       </div>
     </div>
   </section>
@@ -670,9 +736,10 @@
             <div class="t-page-header">
               <div class="t-page-header__titles">
                 <h3 class="t-headline t-page-header__title">InTend</h3>
-                <span class="t-body-md t-page-header__sub">Tender 手机端</span>
               </div>
-              <div class="t-page-header__actions"><span class="t-caption t-muted">v0.1.0</span></div>
+              <div class="t-page-header__actions">
+                <button type="button" class="t-icon-btn t-icon-btn--sm" data-icon="settings" data-icon-size="20" aria-label="应用设置"></button>
+              </div>
             </div>
           </div>
         </div>
@@ -781,6 +848,21 @@
           <div class="t-info-card">
             <h3 class="t-title-md t-info-card__title">InfoCard · 说明块</h3>
             <p class="t-body-md t-muted" style="margin:0">同 SettingSection 但无条目；正文用 caption / bodyMedium 的 contentVariant。</p>
+          </div>
+        </div>
+      </div>
+      <div class="g-col" style="max-width:none">
+        <span class="t-caption g-muted">AccentSwatches · 外观设置的强调色选择（Tender SettingsAppearancePage 移动化：20 色取自 Tender MetroTokens / 4 列 / 44dp 色块 + 名称 / 选中 content 描边环；下方可点选切换页面强调色）</span>
+        <div class="t-section" style="max-width:390px">
+          <div class="t-swatch-grid">
+            <button type="button" class="t-swatch" style="--sw:#FFB900" data-accent="#FFB900" aria-label="amber" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">amber</span></button>
+            <button type="button" class="t-swatch" style="--sw:#0050EF" data-accent="#0050EF" aria-label="cobalt" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">cobalt</span></button>
+            <button type="button" class="t-swatch" style="--sw:#A20025" data-accent="#A20025" aria-label="crimson" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">crimson</span></button>
+            <button type="button" class="t-swatch" style="--sw:#008A00" data-accent="#008A00" aria-label="emerald" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">emerald</span></button>
+            <button type="button" class="t-swatch" style="--sw:#FA6800" data-accent="#FA6800" aria-label="orange" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">orange</span></button>
+            <button type="button" class="t-swatch" style="--sw:#F472D0" data-accent="#F472D0" aria-label="pink" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">pink</span></button>
+            <button type="button" class="t-swatch" style="--sw:#00ABA9" data-accent="#00ABA9" aria-label="teal" aria-pressed="false"><span class="t-swatch__dot"></span><span class="t-swatch__label">teal</span></button>
+            <button type="button" class="t-swatch is-selected" style="--sw:#AA00FF" data-accent="#AA00FF" aria-label="violet" aria-pressed="true"><span class="t-swatch__dot"></span><span class="t-swatch__label">violet</span></button>
           </div>
         </div>
       </div>
