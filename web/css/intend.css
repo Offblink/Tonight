@@ -597,3 +597,68 @@ button:disabled { cursor: default; }
   .t-page-enter-forward,
   .t-page-enter-back { animation: none; }
 }
+
+/* ============ Splash (DESIGN.md §6.11: two T's morph into the app mark -> wordmark) ============ */
+/* Base state = final frame. .is-play starts the intro; reduced motion keeps the base state. */
+.t-splash {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 100%; height: 100%; flex: 1; box-sizing: border-box; padding-bottom: 10vh;
+  background: var(--t-surface); color: var(--t-content); overflow: hidden;
+  user-select: none; -webkit-user-select: none;
+}
+.t-splash__mark { position: relative; width: 116px; height: 116px; flex: none; }
+.t-splash__tile {
+  position: absolute; inset: 0; border-radius: 32px; background: var(--t-accent);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--t-accent) 30%, transparent);
+  transform-origin: 50% 50%; will-change: transform, opacity;
+}
+.t-splash__t {
+  position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  color: var(--t-accent-ink); will-change: transform, opacity, color;
+}
+.t-splash__t svg { display: block; width: 100%; height: 100%; }
+.t-splash__t--a { transform: translate(-14px, -14px); }
+.t-splash__t--b { transform: translate(14px, 14px); }
+.t-splash__word {
+  margin-top: 22px; font-family: var(--t-font); font-size: 28px; line-height: 36px; font-weight: 600;
+  color: var(--t-content); white-space: nowrap;
+}
+
+.t-splash.is-play .t-splash__t--a { animation: t-splash-t-a 620ms linear 60ms both; }
+.t-splash.is-play .t-splash__t--b { animation: t-splash-t-b 620ms linear 60ms both; }
+.t-splash.is-play .t-splash__tile { animation: t-splash-tile 560ms var(--t-ease-out-back) 180ms both; }
+.t-splash.is-play .t-splash__word { animation: t-splash-word 420ms var(--t-ease-out) 760ms both; }
+
+@keyframes t-splash-t-a {
+  0%   { opacity: 0; color: var(--t-accent); transform: translate(-120px, -10px) rotate(-16deg) scale(0.55); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+  10%  { opacity: 1; color: var(--t-accent); transform: translate(-120px, -10px) rotate(-16deg) scale(1.55); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+  58%  { color: var(--t-accent); animation-timing-function: linear; }
+  74%  { color: var(--t-accent-ink); animation-timing-function: linear; }
+  100% { opacity: 1; color: var(--t-accent-ink); transform: translate(-14px, -14px) rotate(0deg) scale(1); }
+}
+@keyframes t-splash-t-b {
+  0%   { opacity: 0; color: var(--t-accent); transform: translate(120px, 10px) rotate(16deg) scale(0.55); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+  10%  { opacity: 1; color: var(--t-accent); transform: translate(120px, 10px) rotate(16deg) scale(1.55); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+  58%  { color: var(--t-accent); animation-timing-function: linear; }
+  74%  { color: var(--t-accent-ink); animation-timing-function: linear; }
+  100% { opacity: 1; color: var(--t-accent-ink); transform: translate(14px, 14px) rotate(0deg) scale(1); }
+}
+@keyframes t-splash-tile {
+  0%   { opacity: 0; transform: scale(0.3) rotate(-16deg); }
+  25%  { opacity: 1; }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes t-splash-word {
+  0%   { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+[data-motion="reduced"] .t-splash.is-play .t-splash__t--a,
+[data-motion="reduced"] .t-splash.is-play .t-splash__t--b,
+[data-motion="reduced"] .t-splash.is-play .t-splash__tile,
+[data-motion="reduced"] .t-splash.is-play .t-splash__word { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .t-splash.is-play .t-splash__t--a,
+  .t-splash.is-play .t-splash__t--b,
+  .t-splash.is-play .t-splash__tile,
+  .t-splash.is-play .t-splash__word { animation: none; }
+}

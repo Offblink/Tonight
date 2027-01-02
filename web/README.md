@@ -18,7 +18,7 @@ Tender 手机端 **InTend** 的 WebView 组件实现：按 `InTend/docs/DESIGN.m
 
 ```
 web/
-├── index.html          画廊：7 个手机屏幕预览（390×844）+ InTend 组件展台
+├── index.html          画廊：8 个手机屏幕预览（390×844，含启动页）+ InTend 组件展台
 ├── css/
 │   ├── expressive.css  设计令牌（Expressive.qml + DESIGN.md §2：颜色 / 玻璃 / 形状 / 排版 / 动效）
 │   ├── intend.css      InTend 组件（DESIGN.md §4；类名统一 .t-*）
@@ -96,6 +96,7 @@ web/
 | §6.5 会话卡 | `.t-session-card`（`.is-unread`，`__meta` / `__unread` / `__preview`） | 未读边框 error 55% |
 | §6.7 上传任务 / 最近下载 | `.t-upload-card`（`__head/__name/__status/__meta/__path/__error`）；`.t-file-row`（`__icon/__text/__name/__meta/__action`） | 状态色 is-ok→primary，is-error→error |
 | 图标 | `TonightIcon.icon(name, size)`；`[data-icon="name"][data-icon-size="20"]` + `TonightIcon.mountIcons(root)` | 46 个线性图标子集（含 `add`；24×24，线宽 1.75，圆端，currentColor）；`icons.js` 同时保留 `fileGlyph` / `tenderGlyph` 供其他场景 |
+| §6.11 启动页 | `.t-splash` + `__mark` / `__tile` / `__t`（`--a`/`--b`）/ `__word`；`.is-play` 启动入场动画（两个 T 飞入合成图标 → 字标） | 基线态 = 终态；116×116 图标（32 圆角 tile + 双 T 46×46 内嵌 SVG）；`.is-play` 动效 ~1.2s；reduced-motion 不加动画；画廊第 8 个画框 + 「重播动画」按钮 |
 
 ### 屏幕预览（`web/index.html` §屏幕预览，390×844 画框，对应 DESIGN.md §6）
 
@@ -106,6 +107,7 @@ web/
 5. 设置页（本机名称 / KeyValueRow / 权限 / 数据 LinkRow / 关于）
 6. 底部抽屉 · 下载详情（遮罩 + 拖柄 + 进度 + 暂停/取消）
 7. 令牌失效覆盖层 rescan（lock 图标 / 标题 / 说明 / 重新扫码 / 返回设备列表）
+8. 启动页 Splash（双 T 图标 + InTend 字标；画框下「重播动画」可看入场动效）
 
 > 手机画框里的界面是静态拼装；组件展台里的同名组件带实时交互（对话框 / 抽屉 / rescan / Toast / 聊天演示 / 开关 / 分段）。
 
@@ -129,10 +131,12 @@ web/
 - `.t-ticket-card { text-align: left }`（整卡作为按钮时内容左对齐）。
 - `.t-skeleton--bubble` / `.t-skeleton--bubble.is-self`（聊天初始加载的左右气泡骨架；反馈展台加了示例）。
 - `.t-page-enter-forward` / `.t-page-enter-back`（DESIGN.md §5 页面转场：160ms bellEase，±18% 宽；reduced-motion 关闭）。
+- `.t-splash*` 启动页组件 + 画廊第 8 个手机画框（2027-01-02，DESIGN.md §6.11：两个 T 动画合成应用图标 → 底部 InTend 字标；基线态=终态，`.is-play` 播动画，`[data-motion="reduced"]` / reduced-motion 不动画；画框下「重播动画」按钮由 `gallery.js` 重启 `.is-play`）。
 
 ## 验证记录（2027-01-02，无头 Chromium，`file://`）
 
-- 控制台 / 页面错误：0；DOM：7 个手机画框、46 个图标格（含 `add`）、50 个 `data-icon` 全部挂载；`ol` / 骨架气泡 / 进度错误态 / 页面转场类 / `ticket-card` 左对齐均实测存在。
+- 控制台 / 页面错误：0；DOM：8 个手机画框（含启动页 Splash）、46 个图标格（含 `add`）、50 个 `data-icon` 全部挂载；`ol` / 骨架气泡 / 进度错误态 / 页面转场类 / `ticket-card` 左对齐均实测存在。
+- 启动页实测：画框内 `.t-splash` 终态几何（图标 116×116、圆角 32、tile `rgb(170,0,255)`、双 T 46×46 落位 `(-14,-14)` / `(14,14)`、字标 28/600 距 22、底色深 `rgb(20,18,24)` / 浅 `rgb(254,247,255)`）；「重播动画」点击后 `is-play` 挂上、四条动画（`t-splash-t-a/t-b/tile/word`）运行，~1.6s 后停在终态（T 色 `rgb(255,255,255)`、字标 opacity 1）。
 - 交互实测：主题深↔浅、强调色 `#AA00FF` ↔ `#0050EF`、减少动效、确认/危险对话框（开/关 + 结果 Toast）、手动输入抽屉（开/关）、rescan 覆盖层（开/关）、分段控件选择、思维链展开/收起、工具卡展开/收起、聊天输入栏（空禁用 → 输入启用 → 发送追加自己气泡并清空）、Ticket 演示按钮、Switch 开启态几何（knob 24×24 圆形，距右 4px，距上 4px）——全部通过。
 - 布局实测：分段控件竖向居中（容器 44 / 项 36，item 相对容器上下内距各 3px + 1px 边框 = 4px）且项有足够横向 padding（顶栏 `--sm`：124×38 容器、每项 56×30；展台：390×44 容器、每项 124×36；手机画框：342×44 容器、每项 108×36；均 `overflow=0`，不再出现「文字撑满竖向椭圆」）；原生滚动条全局隐藏（`* { scrollbar-width: none }` + `*::-webkit-scrollbar { display: none }`，textarea、页面、手机画框均无轨道/箭头，页面 `scrollWidth - clientWidth = 0`）。
-- 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png`（1280×8861 全页）。
+- 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png`（1280×8905 全页，含启动页画框）。

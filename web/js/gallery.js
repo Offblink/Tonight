@@ -236,6 +236,15 @@
       }
       return;
     }
+    if ((t = ev.target.closest('[data-replay-splash]'))) {
+      var sp = document.getElementById(t.dataset.replaySplash);
+      if (sp) {
+        sp.classList.remove('is-play');
+        void sp.offsetWidth;
+        sp.classList.add('is-play');
+      }
+      return;
+    }
   });
 
   document.addEventListener('input', function (ev) {
