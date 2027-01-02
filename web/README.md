@@ -170,6 +170,7 @@ web/
 - **搜索框**：`.t-search`（40dp 胶囊、`--t-surface-container-high` 底、聚焦 1.5px `accent` 边框、`__icon`（`search` 18dp）+ `input` + `.t-search__clear`（32dp 圆钮 `close` 16dp））；回退输入面为 `.t-input`（48dp 圆角 16）；Tender `SearchBox.qml` 的移动化移植。
 - **画廊**：文件页画框与第 9 画框（默认地址选择）加入导航条 + 搜索框；`#s-inputs` 展台新增带输入值的 `.t-search` 示例与说明；画框标签更新。
 - **限制**：搜索只过滤当前目录条目（不递归）；文件页与默认地址抽屉共用同一实现（`InTend` 侧 `createDirBrowser`），无新增图标。
+- **文案称谓（同轮追加）**：设备卡/设置状态叫「离开一下已开启」（原「信使已开启」）；消息角色与生成占位仍叫「对方信使 / 对方信使正在生成…」（「信使」是离开一下底下的名词）。
 
 ## 验证记录（2027-01-02，无头 Chromium，`file://`）
 
@@ -205,4 +206,5 @@ web/
 
 - 控制台 / 页面错误 0；**9 个手机画框**；`.t-dir-toolbar` ×2、`.t-dir-nav__btn` ×6、`.t-search` ×3（文件页 / 默认地址选择抽屉 / 输入展台）；`data-icon` 已挂载（含 `search` / `close`）；页面 `scrollWidth - clientWidth = 0`，`.g-phone` 内 `.t-dir-toolbar` 溢出 0。
 - 几何：导航按钮 36×36 圆角 9999px、禁用 opacity 0.35；搜索框 316×40（文件画框）/ 342×40（抽屉）+ 展台；深色底 `rgb(43, 41, 48)`。
+- 文案：`离开一下已开启` ×3（设备卡 / 设置状态 / 交互演示设备卡）；`对方信使` ×11（会话预览 / 气泡 sender / live 生成占位）；页面已无「信使已开启」。
 - 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png` 重出（**1280×10381**）。
