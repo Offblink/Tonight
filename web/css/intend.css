@@ -287,10 +287,13 @@ button:disabled { cursor: default; }
   border-radius: var(--t-shape-full); background: var(--t-accent);
   transition: width 150ms linear;
 }
+.t-progress__fill.is-error { background: var(--t-error); }
 .t-progress--indeterminate .t-progress__fill { width: 38%; transition: none; animation: t-progress-indeterminate 2600ms linear infinite; }
 @keyframes t-progress-indeterminate { from { left: -38%; } to { left: 100%; } }
 
 .t-skeleton { border-radius: var(--t-shape-md); background: var(--t-surface-container-high); animation: t-skeleton 900ms ease-in-out infinite alternate; }
+.t-skeleton--bubble { height: 48px; max-width: 72%; border-radius: var(--t-shape-lg); }
+.t-skeleton--bubble.is-self { align-self: flex-end; max-width: 56%; }
 @keyframes t-skeleton { from { opacity: 0.35; } to { opacity: 0.85; } }
 
 .t-badge {
@@ -402,7 +405,7 @@ button:disabled { cursor: default; }
 .t-bubble__body strong { font-weight: 600; }
 .t-bubble__body code { font-family: var(--t-mono); font-size: 12px; padding: 1px 5px; border-radius: 6px; background: color-mix(in srgb, var(--t-content) 8%, transparent); }
 .t-bubble__body pre { margin: 4px 0; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--t-content) 7%, transparent); font-family: var(--t-mono); font-size: 12px; line-height: 18px; overflow-x: auto; white-space: pre; }
-.t-bubble__body ul { margin: 2px 0; padding-left: 18px; }
+.t-bubble__body ul, .t-bubble__body ol { margin: 2px 0; padding-left: 18px; }
 .t-link { color: var(--t-primary); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
 .t-bubble--self .t-link { color: inherit; }
 .t-bubble__retry { align-self: flex-start; }
@@ -455,6 +458,7 @@ button:disabled { cursor: default; }
   border-radius: var(--t-shape-md); background: var(--t-surface-container-low);
   border: 1px solid color-mix(in srgb, var(--t-outline-variant) 50%, transparent);
   color: var(--t-content);
+  text-align: left;
 }
 .t-bubble--self .t-ticket-card { background: color-mix(in srgb, var(--t-content) 6%, transparent); }
 .t-ticket-card__icon { display: inline-flex; color: var(--t-content-variant); flex: none; }
@@ -581,3 +585,15 @@ button:disabled { cursor: default; }
 .t-session-card__unread { display: inline-flex; align-items: center; gap: 4px; color: var(--t-error); }
 .t-session-card__unread .t-bubble__unread { width: 8px; height: 8px; }
 .t-session-card__preview { color: var(--t-content); font-family: var(--t-font); font-size: 14px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ============ Page transition (DESIGN.md §5: 160ms bellEase, ±18% width) ============ */
+.t-page-enter-forward { animation: t-page-in-forward 160ms var(--t-ease-bell); }
+.t-page-enter-back { animation: t-page-in-back 160ms var(--t-ease-bell); }
+@keyframes t-page-in-forward { from { opacity: 0; transform: translateX(18%); } to { opacity: 1; transform: translateX(0); } }
+@keyframes t-page-in-back { from { opacity: 0; transform: translateX(-18%); } to { opacity: 1; transform: translateX(0); } }
+[data-motion="reduced"] .t-page-enter-forward,
+[data-motion="reduced"] .t-page-enter-back { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .t-page-enter-forward,
+  .t-page-enter-back { animation: none; }
+}

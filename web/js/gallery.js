@@ -149,7 +149,7 @@
     if (!ICON) return;
     var grid = document.getElementById('iconGrid');
     if (!grid) return;
-    var names = ['back', 'close', 'plus', 'check', 'search', 'scan', 'settings', 'file', 'folder', 'image',
+    var names = ['back', 'close', 'plus', 'add', 'check', 'search', 'scan', 'settings', 'file', 'folder', 'image',
       'video', 'music', 'text', 'code', 'archive', 'pdf', 'exe', 'phone', 'pc', 'relay', 'send', 'download',
       'upload', 'share', 'refresh', 'info', 'warning', 'error', 'lock', 'key', 'link', 'wifi', 'bell',
       'copy', 'delete', 'more', 'eye', 'clock', 'calendar', 'play', 'pause', 'bookmark', 'favorite', 'edit', 'grid'];

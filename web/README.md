@@ -91,11 +91,11 @@ web/
 | §4.12 Toast | `.t-toast-card`；浮层宿主 `.t-toast-host` + `.t-toast`（`.is-shown`） | 48dp 全圆角，停留 2.2s，淡入 + 上移 8dp（`gallery.js`） |
 | §4.13 对话框 | `.t-dialog`（`.is-open`）/ `__backdrop` / `__card` / `__title` / `__message` / `__actions` | 宽 `min(360, 100vw-48)`；确认 primary、危险 `.t-btn--danger`；入场 Y+12 OutBack；Esc/遮罩取消 |
 | §4.14 底部抽屉 | `.t-sheet`（`.is-open`）/ `__backdrop` / `__panel` / `__handle` / `__title` / `__body` / `__actions` | 顶部圆角 28、拖柄 32×4、180ms bellEase 进场、最高 88% |
-| §4.15 聊天组件 | `.t-chat` / `.t-msg--self|--other` / `.t-bubble--self|--other`（`__meta` `__sender` `__time` `__status` `__unread` `__body` `__retry`）；`.t-reasoning`（`__head` `__label` `__toggle` `__body`，`.is-open`，`data-reasoning-toggle`）；`.t-tool-card`（`__ok/__fail/__name/__op/__ms/__args/__result/__backup/__toggle`，`.is-expanded`，`data-tool-toggle`）；`.t-ticket-card`（`__icon/__info/__name/__meta/__done/__progress`，`data-ticket-download`）；`.t-system-line`（`.is-multiline`）；`.t-live-bubble`（`t-live-dots` 3 点 / `t-live-placeholder` / `t-live-text`）；`.t-stream-error`；`.t-composer`（`__row`）+ `.t-input--composer` + `.t-send-btn`；`.t-relay-card`（`__head/__title/__status/__body/__result/__error`） | 气泡 max-width 82%、圆角 16、内边距 10/12；自己 `primaryContainer` + accent 35% 边，对方 `surfaceContainerHigh` + outlineVariant 50% 边；正文支持 `b/strong/code/pre/ul/a/span.t-link`；输入栏玻璃底 + blur 24 |
+| §4.15 聊天组件 | `.t-chat` / `.t-msg--self|--other` / `.t-bubble--self|--other`（`__meta` `__sender` `__time` `__status` `__unread` `__body` `__retry`）；`.t-reasoning`（`__head` `__label` `__toggle` `__body`，`.is-open`，`data-reasoning-toggle`）；`.t-tool-card`（`__ok/__fail/__name/__op/__ms/__args/__result/__backup/__toggle`，`.is-expanded`，`data-tool-toggle`）；`.t-ticket-card`（`__icon/__info/__name/__meta/__done/__progress`，`data-ticket-download`）；`.t-system-line`（`.is-multiline`）；`.t-live-bubble`（`t-live-dots` 3 点 / `t-live-placeholder` / `t-live-text`）；`.t-stream-error`；`.t-composer`（`__row`）+ `.t-input--composer` + `.t-send-btn`；`.t-relay-card`（`__head/__title/__status/__body/__result/__error`） | 气泡 max-width 82%、圆角 16、内边距 10/12；自己 `primaryContainer` + accent 35% 边，对方 `surfaceContainerHigh` + outlineVariant 50% 边；正文支持 `b/strong/code/pre/ul/ol/a/span.t-link`；输入栏玻璃底 + blur 24 |
 | §4.16 rescan 覆盖层 | `.t-rescan`（`.is-open`）/ `__backdrop` / `__card` / `__icon` / `__title` / `__message` | 遮罩点击不关闭；Esc = 返回设备列表；401 / 403 unauthorized 时由应用触发 |
 | §6.5 会话卡 | `.t-session-card`（`.is-unread`，`__meta` / `__unread` / `__preview`） | 未读边框 error 55% |
 | §6.7 上传任务 / 最近下载 | `.t-upload-card`（`__head/__name/__status/__meta/__path/__error`）；`.t-file-row`（`__icon/__text/__name/__meta/__action`） | 状态色 is-ok→primary，is-error→error |
-| 图标 | `TonightIcon.icon(name, size)`；`[data-icon="name"][data-icon-size="20"]` + `TonightIcon.mountIcons(root)` | 45 个线性图标子集（24×24，线宽 1.75，圆端，currentColor）；`icons.js` 同时保留 `fileGlyph` / `tenderGlyph` 供其他场景 |
+| 图标 | `TonightIcon.icon(name, size)`；`[data-icon="name"][data-icon-size="20"]` + `TonightIcon.mountIcons(root)` | 46 个线性图标子集（含 `add`；24×24，线宽 1.75，圆端，currentColor）；`icons.js` 同时保留 `fileGlyph` / `tenderGlyph` 供其他场景 |
 
 ### 屏幕预览（`web/index.html` §屏幕预览，390×844 画框，对应 DESIGN.md §6）
 
@@ -112,16 +112,27 @@ web/
 ## 与 DESIGN.md 的已知差异与限制
 
 1. **颜色格式**：玻璃 / 遮罩等 8 位色从 Qt `#AARRGGBB` 换算为 CSS `rgba()`；`Expressive.qml` 的 `contentLight` 别名同时指向当前 `content`，CSS 直接使用 `content` / `contentVariant`。
-2. **图标**：QML 用 Segoe MDL2 / `TenderGlyph` / `FileGlyph`；这里用 45 个内嵌 SVG 线性图标（子集），无字体、无网络。`TenderGlyph` 的动画状态不在 InTend 必需清单内，未搬。
+2. **图标**：QML 用 Segoe MDL2 / `TenderGlyph` / `FileGlyph`；这里用 46 个内嵌 SVG 线性图标（子集，含 `add`），无字体、无网络。`TenderGlyph` 的动画状态不在 InTend 必需清单内，未搬。
 3. **动效**：`Easing.OutBack(1.12)` 用 `cubic-bezier(0.34, 1.56, 0.64, 1)` 近似；其余时长/曲线逐值相同；`prefers-reduced-motion` 与 `[data-motion="reduced"]` 把动画/过渡折到 1ms。
 4. **触屏**：没有 hover，按压态用 `:active`；`StateLayer` 的键盘焦点环用 `:focus-visible`。**原生滚动条全局隐藏**（用户 2027-01-02 要求；DESIGN.md §7.9 原写细线）：`intend.css` 顶部 `* { scrollbar-width: none }` + `*::-webkit-scrollbar { display: none }`，textarea / 页面 / 抽屉 / 手机画框统一无轨道与箭头。
 5. **演示范围**：画廊不接 InTend 的引擎模块（`api/protocol/ndjson/upload/download/storage/platform`），票据下载按钮只弹 Toast、上传/下载进度是静态演示；真实接线等 InTend UI 重写时按 `DESIGN.md` §10 落地。
 6. **类名**：DESIGN.md 只约束 `--t-*` 令牌与视觉/交互；`.t-*` 类名是本库约定，接入时可按需重命名。
 7. **Theme**：DESIGN.md 说跟随系统、无偏好深色；画廊默认按 `prefers-color-scheme` 选，`?theme=` 可强制。
 
+## 补件（InTend UI 重写前置，2027-01-02）
+
+按「InTend 需要而 HTML 没有的组件先补进 Tonight/web，再写进 InTend」补入：
+
+- 图标 `add`（DESIGN.md §3 必需清单，`icons.js` 与组件展台图标格同步为 46 个）。
+- `.t-bubble__body ol`（Markdown 有序列表，与 `ul` 同样式；聊天演示气泡里放了示例）。
+- `.t-progress__fill.is-error`（下载/上传失败态进度条）。
+- `.t-ticket-card { text-align: left }`（整卡作为按钮时内容左对齐）。
+- `.t-skeleton--bubble` / `.t-skeleton--bubble.is-self`（聊天初始加载的左右气泡骨架；反馈展台加了示例）。
+- `.t-page-enter-forward` / `.t-page-enter-back`（DESIGN.md §5 页面转场：160ms bellEase，±18% 宽；reduced-motion 关闭）。
+
 ## 验证记录（2027-01-02，无头 Chromium，`file://`）
 
-- 控制台 / 页面错误：0；DOM：7 个手机画框、45 个图标格、50 个 `data-icon` 全部挂载。
+- 控制台 / 页面错误：0；DOM：7 个手机画框、46 个图标格（含 `add`）、50 个 `data-icon` 全部挂载；`ol` / 骨架气泡 / 进度错误态 / 页面转场类 / `ticket-card` 左对齐均实测存在。
 - 交互实测：主题深↔浅、强调色 `#AA00FF` ↔ `#0050EF`、减少动效、确认/危险对话框（开/关 + 结果 Toast）、手动输入抽屉（开/关）、rescan 覆盖层（开/关）、分段控件选择、思维链展开/收起、工具卡展开/收起、聊天输入栏（空禁用 → 输入启用 → 发送追加自己气泡并清空）、Ticket 演示按钮、Switch 开启态几何（knob 24×24 圆形，距右 4px，距上 4px）——全部通过。
 - 布局实测：分段控件竖向居中（容器 44 / 项 36，item 相对容器上下内距各 3px + 1px 边框 = 4px）且项有足够横向 padding（顶栏 `--sm`：124×38 容器、每项 56×30；展台：390×44 容器、每项 124×36；手机画框：342×44 容器、每项 108×36；均 `overflow=0`，不再出现「文字撑满竖向椭圆」）；原生滚动条全局隐藏（`* { scrollbar-width: none }` + `*::-webkit-scrollbar { display: none }`，textarea、页面、手机画框均无轨道/箭头，页面 `scrollWidth - clientWidth = 0`）。
-- 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png`（1280×8747 全页）。
+- 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png`（1280×8861 全页）。
