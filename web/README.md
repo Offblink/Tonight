@@ -114,7 +114,7 @@ web/
 1. **颜色格式**：玻璃 / 遮罩等 8 位色从 Qt `#AARRGGBB` 换算为 CSS `rgba()`；`Expressive.qml` 的 `contentLight` 别名同时指向当前 `content`，CSS 直接使用 `content` / `contentVariant`。
 2. **图标**：QML 用 Segoe MDL2 / `TenderGlyph` / `FileGlyph`；这里用 45 个内嵌 SVG 线性图标（子集），无字体、无网络。`TenderGlyph` 的动画状态不在 InTend 必需清单内，未搬。
 3. **动效**：`Easing.OutBack(1.12)` 用 `cubic-bezier(0.34, 1.56, 0.64, 1)` 近似；其余时长/曲线逐值相同；`prefers-reduced-motion` 与 `[data-motion="reduced"]` 把动画/过渡折到 1ms。
-4. **触屏**：没有 hover，按压态用 `:active`；`StateLayer` 的键盘焦点环用 `:focus-visible`。
+4. **触屏**：没有 hover，按压态用 `:active`；`StateLayer` 的键盘焦点环用 `:focus-visible`。**原生滚动条全局隐藏**（用户 2027-01-02 要求；DESIGN.md §7.9 原写细线）：`intend.css` 顶部 `* { scrollbar-width: none }` + `*::-webkit-scrollbar { display: none }`，textarea / 页面 / 抽屉 / 手机画框统一无轨道与箭头。
 5. **演示范围**：画廊不接 InTend 的引擎模块（`api/protocol/ndjson/upload/download/storage/platform`），票据下载按钮只弹 Toast、上传/下载进度是静态演示；真实接线等 InTend UI 重写时按 `DESIGN.md` §10 落地。
 6. **类名**：DESIGN.md 只约束 `--t-*` 令牌与视觉/交互；`.t-*` 类名是本库约定，接入时可按需重命名。
 7. **Theme**：DESIGN.md 说跟随系统、无偏好深色；画廊默认按 `prefers-color-scheme` 选，`?theme=` 可强制。
@@ -123,4 +123,5 @@ web/
 
 - 控制台 / 页面错误：0；DOM：7 个手机画框、45 个图标格、50 个 `data-icon` 全部挂载。
 - 交互实测：主题深↔浅、强调色 `#AA00FF` ↔ `#0050EF`、减少动效、确认/危险对话框（开/关 + 结果 Toast）、手动输入抽屉（开/关）、rescan 覆盖层（开/关）、分段控件选择、思维链展开/收起、工具卡展开/收起、聊天输入栏（空禁用 → 输入启用 → 发送追加自己气泡并清空）、Ticket 演示按钮、Switch 开启态几何（knob 24×24 圆形，距右 4px，距上 4px）——全部通过。
+- 布局实测：分段控件竖向居中（容器 44 / 项 36，item 相对容器上下内距各 3px + 1px 边框 = 4px，不再贴顶）；原生滚动条全局隐藏（`* { scrollbar-width: none }` + `*::-webkit-scrollbar { display: none }`，textarea、页面、手机画框均无轨道/箭头，页面 `scrollWidth - clientWidth = 0`）。
 - 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png`（1280×8747 全页）。

@@ -3,6 +3,9 @@
  * Uses only tokens from expressive.css. Class prefix .t- keeps parity with DESIGN.md.
  */
 *, *::before, *::after { box-sizing: border-box; }
+/* Native scrollbars hidden globally (no track/arrows in WebView; touch overlay scrolling) */
+* { scrollbar-width: none; -ms-overflow-style: none; }
+*::-webkit-scrollbar { width: 0; height: 0; display: none; }
 html, body { margin: 0; padding: 0; }
 body {
   background: var(--t-paper);
@@ -112,7 +115,7 @@ button:disabled { cursor: default; }
 /* ============ SegmentedControl (DESIGN.md §4.4) ============ */
 .t-segmented {
   display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
-  height: 44px; padding: 0 4px; border-radius: var(--t-shape-full);
+  align-items: center; height: 44px; padding: 0 4px; border-radius: var(--t-shape-full);
   background: var(--t-surface-container-high);
   border: 1px solid color-mix(in srgb, var(--t-outline-variant) 50%, transparent);
 }
