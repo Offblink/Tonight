@@ -417,18 +417,21 @@ html.t-appearance-anim *::after {
   border-top: 1px solid color-mix(in srgb, var(--t-glass-hairline) 60%, transparent);
   padding: 10px 16px calc(16px + env(safe-area-inset-bottom));
   display: flex; flex-direction: column; gap: 12px;
-  transform: translateY(100%); transition: transform 150ms var(--t-ease-bell), opacity 150ms;
-  animation: t-sheet-in 180ms var(--t-ease-bell) forwards;
+  transform: translateY(0); transition: transform 150ms var(--t-ease-bell), opacity 150ms;
   box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.32);
 }
+.t-sheet.is-open .t-sheet__panel { animation: t-sheet-in 180ms var(--t-ease-bell); }
 @keyframes t-sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
-/* Closing state: JS removes .is-open, adds .is-closing, then removes the node after the panel animation ends. */
+/* Closing state: JS removes .is-open, adds .is-closing, then removes the node after the panel animation ends.
+   --t-sheet-from / --t-sheet-backdrop-from let a drag-dismiss continue from where the finger let go. */
 .t-sheet.is-closing { display: block; pointer-events: none; }
 .t-sheet.is-closing .t-sheet__backdrop { animation: t-fade-out 160ms var(--t-ease-out) forwards; }
 .t-sheet.is-closing .t-sheet__panel { animation: t-sheet-out 180ms var(--t-ease-bell) forwards; }
-@keyframes t-sheet-out { from { transform: translateY(0); } to { transform: translateY(100%); } }
-@keyframes t-fade-out { from { opacity: 1; } to { opacity: 0; } }
-.t-sheet__handle { width: 32px; height: 4px; border-radius: var(--t-shape-full); background: var(--t-surface-container-highest); margin: 0 auto 2px; flex: none; }
+@keyframes t-sheet-out { from { transform: translateY(var(--t-sheet-from, 0px)); } to { transform: translateY(100%); } }
+@keyframes t-fade-out { from { opacity: var(--t-sheet-backdrop-from, 1); } to { opacity: 0; } }
+.t-sheet__handle { position: relative; touch-action: none; width: 32px; height: 4px; border-radius: var(--t-shape-full); background: var(--t-surface-container-highest); margin: 0 auto 2px; flex: none; }
+/* 视觉上仍是 32×4 的拖柄，热区扩大到 180×36 便于按住下滑（bindSheet 在拖柄上监听 pointer 事件）。 */
+.t-sheet__handle::before { content: ''; position: absolute; left: 50%; top: 50%; width: 180px; height: 36px; transform: translate(-50%, -50%); }
 .t-sheet__title { margin: 0; color: var(--t-content); }
 .t-sheet__body { overflow: auto; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
 .t-sheet__actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }

@@ -9,6 +9,11 @@
  *   TonightUI.bindSwipeRows(root)       bind every .t-swipe-row in root
  *   TonightUI.setSwipeOpen(row, open)   open / close a swipe row programmatically
  *   TonightUI.closeSwipeRows(except)    close every open swipe row
+ *   TonightUI.bindSheet(sheet[, opts])  bottom sheet: drag down from the handle; panel top follows the
+ *                                       finger, release past half height dismisses, otherwise snaps back.
+ *                                       opts.onDismiss: close callback (e.g. dismissModal / closeOverlayEl);
+ *                                       if it does not close the sheet the panel snaps back.
+ *   TonightUI.resetSheet(sheet)         clear inline drag styles before a CSS-driven close / reopen
  *   TonightUI.reducedMotion()           true when [data-motion="reduced"] or prefers-reduced-motion
  */
 (function () {
@@ -284,6 +289,189 @@
     }
   }, true);
 
+  /* ---------------- Bottom sheets (drag down from the handle to dismiss) ---------------- */
+
+  var SHEET_SNAP_MS = 180;
+  var SHEET_DISMISS_RATIO = 0.5;
+
+  // Clear inline drag leftovers so `.is-closing` / entry animations can run (drag sets inline animation:none),
+  // and drop any drag state classes. Called before closing and on reopen.
+  function resetSheet(sheet) {
+    if (!sheet) return;
+    sheet.classList.remove('is-dragging');
+    var panel = sheet.querySelector('.t-sheet__panel');
+    var backdrop = sheet.querySelector('.t-sheet__backdrop');
+    [panel, backdrop].forEach(function (el) {
+      if (!el) return;
+      el.style.removeProperty('animation');
+      el.style.removeProperty('transition');
+      el.style.removeProperty('transform');
+      el.style.removeProperty('opacity');
+    });
+  }
+
+  function bindSheet(sheet, opts) {
+    if (!sheet || sheet.__sheet) return;
+    opts = opts || {};
+    var panel = sheet.querySelector('.t-sheet__panel');
+    var backdrop = sheet.querySelector('.t-sheet__backdrop');
+    var handle = sheet.querySelector('.t-sheet__handle');
+    if (!panel || !handle) return;
+    var st = {
+      active: false, dragging: false, pointerId: null,
+      startY: 0, base: 0, lastY: 0, height: 0,
+      onDismiss: opts.onDismiss || null,
+    };
+    sheet.__sheet = st;
+
+    // 拖动开始时若进场动画还在跑，从当前位移继续（translateY 矩阵第 6 项）。
+    function currentTranslateY() {
+      try {
+        var t = window.getComputedStyle(panel).transform;
+        if (!t || t === 'none') return 0;
+        var m = /matrix\(([^)]+)\)/.exec(t);
+        if (!m) return 0;
+        var v = parseFloat(m[1].split(',')[5]);
+        return isFinite(v) ? v : 0;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function paintBackdrop(y) {
+      if (!backdrop) return;
+      backdrop.style.opacity = String(st.height > 0 ? Math.max(0, 1 - y / st.height) : 1);
+    }
+
+    function onDown(ev) {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      if (!sheet.classList.contains('is-open') || sheet.classList.contains('is-closing')) return;
+      st.pointerId = ev.pointerId;
+      st.startY = ev.clientY;
+      st.base = 0;
+      st.lastY = 0;
+      st.dragging = false;
+      st.active = true;
+    }
+
+    function onMove(ev) {
+      if (!st.active || ev.pointerId !== st.pointerId) return;
+      var dy = ev.clientY - st.startY;
+      if (!st.dragging) {
+        if (Math.abs(dy) < 6) return;
+        if (dy < 0) { st.active = false; return; } // 向上滑不接管
+        st.dragging = true;
+        st.height = panel.offsetHeight || 0;
+        st.base = Math.max(0, currentTranslateY());
+        try { handle.setPointerCapture(ev.pointerId); } catch (e) { /* synthetic pointer events */ }
+        sheet.classList.add('is-dragging');
+        // Inline `animation: none` freezes the entry animation so the inline transform wins.
+        panel.style.animation = 'none';
+        panel.style.transition = 'none';
+        if (backdrop) {
+          backdrop.style.animation = 'none';
+          backdrop.style.transition = 'none';
+        }
+      }
+      if (ev.cancelable) ev.preventDefault();
+      var y = Math.max(0, st.base + dy);
+      st.lastY = y;
+      panel.style.transform = 'translateY(' + y + 'px)';
+      paintBackdrop(y);
+    }
+
+    function snapBack() {
+      if (reducedMotion()) {
+        resetSheet(sheet);
+        return;
+      }
+      panel.style.transition = 'transform ' + SHEET_SNAP_MS + 'ms ' + EASE_OUT_CUBIC;
+      panel.style.transform = 'translateY(0px)';
+      if (backdrop) {
+        backdrop.style.transition = 'opacity ' + SHEET_SNAP_MS + 'ms linear';
+        backdrop.style.opacity = '1';
+      }
+      var done = false;
+      var timer = null;
+      function finish() {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        panel.removeEventListener('transitionend', onEnd);
+        // 保留 inline animation:none 与 transform:0，避免清掉后重新触发进场动画；关闭时 resetSheet 清掉。
+        panel.style.transition = '';
+        if (backdrop) {
+          backdrop.style.transition = '';
+          backdrop.style.opacity = '1';
+        }
+      }
+      function onEnd(e) {
+        if (e.target === panel && e.propertyName === 'transform') finish();
+      }
+      panel.addEventListener('transitionend', onEnd);
+      timer = setTimeout(finish, SHEET_SNAP_MS + 80);
+    }
+
+    function clearFromVars() {
+      sheet.style.removeProperty('--t-sheet-from');
+      sheet.style.removeProperty('--t-sheet-backdrop-from');
+    }
+
+    function endDrag(ev) {
+      if (!st.active || (ev && ev.pointerId !== st.pointerId)) return;
+      st.active = false;
+      if (!st.dragging) return;
+      st.dragging = false;
+      var y = st.lastY;
+      if (y >= st.height * SHEET_DISMISS_RATIO) {
+        // 过半：清掉内联拖动样式并交出 --t-sheet-from/--t-sheet-backdrop-from，
+        // 关闭方（.is-closing 动效）从当前位置接着下滑。
+        var p = st.height > 0 ? Math.max(0, 1 - y / st.height) : 0;
+        sheet.style.setProperty('--t-sheet-from', y + 'px');
+        sheet.style.setProperty('--t-sheet-backdrop-from', String(p));
+        resetSheet(sheet);
+        var closed = true;
+        if (st.onDismiss) {
+          try { st.onDismiss(); } catch (e) { closed = false; }
+          // 回调拒绝关闭（例如「下载进行中」toast）→ 弹回原位
+          closed = !sheet.isConnected || sheet.classList.contains('is-closing') || !sheet.classList.contains('is-open');
+        } else {
+          sheet.classList.remove('is-open');
+          sheet.classList.add('is-closing');
+          setTimeout(function () {
+            if (!sheet.isConnected) return;
+            sheet.classList.remove('is-closing');
+            clearFromVars();
+          }, 280);
+        }
+        if (closed) {
+          setTimeout(function () {
+            if (sheet.isConnected) clearFromVars();
+          }, 320);
+        } else {
+          clearFromVars();
+          sheet.classList.add('is-dragging');
+          panel.style.animation = 'none';
+          panel.style.transition = 'none';
+          panel.style.transform = 'translateY(' + y + 'px)';
+          if (backdrop) {
+            backdrop.style.animation = 'none';
+            backdrop.style.transition = 'none';
+            backdrop.style.opacity = String(p);
+          }
+          snapBack();
+        }
+        return;
+      }
+      snapBack();
+    }
+
+    handle.addEventListener('pointerdown', onDown);
+    handle.addEventListener('pointermove', onMove);
+    handle.addEventListener('pointerup', endDrag);
+    handle.addEventListener('pointercancel', endDrag);
+  }
+
   window.TonightUI = {
     reducedMotion: reducedMotion,
     mountSegmented: mountSegmented,
@@ -292,5 +480,7 @@
     bindSwipeRows: bindSwipeRows,
     setSwipeOpen: setSwipeOpen,
     closeSwipeRows: closeSwipeRows,
+    bindSheet: bindSheet,
+    resetSheet: resetSheet,
   };
 })();

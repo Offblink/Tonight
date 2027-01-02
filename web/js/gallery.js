@@ -98,6 +98,8 @@
     var el = document.getElementById(id);
     if (!el) return;
     el.classList.remove('is-closing');
+    el.style.removeProperty('--t-sheet-from');
+    el.style.removeProperty('--t-sheet-backdrop-from');
     el.classList.add('is-open');
     el.setAttribute('aria-hidden', 'false');
     var first = el.querySelector('button');
@@ -109,6 +111,7 @@
     var reduce = window.TonightUI && window.TonightUI.reducedMotion && window.TonightUI.reducedMotion();
     el.classList.remove('is-open');
     el.setAttribute('aria-hidden', 'true');
+    if (window.TonightUI && window.TonightUI.resetSheet) window.TonightUI.resetSheet(el);
     if (isSheet && !reduce) {
       el.classList.add('is-closing');
       var done = false;
@@ -116,6 +119,8 @@
         if (done) return;
         done = true;
         el.classList.remove('is-closing');
+        el.style.removeProperty('--t-sheet-from');
+        el.style.removeProperty('--t-sheet-backdrop-from');
       };
       el.addEventListener('animationend', function (ev) {
         if (ev.target && ev.target.classList && ev.target.classList.contains('t-sheet__panel')) finish();
@@ -314,6 +319,9 @@
     if (window.TonightUI) {
       window.TonightUI.mountSegmented(document);
       window.TonightUI.bindSwipeRows(document);
+      document.querySelectorAll('.t-sheet:not(.g-static-sheet)').forEach(function (s) {
+        window.TonightUI.bindSheet(s, { onDismiss: function () { closeOverlayEl(s); } });
+      });
     }
 
     var picker = document.getElementById('accentPicker');
