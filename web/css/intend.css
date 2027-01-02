@@ -121,13 +121,17 @@ button:disabled { cursor: default; }
 }
 .t-segmented__item {
   display: inline-flex; align-items: center; justify-content: center;
-  height: 36px; border-radius: var(--t-shape-full);
+  height: 36px; padding: 0 18px; min-width: max-content; white-space: nowrap;
+  border-radius: var(--t-shape-full);
   color: var(--t-content-variant);
   font-family: var(--t-font); font-size: 14px; line-height: 20px; font-weight: 500;
   transition: background-color var(--t-motion-fast-effects), color var(--t-motion-fast-effects);
 }
 .t-segmented__item:active { background: color-mix(in srgb, var(--t-content) 12%, transparent); }
 .t-segmented__item.is-selected { background: var(--t-accent); color: var(--t-accent-ink); }
+/* Compact toolbar variant (gallery top bar only; in-app keeps the 44/36 spec) */
+.t-segmented--sm { height: 38px; padding: 0 4px; gap: 2px; }
+.t-segmented--sm .t-segmented__item { height: 30px; padding: 0 14px; }
 
 /* ============ Sections / rows (DESIGN.md §4.5) ============ */
 .t-section {

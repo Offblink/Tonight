@@ -80,7 +80,7 @@ web/
 | §4.1 按钮 | `.t-btn` + `--primary` / `--outline` / `--text` / `--danger`；尺寸 `--sm`(36) / `--xs`(28) / `--block` | 触屏主按钮 44dp；按下 scale 0.96（90ms OutCubic）；busy 用 `.t-spinner` |
 | §4.2 交互层 StateLayer | `:active` / `:focus-visible` | 按压 14% content 叠色，焦点环 2px accent，150ms 色彩过渡 |
 | §4.3 顶栏 PageHeader | `.t-page-header`（`--sub` 76dp / 默认 60dp / `.is-glass` 滚动玻璃态）、`__back`(44×44) / `__titles` / `__title` / `__sub` / `__actions` | 返回图标按下左移 2dp + 缩放 1.12 |
-| §4.4 分段控件 | `.t-segmented`（grid 等分，高 44） + `.t-segmented__item`（高 36，`.is-selected`） | 选中 accent 底 accentInk；JS 交互需在容器加 `data-segmented` |
+| §4.4 分段控件 | `.t-segmented`（grid 等分，`align-items:center`，高 44） + `.t-segmented__item`（高 36，`padding: 0 18px`、`min-width: max-content`、`.is-selected`）；`--sm` 紧凑变体（高 38 / 项 30，仅画廊顶栏用） | 选中 accent 底 accentInk；JS 交互需在容器加 `data-segmented`；**注意 base 的 `button{padding:0}` 会抹掉 padding，item 必须显式写 padding**（否则 item 只有文字宽 28px、高 36 → 竖椭圆） |
 | §4.5 卡片与分组 | `.t-section` / `__title`（SettingSection）；`.t-setting-row`（`--sub` 68dp）；`.t-link-row`（`--icon/__text/__title/__sub/__meta/__arrow`，`.is-danger`）；`.t-device-card`（状态点 `.t-status-dot.is-online/.is-offline/.is-error`）；`.t-kv-row`；`.t-info-card` | 圆角 28 / 16 / 16；按下 0.997 + 叠层 |
 | §4.6 输入框 | `.t-input`（48dp、圆角 16、聚焦 1.5px accent；`.is-error`）；`.t-input--area`（多行）；`.t-input--composer`；`.t-field` / `__label` / `__hint`；`.t-field-row` | 多行 48dp 起、最高 120dp 自增高（`gallery.js` 参考） |
 | §4.7 开关 | `.t-toggle` + `.is-checked`（`__track` / `__knob`） | 52×32；开：knob 24×24 圆形贴右 4dp top 4dp（accentInk）；关：16×16 距左 8dp（contentVariant）；350ms curveMain，按下 1.06 |
@@ -123,5 +123,5 @@ web/
 
 - 控制台 / 页面错误：0；DOM：7 个手机画框、45 个图标格、50 个 `data-icon` 全部挂载。
 - 交互实测：主题深↔浅、强调色 `#AA00FF` ↔ `#0050EF`、减少动效、确认/危险对话框（开/关 + 结果 Toast）、手动输入抽屉（开/关）、rescan 覆盖层（开/关）、分段控件选择、思维链展开/收起、工具卡展开/收起、聊天输入栏（空禁用 → 输入启用 → 发送追加自己气泡并清空）、Ticket 演示按钮、Switch 开启态几何（knob 24×24 圆形，距右 4px，距上 4px）——全部通过。
-- 布局实测：分段控件竖向居中（容器 44 / 项 36，item 相对容器上下内距各 3px + 1px 边框 = 4px，不再贴顶）；原生滚动条全局隐藏（`* { scrollbar-width: none }` + `*::-webkit-scrollbar { display: none }`，textarea、页面、手机画框均无轨道/箭头，页面 `scrollWidth - clientWidth = 0`）。
+- 布局实测：分段控件竖向居中（容器 44 / 项 36，item 相对容器上下内距各 3px + 1px 边框 = 4px）且项有足够横向 padding（顶栏 `--sm`：124×38 容器、每项 56×30；展台：390×44 容器、每项 124×36；手机画框：342×44 容器、每项 108×36；均 `overflow=0`，不再出现「文字撑满竖向椭圆」）；原生滚动条全局隐藏（`* { scrollbar-width: none }` + `*::-webkit-scrollbar { display: none }`，textarea、页面、手机画框均无轨道/箭头，页面 `scrollWidth - clientWidth = 0`）。
 - 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png`（1280×8747 全页）。
