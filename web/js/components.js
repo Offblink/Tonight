@@ -122,9 +122,16 @@
     if (seg) placeIndicator(seg, animate !== false);
   }
 
-  function mountSegmented(root) {
+  function collect(root, selector) {
     var scope = root && root.querySelectorAll ? root : document;
-    scope.querySelectorAll('.t-segmented').forEach(function (seg) {
+    var out = [];
+    if (scope !== document && scope.matches && scope.matches(selector)) out.push(scope);
+    scope.querySelectorAll(selector).forEach(function (el) { out.push(el); });
+    return out;
+  }
+
+  function mountSegmented(root) {
+    collect(root, '.t-segmented').forEach(function (seg) {
       if (seg.__segBound) {
         placeIndicator(seg, false);
         return;
@@ -266,8 +273,7 @@
   }
 
   function bindSwipeRows(root) {
-    var scope = root && root.querySelectorAll ? root : document;
-    scope.querySelectorAll('.t-swipe-row').forEach(function (row) {
+    collect(root, '.t-swipe-row').forEach(function (row) {
       bindSwipeRow(row);
     });
   }
