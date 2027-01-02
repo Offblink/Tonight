@@ -390,6 +390,17 @@
                   <div class="g-row"><button type="button" class="t-btn t-btn--outline t-btn--sm">重新检测</button></div>
                 </div>
                 <div class="t-section">
+                  <h3 class="t-title-md t-section__title">文件</h3>
+                  <button type="button" class="t-link-row" data-toast="打开：默认地址">
+                    <span class="t-link-row__icon" data-icon="folder" data-icon-size="18"></span>
+                    <span class="t-link-row__text">
+                      <span class="t-body-md t-link-row__title">默认地址</span>
+                      <span class="t-caption t-link-row__sub">桌面</span>
+                    </span>
+                    <span class="t-link-row__arrow">›</span>
+                  </button>
+                </div>
+                <div class="t-section">
                   <h3 class="t-title-md t-section__title">权限</h3>
                   <div class="t-kv-row"><span class="t-caption t-kv-row__label">本地网络</span><span class="t-body-md t-kv-row__value">已允许</span></div>
                 </div>
@@ -516,6 +527,86 @@
           </div>
           <span class="t-caption g-phone-label">启动页 · Splash（双 T → 图标 → InTend）</span>
           <button type="button" class="t-btn t-btn--outline t-btn--sm" data-replay-splash="splashDemo">重播动画</button>
+        </div>
+
+        <!-- 9. 默认地址选择 -->
+        <div class="g-phone-wrap">
+          <div class="g-phone" role="img" aria-label="默认地址选择">
+            <div class="g-phone__status"><span>9:41</span><span class="g-phone__status-icons"><span data-icon="wifi" data-icon-size="14"></span><span data-icon="battery" data-icon-size="16"></span></span></div>
+            <div class="g-phone__body">
+              <div class="t-page-header t-page-header--sub">
+                <button type="button" class="t-page-header__back" data-icon="back" data-icon-size="24" aria-label="返回"></button>
+                <div class="t-page-header__titles">
+                  <h2 class="t-headline t-page-header__title">我的电脑</h2>
+                  <span class="t-body-md t-page-header__sub">192.168.1.8:47658 · 已连接</span>
+                </div>
+              </div>
+              <div class="g-phone__pad">
+                <div class="t-segmented" role="tablist" aria-label="设备页面">
+                  <button type="button" class="t-segmented__item" aria-selected="false">会话</button>
+                  <button type="button" class="t-segmented__item" aria-selected="false">文件</button>
+                  <button type="button" class="t-segmented__item is-selected" aria-selected="true">设置</button>
+                </div>
+              </div>
+              <div class="g-phone__scroll">
+                <div class="t-section">
+                  <h3 class="t-title-md t-section__title">文件</h3>
+                  <div class="t-link-row">
+                    <span class="t-link-row__icon" data-icon="folder" data-icon-size="18"></span>
+                    <span class="t-link-row__text">
+                      <span class="t-body-md t-link-row__title">默认地址</span>
+                      <span class="t-caption t-link-row__sub">桌面</span>
+                    </span>
+                    <span class="t-link-row__arrow">›</span>
+                  </div>
+                </div>
+              </div>
+              <div class="t-sheet is-open g-static-sheet">
+                <div class="t-sheet__backdrop"></div>
+                <div class="t-sheet__panel">
+                  <div class="t-sheet__handle"></div>
+                  <h3 class="t-title-md t-sheet__title">选择默认地址</h3>
+                  <div class="t-sheet__body">
+                    <span class="t-caption t-muted">选择打开「文件」页时默认进入的电脑文件夹</span>
+                    <div class="t-crumbs" aria-label="当前位置">
+                      <button type="button" class="t-crumb">电脑</button>
+                      <span class="t-crumb__sep">›</span>
+                      <button type="button" class="t-crumb">C:</button>
+                      <span class="t-crumb__sep">›</span>
+                      <button type="button" class="t-crumb">Users</button>
+                      <span class="t-crumb__sep">›</span>
+                      <button type="button" class="t-crumb">Blinvo</button>
+                      <span class="t-crumb__sep">›</span>
+                      <button type="button" class="t-crumb is-current">Desktop</button>
+                    </div>
+                    <div class="t-section">
+                      <button type="button" class="t-file-row">
+                        <span class="t-file-row__icon" data-icon="folder" data-icon-size="20"></span>
+                        <span class="t-file-row__text"><span class="t-file-row__name">文档</span></span>
+                        <span class="t-file-row__chev">›</span>
+                      </button>
+                      <button type="button" class="t-file-row">
+                        <span class="t-file-row__icon" data-icon="folder" data-icon-size="20"></span>
+                        <span class="t-file-row__text"><span class="t-file-row__name">截图</span></span>
+                        <span class="t-file-row__chev">›</span>
+                      </button>
+                      <button type="button" class="t-file-row">
+                        <span class="t-file-row__icon" data-icon="folder" data-icon-size="20"></span>
+                        <span class="t-file-row__text"><span class="t-file-row__name">新建文件夹</span></span>
+                        <span class="t-file-row__chev">›</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="t-sheet__actions">
+                    <button type="button" class="t-btn t-btn--text">恢复默认（桌面）</button>
+                    <button type="button" class="t-btn t-btn--text">取消</button>
+                    <button type="button" class="t-btn t-btn--primary">使用此文件夹</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="t-caption g-phone-label">默认地址选择 · 复用目录树（面包屑 + 文件夹行）+ 底部抽屉（恢复默认（桌面） / 取消 / 使用此文件夹）</span>
         </div>
 
       </div>
