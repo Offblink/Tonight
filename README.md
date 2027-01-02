@@ -1,6 +1,6 @@
 # Tonight
 
-**Tender is tonight.** Tender 的 QML 组件库与设计系统 —— M3 Expressive tokens、主题单例、交互层、手绘 glyph、窗口动效原语，以及 84 个可复用 QML 组件。另附一套零构建的 **Web / WebView 端口**（`web/`：HTML / CSS / JS，直接双击或拷进 WebView）。
+**Tender is tonight.** Tender 的 QML 组件库与设计系统 —— M3 Expressive tokens、主题单例、交互层、手绘 glyph、窗口动效原语，以及 84 个可复用 QML 组件。另附 **InTend Web 组件库**（`web/`：按 `InTend/docs/DESIGN.md` 实现的手机端 HTML / CSS / JS 组件与屏幕预览，直接双击或拷进 WebView）。
 
 QML 部分是纯 Qt 6 / QML（无 QtQuick.Controls 依赖），既能独立运行 `Gallery` 组件画廊，也直接作为 [Tender](https://github.com/Offblink/Tender) 的 UI 组件库使用。
 
@@ -8,9 +8,9 @@ QML 部分是纯 Qt 6 / QML（无 QtQuick.Controls 依赖），既能独立运�
 | :---: | :---: |
 | ![Gallery · Dark](docs/screenshots/gallery-dark.png) | ![Gallery · Light](docs/screenshots/gallery-light.png) |
 
-| Web Dark | Web Light |
+| InTend Web Dark | InTend Web Light |
 | :---: | :---: |
-| ![Web Gallery · Dark](docs/screenshots/web-gallery-dark.png) | ![Web Gallery · Light](docs/screenshots/web-gallery-light.png) |
+| ![InTend Web · Dark](docs/screenshots/intend-gallery-dark.png) | ![InTend Web · Light](docs/screenshots/intend-gallery-light.png) |
 
 ## 快速开始
 
@@ -39,27 +39,27 @@ cmake --build build --config Release --parallel 8
 | `--reduced-motion` | 关闭动画（所有 duration 折叠为 1ms） |
 | `--grab <png> [--grab-delay <ms>]` | 把画廊渲染为 PNG 后退出（README 截图由此生成） |
 
-## Web 端口（HTML / WebView）
+## InTend Web 组件库（HTML / WebView）
 
-`web/` 是同一套设计系统的静态 HTML / CSS / JS 实现：零构建、无外部依赖、无图标字体（内嵌 SVG），可直接用浏览器打开或整体拷进 WebView（如 Tender WebView2 / InTend 手机端）。
+`web/` 是 **InTend 手机端**（WebView）的组件实现：按 `InTend/docs/DESIGN.md` §4 组件规范与 §6 页面规格，用同一套 Expressive 令牌（`Expressive.qml`）写的静态 HTML / CSS / JS。零构建、无外部依赖、无图标字体（内嵌 SVG），可直接双击打开或整体拷进 WebView。
 
 ```text
 web/
-├── index.html          # 画廊页面（全部组件预览，直接双击打开）
+├── index.html          # 画廊：7 个 390×844 手机屏幕预览 + InTend 组件展台
 ├── css/
-│   ├── expressive.css  # 设计令牌（Expressive.qml 的 Web 版：颜色/形状/排版/动效/玻璃）
-│   ├── tonight.css     # 组件样式（对应 qml/components/*.qml）
-│   └── gallery.css     # 仅画廊页面的布局（复用组件时不需要）
+│   ├── expressive.css  # 设计令牌（Expressive.qml + DESIGN.md §2：颜色/形状/排版/动效/玻璃）
+│   ├── intend.css      # InTend 组件（DESIGN.md §4：顶栏/分段/卡片/输入/横幅/反馈/Toast/对话框/抽屉/聊天/rescan）
+│   └── gallery.css     # 仅画廊与手机画框的布局（应用不要引入）
 ├── js/
-│   ├── icons.js        # 图标 / FileGlyph / TenderGlyph（内嵌 SVG，挂载 [data-icon]）
-│   └── gallery.js      # 画廊的交互演示（主题/强调色/动效 + 各组件行为参考实现）
-└── README.md           # Web 端口说明、QML ↔ Web 对照表、与 QML 的已知差异
+│   ├── icons.js        # 内嵌 24×24 线性 SVG 图标（TonightIcon.icon / mountIcons）
+│   └── gallery.js      # 画廊交互与组件行为参考接线（主题/强调色/动效、对话框/抽屉/rescan、聊天输入栏等）
+└── README.md           # DESIGN.md §4 → Web 类名对照表、令牌对照、已知差异
 ```
 
-- 直接打开：`web/index.html`（默认深色主题 + 强调色 `#0050EF`，与 `Tonight.exe` 默认一致）。
-- URL 参数对应当前 CLI：`?theme=dark|light`、`?accent=%23AA00FF`、`?motion=reduced`；右上角也可实时切换主题、强调色（含自定义取色）与减少动效。
-- 复用：只引 `css/expressive.css` + `css/tonight.css`，以及可选的 `js/icons.js`；`gallery.css` / `gallery.js` 属于演示页，不要带进应用。
-- 覆盖：全部通用组件（排版…按钮…列表…磁贴…时间轮…月历…对话框…菜单…Tooltip…Select…Toast…折叠预览侧栏），含本次从 Tender 新同步的 `SettingsLinkRow` / `PreviewToggleButton` / `PreviewSidebar`。桌面窗口原语与 Tender 外壳专有卡片（`WindowResizeFrame`、`WindowSnapDrag`、`Start*`、`File*` 等）不提供 Web 版，清单见 `web/README.md`。
+- 直接打开：`web/index.html`（默认跟随系统深浅、无偏好深色；强调色 `#AA00FF` = Tender 出厂 violet）。
+- URL 参数：`?theme=dark|light`、`?accent=%23AA00FF`、`?motion=reduced`；右上角也可实时切换主题、强调色（含自定义取色）与减少动效。
+- 屏幕预览：首页 / 会话列表 / 聊天 / 文件 / 设置 / 下载抽屉 / 令牌失效覆盖层；组件展台覆盖按钮、顶栏、分段、设备卡与设置分组、输入与开关、横幅、反馈、Toast、对话框、抽屉、聊天全套（气泡/思维链/工具卡/票据卡/系统行/live/中转卡/输入栏）、rescan 与图标。
+- 在 InTend 里复用：引 `css/expressive.css` + `css/intend.css` + `js/icons.js`；`gallery.css` / `gallery.js` 仅演示页。逻辑模块与 37 项单测不动，详见 `web/README.md`。
 
 ## 目录结构
 
@@ -73,8 +73,8 @@ Tonight/
 │   ├── ThemeBridge.qml    # 把外壳的 App.darkTheme 等绑定进 TenderTheme
 │   ├── Gallery.qml        # 组件画廊（全部组件预览）
 │   └── components/        # 84 个组件（与 Tender 的 qml/components 逐字节一致）
-├── web/                   # Web / WebView 端口（HTML + CSS + JS 画廊，零构建）
-└── docs/screenshots/      # README 截图（QML 画廊 + Web 画廊）
+├── web/                   # InTend 手机端 Web 组件库（HTML + CSS + JS 画廊，零构建）
+└── docs/screenshots/      # README 截图（QML 画廊 + InTend Web 画廊）
 ```
 
 `qml/` 下的组件库文件是 Tender 仓的只读快照副本（模块 URI 仍为 `Tender`，类型名保留 `Tender*` 前缀），同步时直接覆盖同名文件即可；`src/main.cpp`、`CMakeLists.txt`、README 与截图是本项目独有的独立运行外壳。

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>Tonight · 组件库（Web）</title>
+  <title>InTend · 组件库（Web）· Tonight</title>
   <link rel="stylesheet" href="./css/expressive.css">
-  <link rel="stylesheet" href="./css/tonight.css">
+  <link rel="stylesheet" href="./css/intend.css">
   <link rel="stylesheet" href="./css/gallery.css">
   <script defer src="./js/icons.js"></script>
   <script defer src="./js/gallery.js"></script>
@@ -15,8 +15,8 @@
 <header class="g-top">
   <div class="g-top__inner">
     <div class="g-brand">
-      <span class="t-title-md g-brand__title">Tonight · 组件库</span>
-      <span class="t-caption g-brand__sub">Tender 设计系统的 Web / WebView 端口</span>
+      <span class="t-title-md g-brand__title">Tonight · InTend 组件库</span>
+      <span class="t-caption g-brand__sub">Tender 手机端 / WebView 组件（对应 InTend/docs/DESIGN.md §4）</span>
     </div>
     <div class="g-controls">
       <div class="g-control">
@@ -29,8 +29,8 @@
       <div class="g-control">
         <span class="t-caption g-control__label">强调色</span>
         <div class="g-swatches" role="group" aria-label="强调色">
+          <button type="button" class="g-swatch is-selected" style="--sw:#AA00FF" data-accent="#AA00FF" title="violet · #AA00FF（InTend 默认）" aria-label="violet"></button>
           <button type="button" class="g-swatch" style="--sw:#0050EF" data-accent="#0050EF" title="cobalt · #0050EF" aria-label="cobalt"></button>
-          <button type="button" class="g-swatch" style="--sw:#AA00FF" data-accent="#AA00FF" title="violet · #AA00FF（Tender 出厂默认）" aria-label="violet"></button>
           <button type="button" class="g-swatch" style="--sw:#A20025" data-accent="#A20025" title="crimson · #A20025" aria-label="crimson"></button>
           <button type="button" class="g-swatch" style="--sw:#FA6800" data-accent="#FA6800" title="orange · #FA6800" aria-label="orange"></button>
           <button type="button" class="g-swatch" style="--sw:#008A00" data-accent="#008A00" title="emerald · #008A00" aria-label="emerald"></button>
@@ -38,8 +38,8 @@
           <button type="button" class="g-swatch" style="--sw:#F472D0" data-accent="#F472D0" title="pink · #F472D0" aria-label="pink"></button>
           <button type="button" class="g-swatch" style="--sw:#FFB900" data-accent="#FFB900" title="amber · #FFB900" aria-label="amber"></button>
         </div>
-        <input type="color" class="g-color-picker" id="accentPicker" value="#0050EF" aria-label="自定义强调色">
-        <span class="t-caption g-accent-hex" id="accentHex">#0050EF</span>
+        <input type="color" class="g-color-picker" id="accentPicker" value="#AA00FF" aria-label="自定义强调色">
+        <span class="t-caption g-accent-hex" id="accentHex">#AA00FF</span>
       </div>
       <div class="g-control">
         <span class="t-caption g-control__label">减少动效</span>
@@ -53,255 +53,517 @@
 
 <main class="g-main">
   <header class="g-header">
-    <h1 class="t-headline g-header__title">Tender · 组件库</h1>
-    <p class="t-body-md g-header__sub">Tonight Web —— Expressive tokens + TenderTheme 的 HTML / CSS 实现，可直接用于 WebView 与移动端网页。</p>
-    <p class="t-caption g-header__meta">URL 参数与 Tonight.exe 的 CLI 对应：?theme=dark|light · ?accent=%23AA00FF · ?motion=reduced</p>
+    <h1 class="t-headline g-header__title">InTend · 组件库</h1>
+    <p class="t-body-md g-header__sub">Tender 手机端的 WebView 组件 —— 按 InTend/docs/DESIGN.md 实现：手机屏幕预览 + 组件展台，可直接用于 InTend 的 UI 层重写。</p>
+    <p class="t-caption g-header__meta">默认跟随系统深浅（无偏好深色），强调色 #AA00FF（Tender 出厂 violet，按 WCAG 亮度推导 ink）；URL 参数 ?theme=dark|light · ?accent=%23AA00FF · ?motion=reduced</p>
   </header>
 
   <nav class="g-nav" aria-label="分组">
-    <a href="#s-type">排版</a>
+    <a href="#s-screens">屏幕预览</a>
     <a href="#s-buttons">按钮</a>
-    <a href="#s-selection">选择</a>
-    <a href="#s-inputs">输入</a>
-    <a href="#s-settings">设置</a>
+    <a href="#s-pageheader">顶栏</a>
+    <a href="#s-segmented">分段</a>
     <a href="#s-cards">卡片</a>
+    <a href="#s-inputs">输入</a>
+    <a href="#s-banners">横幅</a>
     <a href="#s-feedback">反馈</a>
-    <a href="#s-lists">列表</a>
-    <a href="#s-tiles">磁贴</a>
-    <a href="#s-time">时间与日历</a>
-    <a href="#s-appbar">应用栏</a>
+    <a href="#s-toast">Toast</a>
+    <a href="#s-dialogs">对话框</a>
+    <a href="#s-sheets">抽屉</a>
+    <a href="#s-chat">聊天</a>
+    <a href="#s-rescan">失效覆盖层</a>
     <a href="#s-icons">图标</a>
-    <a href="#s-overlays">弹层与菜单</a>
-    <a href="#s-preview">预览侧栏</a>
     <a href="#s-notes">说明</a>
   </nav>
 
-  <!-- ==================== Typography ==================== -->
-  <section class="g-section" id="s-type">
-    <p class="t-caption g-label">排版 TenderText · role = Expressive.type.&lt;role&gt;</p>
+  <!-- ==================== 屏幕预览（手机 390×844） ==================== -->
+  <section class="g-section" id="s-screens">
+    <p class="t-caption g-label">屏幕预览 · 390×844 手机画框（全部用下面的组件拼出，对应 DESIGN.md §6 页面规格）</p>
     <div class="g-board">
-      <div class="g-type-grid">
-        <span class="t-caption g-type-name">display · 57/64</span>
-        <span class="t-display g-type-sample">Tonight 组件库</span>
-        <span class="t-caption g-type-name">headline · 32/40</span>
-        <span class="t-headline g-type-sample">Tender · 组件库</span>
-        <span class="t-caption g-type-name">title · 28/36</span>
-        <span class="t-title g-type-sample">标题 Title</span>
-        <span class="t-caption g-type-name">subtitle · 22/28 500</span>
-        <span class="t-subtitle g-type-sample">未打开文件</span>
-        <span class="t-caption g-type-name">titleMedium · 16/24 500</span>
-        <span class="t-title-md g-type-sample">TitleMedium 分组标题</span>
-        <span class="t-caption g-type-name">body · 16/24</span>
-        <span class="t-body g-type-sample">Body — 页面正文、消息、输入框文本。</span>
-        <span class="t-caption g-type-name">bodyMedium · 14/20</span>
-        <span class="t-body-md g-type-sample">BodyMedium — 说明、副标题与行内操作文字。</span>
-        <span class="t-caption g-type-name">caption · 12/16 500</span>
-        <span class="t-caption g-type-sample t-muted">Caption — 元信息、状态与帮助文字。</span>
-        <span class="t-caption g-type-name">labelLarge · 14/20 500</span>
-        <span class="t-label-lg g-type-sample">LabelLarge · 按钮文字</span>
-        <span class="t-caption g-type-name">labelMedium · 12/16 500</span>
-        <span class="t-label-md g-type-sample">LabelMedium · 徽标与标签</span>
+      <div class="g-phones">
+
+        <!-- 1. 首页 -->
+        <div class="g-phone-wrap">
+          <div class="g-phone" role="img" aria-label="首页 · 设备与配对">
+            <div class="g-phone__status"><span>9:41</span><span class="g-phone__status-icons"><span data-icon="wifi" data-icon-size="14"></span><span data-icon="battery" data-icon-size="16"></span></span></div>
+            <div class="g-phone__body">
+              <div class="t-page-header t-page-header--sub">
+                <div class="t-page-header__titles">
+                  <h2 class="t-headline t-page-header__title">InTend</h2>
+                  <span class="t-body-md t-page-header__sub">Tender 手机端</span>
+                </div>
+                <div class="t-page-header__actions"><span class="t-caption t-muted">v0.1.0</span></div>
+              </div>
+              <div class="g-phone__scroll">
+                <button type="button" class="t-btn t-btn--primary t-btn--block"><span data-icon="scan" data-icon-size="18"></span>扫码配对</button>
+                <button type="button" class="t-btn t-btn--text t-btn--block">手动输入地址</button>
+                <div class="g-row" style="justify-content:space-between">
+                  <span class="t-title-md">已配对的电脑</span>
+                  <span class="t-caption t-muted">2 台</span>
+                </div>
+                <div class="g-col" style="gap:10px">
+                  <button type="button" class="t-device-card">
+                    <span class="t-device-card__head"><span class="t-title-md t-device-card__title">我的电脑</span><span class="t-device-card__arrow">›</span></span>
+                    <span class="t-caption t-device-card__meta">192.168.1.8:47658</span>
+                    <span class="t-caption t-device-card__status"><span class="t-status-dot is-online"></span>最近连接 2 分钟前 · 信使已开启</span>
+                  </button>
+                  <button type="button" class="t-device-card">
+                    <span class="t-device-card__head"><span class="t-title-md t-device-card__title">办公室电脑</span><span class="t-device-card__arrow">›</span></span>
+                    <span class="t-caption t-device-card__meta">192.168.1.20:47658</span>
+                    <span class="t-caption t-device-card__status"><span class="t-status-dot is-offline"></span>最近连接 昨天 18:20 · 未检测</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="t-caption g-phone-label">首页 · 设备与配对</span>
+        </div>
+
+        <!-- 2. 会话列表 -->
+        <div class="g-phone-wrap">
+          <div class="g-phone" role="img" aria-label="设备页 · 会话列表">
+            <div class="g-phone__status"><span>9:41</span><span class="g-phone__status-icons"><span data-icon="wifi" data-icon-size="14"></span><span data-icon="battery" data-icon-size="16"></span></span></div>
+            <div class="g-phone__body">
+              <div class="t-page-header t-page-header--sub">
+                <button type="button" class="t-page-header__back" data-icon="back" data-icon-size="24" aria-label="返回"></button>
+                <div class="t-page-header__titles">
+                  <h2 class="t-headline t-page-header__title">我的电脑</h2>
+                  <span class="t-body-md t-page-header__sub">192.168.1.8:47658 · 已连接</span>
+                </div>
+              </div>
+              <div class="g-phone__pad">
+                <div class="t-segmented" role="tablist" aria-label="设备页面">
+                  <button type="button" class="t-segmented__item is-selected" aria-selected="true">会话</button>
+                  <button type="button" class="t-segmented__item" aria-selected="false">文件</button>
+                  <button type="button" class="t-segmented__item" aria-selected="false">设置</button>
+                </div>
+              </div>
+              <div class="g-phone__scroll">
+                <div class="g-row" style="justify-content:space-between">
+                  <span class="t-title-md">会话</span>
+                  <span class="t-btn t-btn--primary t-btn--sm">新建会话</span>
+                </div>
+                <div class="t-session-card is-unread">
+                  <div class="t-session-card__meta">
+                    <span class="t-session-card__unread"><span class="t-bubble__unread"></span><span class="t-caption">2 条未读</span></span>
+                    <span class="t-caption t-muted">3 条消息</span>
+                    <span class="t-caption t-muted">14:32</span>
+                  </div>
+                  <span class="t-session-card__preview">对方信使：好的，我把文件发你</span>
+                </div>
+                <div class="t-session-card">
+                  <div class="t-session-card__meta">
+                    <span class="t-caption t-muted">1 条消息</span>
+                    <span class="t-caption t-muted">昨天 20:10</span>
+                  </div>
+                  <span class="t-session-card__preview">我：帮我整理桌面截图…</span>
+                </div>
+                <div class="t-session-card">
+                  <div class="t-session-card__meta">
+                    <span class="t-caption t-muted">1 条消息</span>
+                    <span class="t-caption t-muted">1 月 1 日</span>
+                  </div>
+                  <span class="t-session-card__preview">我：发一下季度报表</span>
+                </div>
+                <p class="t-caption t-muted" style="margin:4px 2px 0">新会话对对方信使没有历史上下文。</p>
+              </div>
+            </div>
+          </div>
+          <span class="t-caption g-phone-label">设备页 · 会话列表</span>
+        </div>
+
+        <!-- 3. 聊天 -->
+        <div class="g-phone-wrap">
+          <div class="g-phone" role="img" aria-label="聊天页">
+            <div class="g-phone__status"><span>9:41</span><span class="g-phone__status-icons"><span data-icon="wifi" data-icon-size="14"></span><span data-icon="battery" data-icon-size="16"></span></span></div>
+            <div class="g-phone__body">
+              <div class="t-page-header t-page-header--sub">
+                <button type="button" class="t-page-header__back" data-icon="back" data-icon-size="24" aria-label="返回"></button>
+                <div class="t-page-header__titles">
+                  <h2 class="t-headline t-page-header__title">我的电脑</h2>
+                  <span class="t-body-md t-page-header__sub">12 条消息 · 14:32</span>
+                </div>
+                <div class="t-page-header__actions">
+                  <button type="button" class="t-icon-btn t-icon-btn--sm" data-icon="relay" data-icon-size="20" aria-label="请求另一台电脑"></button>
+                </div>
+              </div>
+              <div class="g-phone__chat">
+                <div class="t-chat">
+                  <div class="t-msg t-msg--other">
+                    <div class="t-bubble t-bubble--other">
+                      <div class="t-bubble__meta">
+                        <span class="t-caption t-bubble__unread" style="width:7px;height:7px;border-radius:50%;background:var(--t-error)"></span>
+                        <span class="t-caption t-bubble__sender">对方信使</span>
+                        <span class="t-caption t-bubble__time">14:30</span>
+                      </div>
+                      <div class="t-bubble__body"><p>好的，我把<b>报表</b>发给你。</p></div>
+                      <div class="t-reasoning">
+                        <div class="t-reasoning__head"><span class="t-reasoning__label">思维链</span><span class="t-reasoning__toggle">展开</span></div>
+                        <div class="t-reasoning__body">用户要报表，先确认文件位置，再生成文件卡。</div>
+                      </div>
+                      <div class="t-tool-card">
+                        <div class="t-tool-card__head"><span class="t-tool-card__ok">✓</span><span class="t-tool-card__name">读取文件</span><span class="t-tool-card__op">read</span><span class="t-tool-card__ms">12 ms</span></div>
+                        <span class="t-caption t-tool-card__args">C:\Users\Public\报表.xlsx</span>
+                        <span class="t-caption t-tool-card__result">工作簿：3 个工作表 · 128 行</span>
+                      </div>
+                      <div class="t-ticket-card">
+                        <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
+                        <span class="t-ticket-card__info">
+                          <span class="t-ticket-card__name">报表.xlsx</span>
+                          <span class="t-ticket-card__meta">2.1 MB · 点击下载</span>
+                        </span>
+                        <button type="button" class="t-btn t-btn--primary">下载</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="t-msg t-msg--self">
+                    <div class="t-bubble t-bubble--self">
+                      <div class="t-bubble__meta">
+                        <span class="t-caption t-bubble__sender">我</span>
+                        <span class="t-caption t-bubble__time">14:31</span>
+                      </div>
+                      <div class="t-bubble__body"><p>把 <span class="t-link">C:\Users\Public\报表.xlsx</span> 发我</p></div>
+                    </div>
+                  </div>
+                  <div class="t-system-line">已上传 report.zip</div>
+                  <div class="t-msg t-msg--other">
+                    <div class="t-bubble t-bubble--other t-live-bubble">
+                      <div class="t-bubble__meta">
+                        <span class="t-caption t-bubble__sender">对方信使</span>
+                        <span class="t-caption t-bubble__time">14:33</span>
+                      </div>
+                      <div class="t-live-placeholder">
+                        <span class="t-live-dots"><span></span><span></span><span></span></span>
+                        <span class="t-caption">对方信使正在生成…</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="t-composer g-phone__bar">
+                <div class="t-composer__row">
+                  <div class="t-input t-input--composer"><textarea rows="1" placeholder="输入消息…" aria-label="输入消息"></textarea></div>
+                  <button type="button" class="t-send-btn" disabled aria-label="发送"><span data-icon="send" data-icon-size="20"></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="t-caption g-phone-label">聊天页 · 气泡 / 思维链 / 工具卡 / 票据 / live / 输入栏</span>
+        </div>
+
+        <!-- 4. 文件 -->
+        <div class="g-phone-wrap">
+          <div class="g-phone" role="img" aria-label="文件页">
+            <div class="g-phone__status"><span>9:41</span><span class="g-phone__status-icons"><span data-icon="wifi" data-icon-size="14"></span><span data-icon="battery" data-icon-size="16"></span></span></div>
+            <div class="g-phone__body">
+              <div class="t-page-header t-page-header--sub">
+                <button type="button" class="t-page-header__back" data-icon="back" data-icon-size="24" aria-label="返回"></button>
+                <div class="t-page-header__titles">
+                  <h2 class="t-headline t-page-header__title">我的电脑</h2>
+                  <span class="t-body-md t-page-header__sub">192.168.1.8:47658 · 已连接</span>
+                </div>
+              </div>
+              <div class="g-phone__pad">
+                <div class="t-segmented" role="tablist" aria-label="设备页面">
+                  <button type="button" class="t-segmented__item" aria-selected="false">会话</button>
+                  <button type="button" class="t-segmented__item is-selected" aria-selected="true">文件</button>
+                  <button type="button" class="t-segmented__item" aria-selected="false">设置</button>
+                </div>
+              </div>
+              <div class="g-phone__scroll">
+                <div class="t-section">
+                  <h3 class="t-title-md t-section__title">上传到电脑</h3>
+                  <button type="button" class="t-btn t-btn--primary t-btn--block"><span data-icon="upload" data-icon-size="18"></span>选择文件上传</button>
+                  <span class="t-caption t-muted">文件会保存到电脑的接收目录</span>
+                  <div class="t-upload-card">
+                    <div class="t-upload-card__head">
+                      <span class="t-upload-card__name">report.zip</span>
+                      <span class="t-caption t-upload-card__status">上传中 60%</span>
+                    </div>
+                    <div class="t-progress" style="--value:0.6"><span class="t-progress__fill"></span></div>
+                    <div class="t-upload-card__meta">
+                      <span class="t-caption">已发送 60 / 100 MB</span>
+                      <button type="button" class="t-btn t-btn--text t-btn--xs">取消</button>
+                    </div>
+                  </div>
+                  <div class="t-upload-card">
+                    <div class="t-upload-card__head">
+                      <span class="t-upload-card__name">截图.png</span>
+                      <span class="t-caption t-upload-card__status is-ok">✓ 已存到电脑</span>
+                    </div>
+                    <span class="t-caption t-upload-card__path">C:\Users\Public\Documents\截图.png</span>
+                  </div>
+                  <div class="t-upload-card">
+                    <div class="t-upload-card__head">
+                      <span class="t-upload-card__name">视频.mp4</span>
+                      <span class="t-caption t-upload-card__status is-error">上传失败</span>
+                    </div>
+                    <div class="t-upload-card__meta">
+                      <span class="t-caption">连接中断，已上传的部分会保留</span>
+                      <button type="button" class="t-btn t-btn--outline t-btn--xs">重试</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="t-section">
+                  <h3 class="t-title-md t-section__title">从电脑取文件</h3>
+                  <div class="t-field-row">
+                    <label class="t-input"><input type="text" placeholder="粘贴文件路径，如 C:\…\a.zip" aria-label="从电脑取文件路径"></label>
+                    <button type="button" class="t-btn t-btn--primary">获取</button>
+                  </div>
+                </div>
+                <div class="t-section">
+                  <h3 class="t-title-md t-section__title">最近下载</h3>
+                  <div class="t-file-row">
+                    <span class="t-file-row__icon" data-icon="file" data-icon-size="20"></span>
+                    <span class="t-file-row__text">
+                      <span class="t-file-row__name">报表.xlsx</span>
+                      <span class="t-caption t-file-row__meta">2.1 MB · 今天 14:32</span>
+                    </span>
+                    <button type="button" class="t-btn t-btn--text t-btn--xs t-file-row__action">分享</button>
+                  </div>
+                  <div class="t-file-row">
+                    <span class="t-file-row__icon" data-icon="image" data-icon-size="20"></span>
+                    <span class="t-file-row__text">
+                      <span class="t-file-row__name">截图.png</span>
+                      <span class="t-caption t-file-row__meta">320 KB · 昨天 20:05</span>
+                    </span>
+                    <button type="button" class="t-btn t-btn--text t-btn--xs t-file-row__action">分享</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="t-caption g-phone-label">文件页 · 上传任务 / 直连路径 / 最近下载</span>
+        </div>
+
+        <!-- 5. 设置 -->
+        <div class="g-phone-wrap">
+          <div class="g-phone" role="img" aria-label="设置页">
+            <div class="g-phone__status"><span>9:41</span><span class="g-phone__status-icons"><span data-icon="wifi" data-icon-size="14"></span><span data-icon="battery" data-icon-size="16"></span></span></div>
+            <div class="g-phone__body">
+              <div class="t-page-header t-page-header--sub">
+                <button type="button" class="t-page-header__back" data-icon="back" data-icon-size="24" aria-label="返回"></button>
+                <div class="t-page-header__titles">
+                  <h2 class="t-headline t-page-header__title">我的电脑</h2>
+                  <span class="t-body-md t-page-header__sub">192.168.1.8:47658 · 已连接</span>
+                </div>
+              </div>
+              <div class="g-phone__pad">
+                <div class="t-segmented" role="tablist" aria-label="设备页面">
+                  <button type="button" class="t-segmented__item" aria-selected="false">会话</button>
+                  <button type="button" class="t-segmented__item" aria-selected="false">文件</button>
+                  <button type="button" class="t-segmented__item is-selected" aria-selected="true">设置</button>
+                </div>
+              </div>
+              <div class="g-phone__scroll">
+                <div class="t-section">
+                  <h3 class="t-title-md t-section__title">本机名称</h3>
+                  <div class="t-field-row">
+                    <label class="t-input"><input type="text" value="我的手机" aria-label="手机名称"></label>
+                    <button type="button" class="t-btn t-btn--primary t-btn--sm">保存</button>
+                  </div>
+                  <span class="t-caption t-muted">发给电脑时作为会话里的显示名</span>
+                </div>
+                <div class="t-section">
+                  <h3 class="t-title-md t-section__title">当前电脑</h3>
+                  <div class="t-kv-row"><span class="t-caption t-kv-row__label">电脑名称</span><span class="t-body-md t-kv-row__value">我的电脑</span></div>
+                  <div class="t-kv-row"><span class="t-caption t-kv-row__label">地址</span><span class="t-body-md t-kv-row__value t-mono">192.168.1.8:47658</span></div>
+                  <div class="t-kv-row"><span class="t-caption t-kv-row__label">配对令牌</span><span class="t-body-md t-kv-row__value t-mono">••••c3f9</span></div>
+                  <div class="t-kv-row"><span class="t-caption t-kv-row__label">状态</span><span class="t-body-md t-kv-row__value">已连接 · 信使已开启</span></div>
+                  <div class="t-kv-row"><span class="t-caption t-kv-row__label">最近连接</span><span class="t-body-md t-kv-row__value">2 分钟前</span></div>
+                  <div class="g-row"><button type="button" class="t-btn t-btn--outline t-btn--sm">重新检测</button></div>
+                </div>
+                <div class="t-section">
+                  <h3 class="t-title-md t-section__title">权限</h3>
+                  <div class="t-kv-row"><span class="t-caption t-kv-row__label">本地网络</span><span class="t-body-md t-kv-row__value">已允许</span></div>
+                </div>
+                <div class="t-section">
+                  <h3 class="t-title-md t-section__title">数据</h3>
+                  <button type="button" class="t-link-row">
+                    <span class="t-link-row__icon" data-icon="delete" data-icon-size="18"></span>
+                    <span class="t-link-row__text">
+                      <span class="t-body-md t-link-row__title">清除下载缓存与记录</span>
+                      <span class="t-caption t-link-row__sub">删除手机上的下载文件与未完成的下载</span>
+                    </span>
+                    <span class="t-link-row__arrow">›</span>
+                  </button>
+                  <button type="button" class="t-link-row is-danger">
+                    <span class="t-link-row__icon" data-icon="key" data-icon-size="18"></span>
+                    <span class="t-link-row__text">
+                      <span class="t-body-md t-link-row__title">移除这台电脑的配对</span>
+                      <span class="t-caption t-link-row__sub">需要重新扫码配对</span>
+                    </span>
+                    <span class="t-link-row__arrow">›</span>
+                  </button>
+                </div>
+                <div class="t-section">
+                  <h3 class="t-title-md t-section__title">关于</h3>
+                  <span class="t-body-md">InTend v0.1.0</span>
+                  <span class="t-caption t-muted">Tender 的移动端配套</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="t-caption g-phone-label">设置页 · Section / KV / LinkRow</span>
+        </div>
+
+        <!-- 6. 下载抽屉 -->
+        <div class="g-phone-wrap">
+          <div class="g-phone" role="img" aria-label="下载抽屉">
+            <div class="g-phone__status"><span>9:41</span><span class="g-phone__status-icons"><span data-icon="wifi" data-icon-size="14"></span><span data-icon="battery" data-icon-size="16"></span></span></div>
+            <div class="g-phone__body">
+              <div class="t-page-header t-page-header--sub">
+                <div class="t-page-header__titles">
+                  <h2 class="t-headline t-page-header__title">文件</h2>
+                  <span class="t-body-md t-page-header__sub">我的电脑 · 最近下载</span>
+                </div>
+              </div>
+              <div class="g-phone__scroll">
+                <div class="t-file-row">
+                  <span class="t-file-row__icon" data-icon="file" data-icon-size="20"></span>
+                  <span class="t-file-row__text"><span class="t-file-row__name">报表.xlsx</span><span class="t-caption t-file-row__meta">2.1 MB · 下载中</span></span>
+                </div>
+                <div class="t-file-row">
+                  <span class="t-file-row__icon" data-icon="image" data-icon-size="20"></span>
+                  <span class="t-file-row__text"><span class="t-file-row__name">截图.png</span><span class="t-caption t-file-row__meta">320 KB · 已完成</span></span>
+                  <button type="button" class="t-btn t-btn--text t-btn--xs t-file-row__action">分享</button>
+                </div>
+              </div>
+              <div class="t-sheet is-open g-static-sheet">
+                <div class="t-sheet__backdrop"></div>
+                <div class="t-sheet__panel">
+                  <div class="t-sheet__handle"></div>
+                  <h3 class="t-title-md t-sheet__title">下载文件</h3>
+                  <div class="t-sheet__body">
+                    <div class="t-ticket-card">
+                      <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
+                      <span class="t-ticket-card__info">
+                        <span class="t-ticket-card__name">报表.xlsx</span>
+                        <span class="t-ticket-card__meta">2.1 MB · 可续传</span>
+                      </span>
+                    </div>
+                    <div class="t-progress" style="--value:0.48"><span class="t-progress__fill"></span></div>
+                    <span class="t-caption t-muted">已下载 1.0 / 2.1 MB</span>
+                  </div>
+                  <div class="t-sheet__actions">
+                    <button type="button" class="t-btn t-btn--outline">暂停</button>
+                    <button type="button" class="t-btn t-btn--text">取消</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="t-caption g-phone-label">底部抽屉 · 下载详情（进行中）</span>
+        </div>
+
+        <!-- 7. rescan 覆盖层 -->
+        <div class="g-phone-wrap">
+          <div class="g-phone" role="img" aria-label="配对失效覆盖层">
+            <div class="g-phone__status"><span>9:41</span><span class="g-phone__status-icons"><span data-icon="wifi" data-icon-size="14"></span><span data-icon="battery" data-icon-size="16"></span></span></div>
+            <div class="g-phone__body">
+              <div class="t-page-header t-page-header--sub">
+                <div class="t-page-header__titles">
+                  <h2 class="t-headline t-page-header__title">InTend</h2>
+                  <span class="t-body-md t-page-header__sub">Tender 手机端</span>
+                </div>
+              </div>
+              <div class="g-phone__scroll">
+                <button type="button" class="t-btn t-btn--primary t-btn--block"><span data-icon="scan" data-icon-size="18"></span>扫码配对</button>
+                <button type="button" class="t-btn t-btn--text t-btn--block">手动输入地址</button>
+              </div>
+              <div class="t-rescan is-open g-static-sheet">
+                <div class="t-rescan__backdrop"></div>
+                <div class="t-rescan__card">
+                  <span class="t-rescan__icon" data-icon="lock" data-icon-size="32"></span>
+                  <h3 class="t-subtitle t-rescan__title">配对已失效</h3>
+                  <p class="t-body-md t-rescan__message">这台电脑的配对令牌已更新。请重新扫描电脑上的二维码。</p>
+                  <button type="button" class="t-btn t-btn--primary t-btn--block">重新扫码</button>
+                  <button type="button" class="t-btn t-btn--text t-btn--block">返回设备列表</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span class="t-caption g-phone-label">失效覆盖层 · rescan（401 / 403 unauthorized）</span>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- ==================== Buttons ==================== -->
+  <!-- ==================== 按钮与交互层 ==================== -->
   <section class="g-section" id="s-buttons">
-    <p class="t-caption g-label">按钮 Button / PillButton / IconButton / NavButton</p>
+    <p class="t-caption g-label">按钮与交互层 · Button（DESIGN.md §4.1–4.2，44dp 主按钮 / 36dp 行内 / 28dp 紧凑）</p>
     <div class="g-board">
       <div class="g-row">
-        <button type="button" class="t-btn">标准</button>
         <button type="button" class="t-btn t-btn--primary">主操作</button>
+        <button type="button" class="t-btn">标准</button>
         <button type="button" class="t-btn t-btn--outline">描边</button>
         <button type="button" class="t-btn t-btn--text">文字</button>
         <button type="button" class="t-btn" disabled>禁用</button>
-        <button type="button" class="t-btn t-btn--primary"><span data-icon="send" data-icon-size="16"></span>带图标</button>
+        <button type="button" class="t-btn" disabled><span class="t-spinner"></span>校验中…</button>
+        <button type="button" class="t-btn t-btn--primary"><span data-icon="scan" data-icon-size="18"></span>扫码配对</button>
       </div>
       <div class="g-row">
-        <button type="button" class="t-pill">Pill</button>
-        <button type="button" class="t-pill t-pill--primary">Pill 主</button>
-        <button type="button" class="t-icon-btn" aria-label="主页"><span data-icon="home" data-icon-size="16"></span></button>
-        <button type="button" class="t-icon-btn" aria-label="搜索"><span data-icon="search" data-icon-size="18"></span></button>
-        <button type="button" class="t-icon-btn" aria-label="更多" disabled><span data-icon="more" data-icon-size="16"></span></button>
-        <button type="button" class="t-nav-btn" aria-label="返回">‹</button>
-        <button type="button" class="t-nav-btn" aria-label="前进">›</button>
+        <button type="button" class="t-btn t-btn--primary t-btn--sm">新建会话</button>
+        <button type="button" class="t-btn t-btn--outline t-btn--sm">重新检测</button>
+        <button type="button" class="t-btn t-btn--text t-btn--xs">取消</button>
+        <button type="button" class="t-btn t-btn--outline t-btn--xs">重试</button>
+        <button type="button" class="t-btn t-btn--danger">移除</button>
+        <button type="button" class="t-icon-btn" data-icon="back" data-icon-size="24" aria-label="返回"></button>
+        <button type="button" class="t-icon-btn" data-icon="relay" data-icon-size="22" aria-label="请求另一台电脑"></button>
+        <button type="button" class="t-icon-btn" data-icon="more" data-icon-size="20" aria-label="更多" disabled></button>
       </div>
+      <p class="t-caption g-note">StateLayer：按压 14% / 12% content 叠色，焦点环 2px accent；按下缩放 0.96（90ms OutCubic）。触屏不依赖 hover。</p>
     </div>
   </section>
 
-  <!-- ==================== Selection ==================== -->
-  <section class="g-section" id="s-selection">
-    <p class="t-caption g-label">选择 Chip / SegmentedControl / Checkbox / RadioButton / Toggle</p>
-    <div class="g-board">
-      <div class="g-row">
-        <button type="button" class="t-chip is-selected" data-chip-toggle>全部</button>
-        <button type="button" class="t-chip" data-chip-toggle>视频</button>
-        <button type="button" class="t-chip" data-chip-toggle>图片</button>
-        <div class="t-segmented" role="group" aria-label="分段">
-          <button type="button" class="t-segmented__item is-selected" aria-selected="true">定时提醒</button>
-          <button type="button" class="t-segmented__item" aria-selected="false">随手备忘</button>
-          <button type="button" class="t-segmented__item" aria-selected="false">世界时钟</button>
-        </div>
-      </div>
-      <div class="g-row">
-        <button type="button" class="t-checkbox is-checked" role="checkbox" aria-checked="true">
-          <span class="t-checkbox__box"></span><span>记住选择</span>
-        </button>
-        <button type="button" class="t-checkbox" role="checkbox" aria-checked="false">
-          <span class="t-checkbox__box"></span><span>开机自动启动</span>
-        </button>
-        <span class="g-row" data-radio-group>
-          <button type="button" class="t-radio is-checked" role="radio" aria-checked="true">
-            <span class="t-radio__ring"></span><span>选项一</span>
-          </button>
-          <button type="button" class="t-radio" role="radio" aria-checked="false">
-            <span class="t-radio__ring"></span><span>选项二</span>
-          </button>
-        </span>
-        <button type="button" class="t-toggle is-checked" role="switch" aria-checked="true" aria-label="开关（开）">
-          <span class="t-toggle__track"></span><span class="t-toggle__knob"></span>
-        </button>
-        <button type="button" class="t-toggle" role="switch" aria-checked="false" aria-label="开关（关）">
-          <span class="t-toggle__track"></span><span class="t-toggle__knob"></span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== Inputs ==================== -->
-  <section class="g-section" id="s-inputs">
-    <p class="t-caption g-label">输入与滑块 InputField / SearchBox / Slider / ScrubSlider</p>
-    <div class="g-board">
-      <div class="g-row">
-        <label class="t-input" style="width:220px">
-          <input type="text" placeholder="输入框" aria-label="输入框">
-        </label>
-        <label class="t-search" style="width:280px">
-          <span class="t-search__icon" data-icon="search" data-icon-size="18"></span>
-          <input type="text" placeholder="搜索应用" aria-label="搜索应用">
-        </label>
-        <label class="t-input t-input--area" style="width:320px">
-          <textarea placeholder="多行输入（TextEdit）" aria-label="多行输入"></textarea>
-        </label>
-      </div>
-      <div class="g-row">
-        <div class="t-slider" data-value="0.45" data-output="#sliderOut" style="--v:0.45" aria-label="音量" aria-valuenow="45"></div>
-        <span class="t-caption g-out" id="sliderOut">45%</span>
-        <div class="t-scrub" data-value="0.35" data-output="#scrubOut" style="--v:0.35" aria-label="播放进度" aria-valuenow="35">
-          <span class="t-scrub__track"><span class="t-scrub__fill"></span></span>
-          <span class="t-scrub__mark" style="--m:0.25"></span>
-          <span class="t-scrub__mark" style="--m:0.75"></span>
-          <span class="t-scrub__thumb"></span>
-        </div>
-        <span class="t-caption g-out" id="scrubOut">35%</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== Settings ==================== -->
-  <section class="g-section" id="s-settings">
-    <p class="t-caption g-label">设置组 SettingSection / SettingRow / SettingsLinkRow / PathRow / Divider</p>
-    <div class="g-board">
-      <div class="t-section" style="max-width:680px">
-        <h3 class="t-title-md t-section__title">常规</h3>
-        <div class="t-setting-row t-setting-row--sub">
-          <div class="t-setting-row__text">
-            <span class="t-body-md t-setting-row__label">开机自动启动</span>
-            <span class="t-caption t-setting-row__sub">登录 Windows 后自动运行 Tender</span>
-          </div>
-          <button type="button" class="t-toggle is-checked" role="switch" aria-checked="true" aria-label="开机自动启动">
-            <span class="t-toggle__track"></span><span class="t-toggle__knob"></span>
-          </button>
-        </div>
-        <div class="t-setting-row">
-          <div class="t-setting-row__text">
-            <span class="t-body-md t-setting-row__label">减少动画</span>
-          </div>
-          <button type="button" class="t-toggle" role="switch" aria-checked="false" aria-label="减少动画">
-            <span class="t-toggle__track"></span><span class="t-toggle__knob"></span>
-          </button>
-        </div>
-        <button type="button" class="t-link-row" data-toast="打开：外观与主题">
-          <span class="t-link-row__icon" data-icon="settings" data-icon-size="18"></span>
-          <span class="t-link-row__text">
-            <span class="t-body-md t-link-row__title">外观与主题</span>
-            <span class="t-caption t-link-row__sub">主题模式、强调色与启动行为</span>
-          </span>
-          <span class="t-caption t-link-row__meta">4 项</span>
-          <span class="t-link-row__arrow" aria-hidden="true">›</span>
-        </button>
-        <button type="button" class="t-link-row" data-toast="打开：离开一下">
-          <span class="t-link-row__icon" data-icon="send" data-icon-size="18"></span>
-          <span class="t-link-row__text">
-            <span class="t-body-md t-link-row__title">离开一下（Away）</span>
-            <span class="t-caption t-link-row__sub">模型 API、接收目录与安全选项</span>
-          </span>
-          <span class="t-caption t-link-row__meta">已启用</span>
-          <span class="t-link-row__arrow" aria-hidden="true">›</span>
-        </button>
-        <div class="t-path-row">
-          <div class="t-path-row__text">
-            <span class="t-body-md t-path-row__label">截图保存位置</span>
-            <span class="t-caption t-path-row__value">C:\Users\Public\Pictures\Tender</span>
-          </div>
-          <button type="button" class="t-btn t-btn--outline" data-toast="选择文件夹…">选择…</button>
-        </div>
-      </div>
-      <p class="t-caption g-note">SettingsLinkRow 为 2026-12-28 后在 Tender 新增、本次同步进 Tonight 的组件（设置侧栏模块与搜索结果的通用跳转行）。</p>
-    </div>
-  </section>
-
-  <!-- ==================== Cards / content ==================== -->
-  <section class="g-section" id="s-cards">
-    <p class="t-caption g-label">卡片与内容 GlassPanel / InfoCard / KeyCap / KeyRow / Bullet / KeyValueRow / Breadcrumb / EmptyState</p>
+  <!-- ==================== 顶栏 ==================== -->
+  <section class="g-section" id="s-pageheader">
+    <p class="t-caption g-label">顶栏 · PageHeader（返回圆钮 44dp + headline 32/40 + 副标题 bodyMedium）</p>
     <div class="g-board">
       <div class="g-grid-2">
-        <div class="t-glass-panel">
-          <h3 class="t-title-md t-glass-panel__title">GlassPanel</h3>
-          <p class="t-body-md t-muted" style="margin:0">玻璃 / 表面卡片容器，子项进入内容列。</p>
-          <div class="t-divider"></div>
-          <div class="g-row">
-            <span class="t-keycap">Win</span>
-            <button type="button" class="t-keycap t-keycap--clickable" data-toast="KeyCap 点击">E</button>
-            <span class="t-keycap">Ctrl</span>
-            <span class="t-keycap">V</span>
+        <div class="g-stack" style="max-width:none">
+          <span class="t-caption g-muted">带返回 + 副标题 + 右侧动作（高 76dp）</span>
+          <div style="border:1px solid color-mix(in srgb, var(--t-outline-variant) 50%, transparent); border-radius:20px; overflow:hidden; background:var(--t-surface)">
+            <div class="t-page-header t-page-header--sub">
+              <button type="button" class="t-page-header__back" data-icon="back" data-icon-size="24" aria-label="返回"></button>
+              <div class="t-page-header__titles">
+                <h3 class="t-headline t-page-header__title">我的电脑</h3>
+                <span class="t-body-md t-page-header__sub">192.168.1.8:47658 · 已连接</span>
+              </div>
+              <div class="t-page-header__actions">
+                <button type="button" class="t-icon-btn t-icon-btn--sm" data-icon="relay" data-icon-size="20" aria-label="请求另一台电脑"></button>
+              </div>
+            </div>
+          </div>
+          <span class="t-caption g-muted">无返回（首页，高 60dp）</span>
+          <div style="border:1px solid color-mix(in srgb, var(--t-outline-variant) 50%, transparent); border-radius:20px; overflow:hidden; background:var(--t-surface)">
+            <div class="t-page-header">
+              <div class="t-page-header__titles">
+                <h3 class="t-headline t-page-header__title">InTend</h3>
+                <span class="t-body-md t-page-header__sub">Tender 手机端</span>
+              </div>
+              <div class="t-page-header__actions"><span class="t-caption t-muted">v0.1.0</span></div>
+            </div>
           </div>
         </div>
-        <div class="t-info-card">
-          <h3 class="t-title-md t-info-card__title">快捷键速查</h3>
-          <div class="t-keyrow">
-            <span class="t-keyrow__keys"><span class="t-keycap">Win</span><span class="t-keycap">E</span></span>
-            <span class="t-body-md t-keyrow__desc">打开文件管理器</span>
-          </div>
-          <div class="t-keyrow">
-            <span class="t-keyrow__keys"><span class="t-keycap">Win</span><span class="t-keycap">V</span></span>
-            <span class="t-body-md t-keyrow__desc">剪贴板历史</span>
-          </div>
-          <div class="t-bullet">
-            <span class="t-bullet__dot"></span>
-            <span class="t-body-md t-bullet__text">Bullet 段落：主色圆点 + 换行正文。</span>
-          </div>
-          <div class="t-divider"></div>
-          <div class="t-kv-row"><span class="t-body-md t-kv-row__label">版本</span><span class="t-body-md t-kv-row__value">Tonight 0.1.0 (web)</span></div>
-          <div class="t-kv-row"><span class="t-body-md t-kv-row__label">Qt</span><span class="t-body-md t-kv-row__value t-mono">6.8.3</span></div>
-        </div>
-      </div>
-      <div class="g-row g-row--top">
-        <div class="g-col g-grow" style="min-width:280px">
-          <div class="t-breadcrumb" data-breadcrumb data-path="C:\Users\37549\Desktop\Tender\qml\components" data-output="#breadcrumbOut" data-max-segments="5"></div>
-          <span class="t-caption g-out" id="breadcrumbOut">点击路径段体验 navigate(path)</span>
-        </div>
-        <div class="g-grow" style="min-width:280px">
-          <div class="t-empty">
-            <h3 class="t-subtitle t-empty__title">未打开文件</h3>
-            <p class="t-body-md t-empty__sub">选择一个媒体文件开始播放</p>
-            <div class="t-empty__actions">
-              <button type="button" class="t-empty__action t-empty__action--primary" data-toast="打开文件">
-                <span data-icon="folder" data-icon-size="18"></span>打开文件
-              </button>
-              <button type="button" class="t-empty__action" data-toast="打开文件夹">
-                <span data-icon="folder" data-icon-size="18"></span>打开文件夹
-              </button>
+        <div class="g-stack" style="max-width:none">
+          <span class="t-caption g-muted">滚动后的玻璃顶栏（is-glass：blur 24 + 底边 1px）</span>
+          <div style="border:1px solid color-mix(in srgb, var(--t-outline-variant) 50%, transparent); border-radius:20px; overflow:hidden; background:var(--t-surface)">
+            <div class="t-page-header t-page-header--sub is-glass">
+              <button type="button" class="t-page-header__back" data-icon="back" data-icon-size="24" aria-label="返回"></button>
+              <div class="t-page-header__titles">
+                <h3 class="t-headline t-page-header__title">我的电脑</h3>
+                <span class="t-body-md t-page-header__sub">12 条消息 · 14:32</span>
+              </div>
+              <div class="t-page-header__actions">
+                <button type="button" class="t-icon-btn t-icon-btn--sm" data-icon="relay" data-icon-size="20" aria-label="请求另一台电脑"></button>
+              </div>
+            </div>
+            <div style="padding:14px 16px; display:flex; flex-direction:column; gap:8px">
+              <div class="t-skeleton" style="width:70%;height:14px"></div>
+              <div class="t-skeleton" style="width:92%;height:14px"></div>
+              <div class="t-skeleton" style="width:54%;height:14px"></div>
             </div>
           </div>
         </div>
@@ -309,375 +571,546 @@
     </div>
   </section>
 
-  <!-- ==================== Feedback ==================== -->
+  <!-- ==================== 分段控件 ==================== -->
+  <section class="g-section" id="s-segmented">
+    <p class="t-caption g-label">分段控件 · SegmentedControl（替代桌面侧栏：会话 | 文件 | 设置；高 44，项高 36，等分）</p>
+    <div class="g-board">
+      <div class="t-segmented" data-segmented role="tablist" aria-label="设备页面" style="max-width:390px">
+        <button type="button" class="t-segmented__item is-selected" aria-selected="true">会话</button>
+        <button type="button" class="t-segmented__item" aria-selected="false">文件</button>
+        <button type="button" class="t-segmented__item" aria-selected="false">设置</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 卡片与分组 ==================== -->
+  <section class="g-section" id="s-cards">
+    <p class="t-caption g-label">卡片与分组 · 设备卡 / SettingSection / SettingRow / SettingsLinkRow / KeyValueRow / InfoCard</p>
+    <div class="g-board">
+      <div class="g-grid-2">
+        <div class="g-col">
+          <span class="t-caption g-muted">设备卡（shapeXl 28 · surfaceContainerHigh · 内边距 20）</span>
+          <button type="button" class="t-device-card">
+            <span class="t-device-card__head"><span class="t-title-md t-device-card__title">我的电脑</span><span class="t-status-dot is-online"></span><span class="t-device-card__arrow">›</span></span>
+            <span class="t-caption t-device-card__meta">192.168.1.8:47658</span>
+            <span class="t-caption t-device-card__status"><span class="t-status-dot is-online"></span>最近连接 2 分钟前 · 信使已开启</span>
+          </button>
+          <button type="button" class="t-device-card">
+            <span class="t-device-card__head"><span class="t-title-md t-device-card__title">办公室电脑</span><span class="t-status-dot is-offline"></span><span class="t-device-card__arrow">›</span></span>
+            <span class="t-caption t-device-card__meta">192.168.1.20:47658</span>
+            <span class="t-caption t-device-card__status"><span class="t-status-dot is-offline"></span>最近连接 昨天 18:20 · 未检测</span>
+          </button>
+          <button type="button" class="t-device-card">
+            <span class="t-device-card__head"><span class="t-title-md t-device-card__title">旧笔记本</span><span class="t-status-dot is-error"></span><span class="t-device-card__arrow">›</span></span>
+            <span class="t-caption t-device-card__meta">192.168.1.31:47658</span>
+            <span class="t-caption t-device-card__status"><span class="t-status-dot is-error"></span>配对已失效 · 需要重新扫码</span>
+          </button>
+        </div>
+        <div class="g-col">
+          <span class="t-caption g-muted">SettingSection + SettingRow / SettingsLinkRow</span>
+          <div class="t-section">
+            <h3 class="t-title-md t-section__title">常规</h3>
+            <div class="t-setting-row t-setting-row--sub">
+              <div class="t-setting-row__text">
+                <span class="t-body-md t-setting-row__label">自动重连</span>
+                <span class="t-caption t-setting-row__sub">网络恢复后重新连接电脑</span>
+              </div>
+              <button type="button" class="t-toggle is-checked" role="switch" aria-checked="true" aria-label="自动重连">
+                <span class="t-toggle__track"></span><span class="t-toggle__knob"></span>
+              </button>
+            </div>
+            <div class="t-setting-row">
+              <div class="t-setting-row__text">
+                <span class="t-body-md t-setting-row__label">减少动效</span>
+              </div>
+              <button type="button" class="t-toggle" role="switch" aria-checked="false" aria-label="减少动效">
+                <span class="t-toggle__track"></span><span class="t-toggle__knob"></span>
+              </button>
+            </div>
+            <button type="button" class="t-link-row" data-toast="打开：外观与主题">
+              <span class="t-link-row__icon" data-icon="settings" data-icon-size="18"></span>
+              <span class="t-link-row__text">
+                <span class="t-body-md t-link-row__title">外观与主题</span>
+                <span class="t-caption t-link-row__sub">主题模式、强调色与启动行为</span>
+              </span>
+              <span class="t-caption t-link-row__meta">4 项</span>
+              <span class="t-link-row__arrow">›</span>
+            </button>
+            <button type="button" class="t-link-row" data-toast="打开：离开一下">
+              <span class="t-link-row__icon" data-icon="send" data-icon-size="18"></span>
+              <span class="t-link-row__text">
+                <span class="t-body-md t-link-row__title">离开一下（Away）</span>
+                <span class="t-caption t-link-row__sub">模型 API、接收目录与安全选项</span>
+              </span>
+              <span class="t-caption t-link-row__meta">已启用</span>
+              <span class="t-link-row__arrow">›</span>
+            </button>
+            <div class="t-kv-row"><span class="t-caption t-kv-row__label">版本</span><span class="t-body-md t-kv-row__value">InTend 0.1.0 (web)</span></div>
+            <div class="t-kv-row"><span class="t-caption t-kv-row__label">地址</span><span class="t-body-md t-kv-row__value t-mono">192.168.1.8:47658</span></div>
+          </div>
+          <div class="t-info-card">
+            <h3 class="t-title-md t-info-card__title">InfoCard · 说明块</h3>
+            <p class="t-body-md t-muted" style="margin:0">同 SettingSection 但无条目；正文用 caption / bodyMedium 的 contentVariant。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 输入与开关 ==================== -->
+  <section class="g-section" id="s-inputs">
+    <p class="t-caption g-label">输入与开关 · InputField（48dp · 圆角 16 · 聚焦 1.5px accent）/ Toggle（52×32）</p>
+    <div class="g-board">
+      <div class="g-grid-2">
+        <div class="g-col">
+          <label class="t-input"><input type="text" placeholder="输入框" aria-label="输入框"></label>
+          <div class="t-field">
+            <label class="t-input is-error"><input type="text" value="192.168.1" aria-label="错误示例" aria-invalid="true"></label>
+            <span class="t-caption t-field__hint is-error">地址格式不对。请填写 例如 192.168.1.5:47658 的地址，或完整配对链接。</span>
+          </div>
+          <div class="t-field-row">
+            <label class="t-input"><input type="text" placeholder="192.168.1.5:47658 或完整配对链接" aria-label="地址"></label>
+            <button type="button" class="t-btn t-btn--primary" data-toast="连接中…">连接</button>
+          </div>
+          <label class="t-input t-input--area"><textarea placeholder="多行输入（聊天输入栏同款：48dp 起、最高 120dp、自增高）" aria-label="多行输入"></textarea></label>
+        </div>
+        <div class="g-col">
+          <div class="t-setting-row">
+            <div class="t-setting-row__text"><span class="t-body-md t-setting-row__label">发送前校验文件</span></div>
+            <button type="button" class="t-toggle is-checked" role="switch" aria-checked="true" aria-label="开关（开）">
+              <span class="t-toggle__track"></span><span class="t-toggle__knob"></span>
+            </button>
+          </div>
+          <div class="t-setting-row">
+            <div class="t-setting-row__text"><span class="t-body-md t-setting-row__label">保留已下载的块</span></div>
+            <button type="button" class="t-toggle" role="switch" aria-checked="false" aria-label="开关（关）">
+              <span class="t-toggle__track"></span><span class="t-toggle__knob"></span>
+            </button>
+          </div>
+          <p class="t-caption g-note">开：轨道 accent，滑块 24dp 贴右 4dp（accentInk）；关：滑块 16dp 距左 8dp（contentVariant），深色轨道 surfaceContainerHighest + 2px outline 边。滑块 350ms curveMain，按下 1.06。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 横幅 ==================== -->
+  <section class="g-section" id="s-banners">
+    <p class="t-caption g-label">横幅 · 错误 / 警告（带操作）/ 信息 / 离线条（DESIGN.md §4.8）</p>
+    <div class="g-board">
+      <div class="g-grid-2">
+        <div class="g-col">
+          <div class="t-banner t-banner--error">
+            <span class="t-banner__title">无法连接电脑</span>
+            <span class="t-caption t-banner__body">请确认手机和电脑在同一 Wi-Fi、电脑上的 InTend 已开启。</span>
+          </div>
+          <div class="t-banner t-banner--warning">
+            <span class="t-banner__title">需要本地网络权限</span>
+            <span class="t-caption t-banner__body">用于连接同一 Wi-Fi 下的电脑。</span>
+            <div class="t-banner__actions">
+              <button type="button" class="t-btn t-btn--primary t-btn--sm">允许</button>
+              <button type="button" class="t-btn t-btn--outline t-btn--sm">去系统设置</button>
+            </div>
+          </div>
+        </div>
+        <div class="g-col">
+          <div class="t-banner t-banner--info">
+            <span class="t-banner__title">提示</span>
+            <span class="t-caption t-banner__body">消息会由电脑上的信使处理；电脑不在线时消息会保留在会话里。</span>
+          </div>
+          <div class="t-offline-banner">
+            <span class="t-status-dot"></span>
+            <span class="t-caption">当前没有网络连接</span>
+          </div>
+          <p class="t-caption g-note">离线条：surfaceContainerHigh 胶囊 + error 小圆点 + caption；贴在内容顶部。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 反馈 ==================== -->
   <section class="g-section" id="s-feedback">
-    <p class="t-caption g-label">反馈 ProgressRing5 / ProgressBar / Badge / Skeleton / ToastCard</p>
+    <p class="t-caption g-label">反馈 · ProgressBar / Skeleton / Badge / Chip / EmptyState</p>
     <div class="g-board">
       <div class="g-row">
-        <div class="t-ring5" aria-label="加载中">
-          <span class="t-ring5__dot" style="--i:0"></span>
-          <span class="t-ring5__dot" style="--i:1"></span>
-          <span class="t-ring5__dot" style="--i:2"></span>
-          <span class="t-ring5__dot" style="--i:3"></span>
-          <span class="t-ring5__dot" style="--i:4"></span>
-        </div>
-        <div class="t-progress" style="--value:0.62"><span class="t-progress__fill"></span></div>
-        <div class="t-progress t-progress--indeterminate"><span class="t-progress__fill"></span></div>
+        <div class="t-progress" style="--value:0.62;max-width:220px"><span class="t-progress__fill"></span></div>
+        <div class="t-progress t-progress--indeterminate" style="max-width:220px"><span class="t-progress__fill"></span></div>
         <span class="t-badge">3</span>
-        <div class="t-skeleton" style="width:180px;height:18px"></div>
+        <button type="button" class="t-chip is-selected" data-chip-toggle>全部</button>
+        <button type="button" class="t-chip" data-chip-toggle>图片</button>
+        <button type="button" class="t-chip" data-chip-toggle>文件</button>
+      </div>
+      <div class="g-col" style="max-width:390px">
+        <div class="t-skeleton" style="width:180px;height:16px"></div>
+        <div class="t-skeleton" style="width:100%;height:14px"></div>
+        <div class="t-skeleton" style="width:72%;height:14px"></div>
+      </div>
+      <div class="t-empty" style="padding:24px 0">
+        <h3 class="t-subtitle t-empty__title">还没有配对的电脑</h3>
+        <p class="t-body-md t-empty__sub">在电脑上打开 Tender → 设置 → InTend 手机接入 → 显示二维码。</p>
+        <div class="t-empty__actions">
+          <button type="button" class="t-btn t-btn--primary" data-toast="正在打开扫码…"><span data-icon="scan" data-icon-size="18"></span>扫码配对</button>
+          <button type="button" class="t-btn t-btn--outline">手动输入</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Toast ==================== -->
+  <section class="g-section" id="s-toast">
+    <p class="t-caption g-label">Toast · 底部浮层（48dp 全圆角 · surfaceContainerHighest · 可选内联文字按钮 · 停留 2.2s）</p>
+    <div class="g-board">
+      <div class="g-row">
         <div class="t-toast-card">
-          <span>已复制到剪贴板</span>
+          <span>已复制地址</span>
           <button type="button" class="t-btn t-btn--text" data-toast="已撤销">撤销</button>
         </div>
       </div>
       <div class="g-row">
         <button type="button" class="t-btn t-btn--outline" data-toast="已复制到剪贴板" data-toast-action="撤销">弹出 Toast（带操作）</button>
-        <button type="button" class="t-btn t-btn--outline" data-toast="设置已保存">弹出 Toast</button>
-        <button type="button" class="t-btn t-btn--text" data-toast="连接成功">文字按钮 Toast</button>
+        <button type="button" class="t-btn t-btn--outline" data-toast="已保存手机名称">弹出 Toast</button>
       </div>
     </div>
   </section>
 
-  <!-- ==================== Lists ==================== -->
-  <section class="g-section" id="s-lists">
-    <p class="t-caption g-label">列表行 ListRow</p>
+  <!-- ==================== 对话框 ==================== -->
+  <section class="g-section" id="s-dialogs">
+    <p class="t-caption g-label">对话框 · Dialog / ConfirmDialog（宽 min(360, 100vw-48) · shapeXl · 遮罩 scrim · 入场 Y+12 OutBack）</p>
     <div class="g-board">
-      <div class="g-col" style="max-width:560px">
-        <button type="button" class="t-list-row" data-toast="普通行">
-          <span class="t-list-row__icon" data-icon="file" data-icon-size="20"></span>
-          <span class="t-list-row__text">
-            <span class="t-list-row__title">普通行</span>
-            <span class="t-list-row__sub">15px 正文 + 12px 说明</span>
-          </span>
-        </button>
-        <button type="button" class="t-list-row is-selected" data-toast="选中行">
-          <span class="t-list-row__icon" data-icon="folder" data-icon-size="20"></span>
-          <span class="t-list-row__text">
-            <span class="t-list-row__title">选中行</span>
-            <span class="t-list-row__sub">整行强调色填充</span>
-          </span>
-        </button>
-        <button type="button" class="t-list-row no-divider" data-toast="无分隔线">
-          <span class="t-list-row__text">
-            <span class="t-list-row__title">无分隔线</span>
-            <span class="t-list-row__sub">showDivider: false</span>
-          </span>
-        </button>
+      <div class="g-row">
+        <button type="button" class="t-btn t-btn--outline" data-dialog-open="dlgConfirm">确认对话框（清除缓存）</button>
+        <button type="button" class="t-btn t-btn--outline" data-dialog-open="dlgDanger">危险确认（移除配对）</button>
+        <button type="button" class="t-btn t-btn--outline" data-rescan-open="rescanLive">令牌失效覆盖层</button>
       </div>
+      <p class="t-caption g-note">取消 = 文字按钮 primary；确认 = primary 胶囊；危险操作确认 = error 底 + contentError 字。点击遮罩 / Esc = 取消；rescan 覆盖层遮罩点击不关闭，Esc 等同「返回设备列表」。</p>
     </div>
   </section>
 
-  <!-- ==================== Tiles ==================== -->
-  <section class="g-section" id="s-tiles">
-    <p class="t-caption g-label">磁贴 Tile（小 / 宽 / 大，可翻面 · 点击翻面）</p>
+  <!-- ==================== 底部抽屉 ==================== -->
+  <section class="g-section" id="s-sheets">
+    <p class="t-caption g-label">底部抽屉 · Sheet（顶部圆角 28 · 拖柄 32×4 · 入场 180ms bellEase · 最高 88%）</p>
     <div class="g-board">
-      <div class="g-tile-row">
-        <div class="t-tile t-tile--small" role="button" tabindex="0" aria-label="邮件">
-          <div class="t-tile__inner">
-            <div class="t-tile__face t-tile__face--front">
-              <span class="t-tile__glyph">M</span>
-              <span class="t-tile__badge t-badge">2</span>
-              <span class="t-tile__title">邮件</span>
-              <span class="t-tile__tint"></span>
-            </div>
-          </div>
-        </div>
-        <div class="t-tile t-tile--wide t-tile--flipable" role="button" tabindex="0" aria-label="显示器（点击翻面）" data-flipable>
-          <div class="t-tile__inner">
-            <div class="t-tile__face t-tile__face--front">
-              <span class="t-tile__center">1920 × 1080</span>
-              <span class="t-tile__title">显示器</span>
-              <span class="t-tile__tint"></span>
-            </div>
-            <div class="t-tile__face t-tile__face--back">
-              <span class="t-subtitle">系统</span>
-              <span class="t-body">Windows 11 · Tender</span>
-              <span class="t-tile__tint"></span>
-            </div>
-          </div>
-          <span class="t-tile__flip" aria-hidden="true">⟳</span>
-        </div>
-        <div class="t-tile t-tile--large t-tile--flipable" role="button" tabindex="0" aria-label="时钟（点击翻面）" data-flipable>
-          <div class="t-tile__inner">
-            <div class="t-tile__face t-tile__face--front">
-              <span class="t-tile__center">12:00</span>
-              <span class="t-tile__title">时钟</span>
-              <span class="t-tile__tint"></span>
-            </div>
-            <div class="t-tile__face t-tile__face--back">
-              <span class="t-subtitle">日期</span>
-              <span class="t-body">2026-12-14</span>
-              <span class="t-tile__tint"></span>
-            </div>
-          </div>
-          <span class="t-tile__flip" aria-hidden="true">⟳</span>
-        </div>
-        <div class="t-tile t-tile--small is-selected" role="button" tabindex="0" aria-label="已选中的磁贴">
-          <div class="t-tile__inner">
-            <div class="t-tile__face t-tile__face--front">
-              <span class="t-tile__glyph">♪</span>
-              <span class="t-tile__title">音乐</span>
-              <span class="t-tile__tint"></span>
-            </div>
-          </div>
-        </div>
+      <div class="g-row">
+        <button type="button" class="t-btn t-btn--outline" data-sheet-open="sheetManual">手动输入地址</button>
+        <button type="button" class="t-btn t-btn--outline" data-sheet-open="sheetDownload">下载详情</button>
+        <button type="button" class="t-btn t-btn--outline" data-sheet-open="sheetRelay">请求另一台电脑</button>
       </div>
     </div>
   </section>
 
-  <!-- ==================== Time & calendar ==================== -->
-  <section class="g-section" id="s-time">
-    <p class="t-caption g-label">时间轮与月历 TimeWheel / CalendarMonth</p>
-    <div class="g-board">
-      <div class="g-row g-row--top" style="gap:32px">
-        <div class="g-timewheel-col">
-          <span class="t-caption t-muted">TimeWheel（小时）</span>
-          <div class="t-timewheel" data-timewheel data-values="08,09,10,11,12,13" data-selected="1" data-output="#twHourOut">
-            <div class="t-timewheel__spot"></div>
-            <div class="t-timewheel__list"></div>
-          </div>
-          <span class="t-caption g-out">选中：<span id="twHourOut">09</span></span>
-        </div>
-        <div class="g-timewheel-col">
-          <span class="t-caption t-muted">TimeWheel（分钟）</span>
-          <div class="t-timewheel" data-timewheel data-values="00,15,30,45" data-selected="1" data-output="#twMinOut">
-            <div class="t-timewheel__spot"></div>
-            <div class="t-timewheel__list"></div>
-          </div>
-          <span class="t-caption g-out">选中：<span id="twMinOut">15</span></span>
-        </div>
-        <div class="g-calendar-wrap" data-calendar-scope>
-          <div class="g-calendar-head">
-            <button type="button" class="t-nav-btn" data-calendar-nav="-1" aria-label="上个月">‹</button>
-            <span class="t-title-md g-calendar-head__title">月历</span>
-            <button type="button" class="t-nav-btn" data-calendar-nav="1" aria-label="下个月">›</button>
-          </div>
-          <span class="t-caption t-muted" id="calendarOut"></span>
-          <div class="t-calendar" data-calendar data-output="#calendarOut">
-            <div class="t-calendar__week">
-              <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
-            </div>
-            <div class="t-calendar__grid"></div>
-          </div>
-          <span class="t-caption t-muted">点击选择日期，滚轮切换月份；带标记的日期演示多色圆点与 “+”。</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== AppBar ==================== -->
-  <section class="g-section" id="s-appbar">
-    <p class="t-caption g-label">应用栏 AppBar / PageHeader</p>
-    <div class="g-board">
-      <div class="t-appbar">
-        <div class="t-appbar__action">
-          <button type="button" class="t-appbar__btn" data-toast="打开文件"><span data-icon="folder" data-icon-size="20"></span><span>文件</span></button>
-        </div>
-        <div class="t-appbar__action">
-          <button type="button" class="t-appbar__btn" data-toast="打开设置"><span data-icon="settings" data-icon-size="20"></span><span>设置</span></button>
-        </div>
-        <div class="t-appbar__action">
-          <button type="button" class="t-appbar__btn" data-toast="通知中心"><span data-icon="bell" data-icon-size="20"></span><span>通知</span></button>
-        </div>
-      </div>
-      <div class="g-row" style="gap:16px">
-        <div class="g-col">
-          <span class="t-headline">页面标题</span>
-          <span class="t-body-md t-muted">PageHeader · 副标题（bodyMedium）</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== Icons ==================== -->
-  <section class="g-section" id="s-icons">
-    <p class="t-caption g-label">图标 Icon / FileGlyph / TenderGlyph（内嵌 SVG，无图标字体 / 无网络）</p>
-    <div class="g-board">
-      <p class="t-caption g-note">线性图标集（点击复制名称）</p>
-      <div class="g-icon-grid" id="iconGrid"></div>
-      <div class="t-divider"></div>
-      <p class="t-caption g-note">FileGlyph · 文件类型</p>
-      <div class="g-glyph-row" id="fileGlyphRow"></div>
-      <div class="t-divider"></div>
-      <p class="t-caption g-note">TenderGlyph · 带状态动效（点击切换状态）</p>
-      <div class="g-glyph-row" id="tenderGlyphRow"></div>
-      <div class="g-glyph-state">
-        <button type="button" class="t-chip" data-glyph-toggle="wifi">Wi-Fi 已连接</button>
-        <button type="button" class="t-chip" data-glyph-toggle="mute">音量静音</button>
-        <button type="button" class="t-chip" data-glyph-toggle="charge">亮度旋转</button>
-        <button type="button" class="t-chip" data-glyph-toggle="win">Win 聚焦</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== Overlays ==================== -->
-  <section class="g-section" id="s-overlays">
-    <p class="t-caption g-label">弹层与菜单 PopupSurface / MenuItem / Select / Tooltip / Dialog</p>
+  <!-- ==================== 聊天组件 ==================== -->
+  <section class="g-section" id="s-chat">
+    <p class="t-caption g-label">聊天组件 · 气泡 / Markdown / 思维链 / 工具卡 / 票据卡 / 系统行 / live / 流错误 / 中转卡 / 输入栏（DESIGN.md §4.15）</p>
     <div class="g-board">
       <div class="g-grid-2">
         <div class="g-col">
-          <span class="t-caption t-muted">PopupSurface + MenuItem</span>
-          <div class="t-popup-surface g-popup-demo">
-            <div class="t-menu" role="menu">
-              <button type="button" class="t-menu-item" role="menuitem" data-toast="复制">
-                <span class="t-menu-item__label">复制</span>
-                <span class="t-menu-item__right"><span class="t-menu-item__shortcut">Ctrl+C</span></span>
-              </button>
-              <button type="button" class="t-menu-item is-disabled" role="menuitem" disabled>
-                <span class="t-menu-item__label">粘贴</span>
-                <span class="t-menu-item__right"><span class="t-menu-item__shortcut">Ctrl+V</span></span>
-              </button>
-              <button type="button" class="t-menu-item" role="menuitem" data-toast="重命名">
-                <span class="t-menu-item__label">重命名</span>
-                <span class="t-menu-item__right"><span class="t-menu-item__shortcut">F2</span></span>
-              </button>
-              <div class="t-menu-separator" role="separator"></div>
-              <button type="button" class="t-menu-item is-checked" role="menuitemcheckbox" aria-checked="true" data-toast="显示隐藏文件">
-                <span class="t-menu-item__check">✓</span>
-                <span class="t-menu-item__label">显示隐藏文件</span>
-              </button>
-              <button type="button" class="t-menu-item" role="menuitem" data-toast="排序方式">
-                <span class="t-menu-item__label">排序方式</span>
-                <span class="t-menu-item__right"><span class="t-menu-item__value">名称</span><span class="t-menu-item__arrow">›</span></span>
-              </button>
-              <button type="button" class="t-menu-item" role="menuitem" data-toast="属性">
-                <span class="t-menu-item__label">属性</span>
-                <span class="t-menu-item__right"><span class="t-menu-item__shortcut">Alt+Enter</span></span>
-              </button>
+          <span class="t-caption g-muted">可交互聊天演示（点思维链、点工具卡展开；输入文字后发送按钮启用，发送会追加自己的气泡）</span>
+          <div class="g-chat-demo">
+            <div class="g-chat-demo__scroll">
+              <div class="t-chat" id="chatDemoList">
+                <div class="t-msg t-msg--other">
+                  <div class="t-bubble t-bubble--other">
+                    <div class="t-bubble__meta">
+                      <span class="t-caption t-bubble__unread" style="width:7px;height:7px;border-radius:50%;background:var(--t-error)"></span>
+                      <span class="t-caption t-bubble__sender">对方信使</span>
+                      <span class="t-caption t-bubble__time">14:30</span>
+                    </div>
+                    <div class="t-bubble__body"><p>好的，我把<b>报表</b>发给你。路径：<span class="t-link">C:\Users\Public\报表.xlsx</span></p></div>
+                    <div class="t-reasoning">
+                      <button type="button" class="t-reasoning__head" data-reasoning-toggle>
+                        <span class="t-reasoning__label">思维链</span>
+                        <span class="t-reasoning__toggle" data-reasoning-label>展开</span>
+                      </button>
+                      <div class="t-reasoning__body">用户要季度报表。
+我先在公共文档中找到报表.xlsx，确认存在后调用 send_files 生成票据。</div>
+                    </div>
+                    <div class="t-tool-card">
+                      <div class="t-tool-card__head">
+                        <span class="t-tool-card__ok">✓</span>
+                        <span class="t-tool-card__name">读取文件</span>
+                        <span class="t-tool-card__op">read</span>
+                        <span class="t-tool-card__ms">12 ms</span>
+                      </div>
+                      <span class="t-caption t-tool-card__args">C:\Users\Public\报表.xlsx</span>
+                      <span class="t-caption t-tool-card__result">工作簿：3 个工作表 · 128 行 · 列：季度 / 金额 / 备注；已读取 Q1–Q4 数据，检查表头与金额格式无异常。</span>
+                      <button type="button" class="t-caption t-tool-card__toggle" data-tool-toggle data-tool-label>展开</button>
+                    </div>
+                    <div class="t-ticket-card">
+                      <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
+                      <span class="t-ticket-card__info">
+                        <span class="t-ticket-card__name">报表.xlsx</span>
+                        <span class="t-ticket-card__meta">2.1 MB · 点击下载</span>
+                      </span>
+                      <button type="button" class="t-btn t-btn--primary" data-ticket-download>下载</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="t-msg t-msg--self">
+                  <div class="t-bubble t-bubble--self">
+                    <div class="t-bubble__meta">
+                      <span class="t-caption t-bubble__sender">我</span>
+                      <span class="t-caption t-bubble__time">14:31</span>
+                      <span class="t-caption t-bubble__status">发送中</span>
+                    </div>
+                    <div class="t-bubble__body"><p>把 <span class="t-link">C:\Users\Public\报表.xlsx</span> 发我</p></div>
+                  </div>
+                </div>
+                <div class="t-msg t-msg--self">
+                  <div class="t-bubble t-bubble--self">
+                    <div class="t-bubble__meta">
+                      <span class="t-caption t-bubble__sender">我</span>
+                      <span class="t-caption t-bubble__time">14:32</span>
+                      <span class="t-caption t-bubble__status is-failed">失败</span>
+                    </div>
+                    <div class="t-bubble__body"><p>再发一份 PDF 版本</p></div>
+                    <button type="button" class="t-btn t-btn--outline t-btn--xs t-bubble__retry">重试</button>
+                  </div>
+                </div>
+                <div class="t-system-line">已上传 report.zip</div>
+                <div class="t-msg t-msg--other">
+                  <div class="t-bubble t-bubble--other t-live-bubble">
+                    <div class="t-bubble__meta">
+                      <span class="t-caption t-bubble__sender">对方信使</span>
+                      <span class="t-caption t-bubble__time">14:33</span>
+                    </div>
+                    <div class="t-live-placeholder">
+                      <span class="t-live-dots"><span></span><span></span><span></span></span>
+                      <span class="t-caption">对方信使正在生成…</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="t-stream-error t-caption">
+                  <span>连接中断，正在重试…</span>
+                  <button type="button" class="t-btn t-btn--text t-btn--xs">重试连接</button>
+                </div>
+              </div>
+            </div>
+            <div class="t-composer" data-composer data-chat-target="#chatDemoList">
+              <div class="t-composer__row">
+                <div class="t-input t-input--composer"><textarea rows="1" placeholder="输入消息…" aria-label="输入消息"></textarea></div>
+                <button type="button" class="t-send-btn" data-send disabled aria-label="发送"><span data-icon="send" data-icon-size="20"></span></button>
+              </div>
             </div>
           </div>
         </div>
         <div class="g-col">
-          <span class="t-caption t-muted">Select（自绘下拉）</span>
-          <div class="t-select" id="selectDemo">
-            <button type="button" class="t-select__box" aria-haspopup="listbox" aria-expanded="false">
-              <span class="t-select__label">定时提醒</span>
-              <span class="t-select__arrow" data-icon="chevronDown" data-icon-size="14"></span>
-            </button>
-            <div class="t-select__popup" role="listbox">
-              <button type="button" class="t-select__item is-current" role="option">定时提醒</button>
-              <button type="button" class="t-select__item" role="option">随手备忘</button>
-              <button type="button" class="t-select__item" role="option">倒数计时</button>
-              <button type="button" class="t-select__item" role="option">世界时钟</button>
+          <span class="t-caption g-muted">live 气泡（有累计文本）</span>
+          <div class="t-msg t-msg--other">
+            <div class="t-bubble t-bubble--other t-live-bubble">
+              <div class="t-bubble__meta">
+                <span class="t-caption t-bubble__sender">对方信使</span>
+                <span class="t-caption t-bubble__time">14:33</span>
+              </div>
+              <div class="t-live-text">好的，我来整理一下文件…</div>
+              <div class="t-reasoning is-open">
+                <div class="t-reasoning__head"><span class="t-reasoning__label">思维链</span><span class="t-reasoning__toggle">收起</span></div>
+                <div class="t-reasoning__body">先确认文件列表，再逐个读取。</div>
+              </div>
             </div>
           </div>
-          <span class="t-caption t-muted">Tooltip</span>
-          <div class="t-tooltip-host">
-            <span class="t-tooltip-wrap">
-              <button type="button" class="t-btn t-btn--outline">悬停查看提示</button>
-              <span class="t-tooltip" role="tooltip">
-                <span class="t-tooltip__text">Tender · 文件窗口</span>
-                <span class="t-tooltip__detail">Ctrl+E · 修改于 2 分钟前</span>
-              </span>
-            </span>
-            <span class="t-tooltip-wrap">
-              <button type="button" class="t-icon-btn" aria-label="提示"><span data-icon="info" data-icon-size="18"></span></button>
-              <span class="t-tooltip" role="tooltip">
-                <span class="t-tooltip__text">Tooltip 标题最多三行，超出省略；detail 单行省略。</span>
-              </span>
-            </span>
+          <span class="t-caption g-muted">中转请求卡（进行中 / 失败）</span>
+          <div class="t-relay-card">
+            <div class="t-relay-card__head">
+              <span class="t-relay-card__title">请求另一台电脑 · 办公室电脑</span>
+              <span class="t-caption t-relay-card__status">进行中</span>
+            </div>
+            <div class="t-relay-card__body">把季度报表发给我</div>
+            <div class="t-progress t-progress--indeterminate"><span class="t-progress__fill"></span></div>
           </div>
-          <span class="t-caption t-muted">Dialog / ConfirmDialog</span>
-          <div class="g-row">
-            <button type="button" class="t-btn t-btn--outline" data-dialog-open="dlgConfirm">确认对话框</button>
-            <button type="button" class="t-btn t-btn--outline" data-dialog-open="dlgInfo">普通对话框</button>
+          <div class="t-relay-card">
+            <div class="t-relay-card__head">
+              <span class="t-relay-card__title">请求另一台电脑 · 办公室电脑</span>
+              <span class="t-caption t-relay-card__status is-err">失败</span>
+            </div>
+            <div class="t-relay-card__body">把季度报表发给我</div>
+            <span class="t-relay-card__error">电脑正忙，稍后再试</span>
+          </div>
+          <span class="t-caption g-muted">票据卡（下载中 / 已完成）</span>
+          <div class="g-ticket-variants">
+            <div class="t-ticket-card">
+              <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
+              <span class="t-ticket-card__info">
+                <span class="t-ticket-card__name">季度汇总.xlsx</span>
+                <span class="t-ticket-card__meta">已下载 1.0 / 2.1 MB</span>
+                <div class="t-progress t-ticket-card__progress" style="--value:0.48"><span class="t-progress__fill"></span></div>
+              </span>
+            </div>
+            <div class="t-ticket-card">
+              <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
+              <span class="t-ticket-card__info">
+                <span class="t-ticket-card__name">报表.xlsx</span>
+                <span class="t-ticket-card__meta t-ticket-card__done">✓ 已保存 · 2.1 MB</span>
+              </span>
+              <button type="button" class="t-btn t-btn--text t-btn--sm">分享</button>
+            </div>
+            <div class="t-ticket-card">
+              <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
+              <span class="t-ticket-card__info">
+                <span class="t-ticket-card__name">旧报告.pdf</span>
+                <span class="t-ticket-card__meta">480 KB · 已过期，请让电脑重新发送</span>
+              </span>
+              <button type="button" class="t-btn t-btn--primary" disabled>下载</button>
+            </div>
+          </div>
+          <span class="t-caption g-muted">系统行（多行）与工具卡失败态</span>
+          <div class="t-system-line is-multiline">
+            <span>已上传 报表.zip →</span><span class="t-link">C:\Users\Public\Documents\报表.zip</span>
+          </div>
+          <div class="t-tool-card">
+            <div class="t-tool-card__head">
+              <span class="t-tool-card__fail">✗</span>
+              <span class="t-tool-card__name">写入文件</span>
+              <span class="t-tool-card__op">write</span>
+              <span class="t-tool-card__ms">8 ms</span>
+            </div>
+            <span class="t-caption t-tool-card__args">C:\Windows\System32\config</span>
+            <span class="t-caption t-tool-card__result is-error">没有权限写入这个位置</span>
+            <span class="t-caption t-tool-card__backup">写前备份：C:\Users\Public\备份\config.bak</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== Preview ==================== -->
-  <section class="g-section" id="s-preview">
-    <p class="t-caption g-label">预览 PreviewToggleButton / PreviewSidebar（本次同步的新组件）</p>
+  <!-- ==================== 失效覆盖层 ==================== -->
+  <section class="g-section" id="s-rescan">
+    <p class="t-caption g-label">令牌失效覆盖层 · rescan（仅 401 或 403 code=unauthorized 触发；access_denied 不触发）</p>
     <div class="g-board">
-      <div class="t-preview-demo" data-preview-demo>
-        <div class="t-preview-demo__main">
-          <div class="g-preview-main__toolbar">
-            <button type="button" class="t-preview-toggle is-checked" data-preview-toggle aria-pressed="true">
-              <span data-icon="eye" data-icon-size="16"></span>预览
-            </button>
-            <span class="t-caption t-muted">点击切换右侧预览栏（宽度 0 ↔ 249px）</span>
-          </div>
-          <div class="g-preview-filelist">
-            <div class="g-preview-item is-selected">
-              <span data-icon="file" data-icon-size="18"></span>
-              <span class="t-body-md g-preview-item__name">报表.xlsx</span>
-              <span class="t-caption t-muted">48 KB</span>
-            </div>
-            <div class="g-preview-item">
-              <span data-icon="image" data-icon-size="18"></span>
-              <span class="t-body-md g-preview-item__name">截图.png</span>
-              <span class="t-caption t-muted">320 KB</span>
-            </div>
-            <div class="g-preview-item">
-              <span data-icon="folder" data-icon-size="18"></span>
-              <span class="t-body-md g-preview-item__name">项目文档</span>
-              <span class="t-caption t-muted">文件夹</span>
-            </div>
-          </div>
-          <p class="t-caption t-muted" style="margin-top:auto">主区域锚定预览侧栏左缘；侧栏展开/收起带宽度与内容透明度过渡（350ms / 200ms）。</p>
-        </div>
-        <div class="t-preview-sidebar is-shown">
-          <div class="t-preview-sidebar__divider"></div>
-          <div class="t-preview-sidebar__panel">
-            <div class="t-preview-pane">
-              <span class="t-label-lg t-preview-pane__title">报表.xlsx</span>
-              <span class="t-caption t-preview-pane__meta">XLSX 表格 · 48 KB · 修改于今天 14:20</span>
-              <div class="t-preview-pane__thumb"><span data-icon="image" data-icon-size="28"></span></div>
-              <span class="t-caption t-preview-pane__path">C:\Users\Public\Documents\报表.xlsx</span>
-              <div class="t-preview-pane__text">季度,金额
-Q1,128400
-Q2,156900
-Q3,173200</div>
-            </div>
-          </div>
-        </div>
+      <div class="g-row">
+        <button type="button" class="t-btn t-btn--outline" data-rescan-open="rescanLive">触发 rescan 覆盖层</button>
+        <span class="t-caption g-note">遮罩点击不关闭；「重新扫码」/「返回设备列表」/ Esc 关闭。</span>
       </div>
     </div>
   </section>
 
-  <!-- ==================== Notes ==================== -->
+  <!-- ==================== 图标 ==================== -->
+  <section class="g-section" id="s-icons">
+    <p class="t-caption g-label">图标 · 内嵌 24×24 线性 SVG（线宽 1.75 · 圆端 · currentColor；无图标字体 / 无 CDN）</p>
+    <div class="g-board">
+      <div class="g-icon-grid" id="iconGrid"></div>
+      <p class="t-caption g-note">挂载方式：给元素加 <span class="t-mono">data-icon="send" data-icon-size="20"</span>，由 <span class="t-mono">TonightIcon.mountIcons()</span> 填充内联 SVG。</p>
+    </div>
+  </section>
+
+  <!-- ==================== 说明 ==================== -->
   <section class="g-section" id="s-notes">
     <div class="t-info-card g-footer">
-      <h3 class="t-title-md">关于 Web 端口</h3>
-      <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">纯静态 HTML / CSS / JS，零构建、无外部依赖，可直接双击 `web/index.html` 打开，也可整体拷进 WebView（InTend 手机端 / Tender WebView2）。</span></div>
-      <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">令牌与组件逐项对应 `qml/Expressive.qml`、`qml/TenderTheme.qml` 与 `qml/components/*.qml`；本次同步进 Tonight 的 SettingsLinkRow / PreviewToggleButton / PreviewSidebar 已提供 Web 版本。</span></div>
-      <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">默认深色主题、强调色 #0050EF（与 Tonight.exe 默认一致）；支持 `?theme=`、`?accent=`、`?motion=reduced` 与右上角控件实时切换；强调色上的文字按 WCAG 亮度自动取深 / 浅。</span></div>
-      <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">桌面窗口原语（WindowResizeFrame / WindowSnapDrag / ResizeHandle / ReorderTileGrid / KeyedListSync / HoverReveal）与 Tender 外壳专有卡片（Start* / File* / DesktopIconCard / FacePreview 等）不提供 Web 版——它们依赖原生窗口或 Tender 外壳数据源。</span></div>
-      <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">复用：引入 `web/css/expressive.css` 与 `web/css/tonight.css`，再引入 `web/js/icons.js`（图标/glyph）；不要引入 `gallery.css` / `gallery.js`（仅画廊页面）。</span></div>
+      <h3 class="t-title-md">关于 InTend 组件库（Web）</h3>
+      <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">按 <span class="t-mono">InTend/docs/DESIGN.md</span> §4 组件规范实现：按钮 / 顶栏 / 分段 / 卡片与分组 / 输入与开关 / 横幅 / 反馈 / Toast / 对话框 / 底部抽屉 / 聊天组件 / rescan 覆盖层 / 图标；§6 的 7 个屏幕规格用这些组件拼成手机画框预览。</span></div>
+      <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">令牌与 Tender 同源（<span class="t-mono">Expressive.qml</span>）：<span class="t-mono">css/expressive.css</span>（颜色 / 玻璃 / 形状 / 排版 / 动效）+ <span class="t-mono">css/intend.css</span>（触屏组件，类名 <span class="t-mono">.t-*</span>）。玻璃等 Qt 8 位色已由 <span class="t-mono">#AARRGGBB</span> 换算为 CSS <span class="t-mono">rgba()</span>。</span></div>
+      <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">应用到 InTend：引 <span class="t-mono">css/expressive.css</span> + <span class="t-mono">css/intend.css</span> + <span class="t-mono">js/icons.js</span>，替换旧 <span class="t-mono">css/app.css</span> 的 DOM/样式层；逻辑模块（api / protocol / ndjson / upload / download / storage / platform）与 37 项单测不动。<span class="t-mono">gallery.css</span> / <span class="t-mono">gallery.js</span> 仅演示页，不要带入应用。</span></div>
+      <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">默认跟随系统深浅（无偏好为深色），强调色 <span class="t-mono">#AA00FF</span>（Tender 出厂 violet）；表单 / 弹层 / 聊天等交互的参考接线在 <span class="t-mono">js/gallery.js</span>。</span></div>
     </div>
   </section>
 </main>
 
-<!-- ==================== Dialogs ==================== -->
+<!-- ==================== 对话框（实时） ==================== -->
 <div class="t-dialog" id="dlgConfirm" role="dialog" aria-modal="true" aria-labelledby="dlgConfirmTitle" aria-hidden="true">
   <div class="t-dialog__backdrop"></div>
   <div class="t-dialog__card">
     <div>
-      <h2 class="t-subtitle t-dialog__title" id="dlgConfirmTitle">清空下载列表</h2>
-      <p class="t-body-md t-dialog__message">将移除列表中的 3 条下载记录，电脑上的原文件不受影响。是否继续？</p>
+      <h2 class="t-subtitle t-dialog__title" id="dlgConfirmTitle">清除下载缓存</h2>
+      <p class="t-body-md t-dialog__message">将删除手机上已下载的文件和未完成的下载。电脑上的文件不受影响。</p>
     </div>
     <div class="t-dialog__actions">
       <button type="button" class="t-btn t-btn--text" data-dialog-close>取消</button>
-      <button type="button" class="t-btn t-btn--primary" data-dialog-close data-result="已清空下载列表">清空</button>
+      <button type="button" class="t-btn t-btn--primary" data-dialog-close data-result="已清除下载缓存">清除</button>
     </div>
   </div>
 </div>
 
-<div class="t-dialog" id="dlgInfo" role="dialog" aria-modal="true" aria-labelledby="dlgInfoTitle" aria-hidden="true">
+<div class="t-dialog" id="dlgDanger" role="dialog" aria-modal="true" aria-labelledby="dlgDangerTitle" aria-hidden="true">
   <div class="t-dialog__backdrop"></div>
   <div class="t-dialog__card">
     <div>
-      <h2 class="t-subtitle t-dialog__title" id="dlgInfoTitle">示例对话框</h2>
-      <p class="t-body-md t-dialog__message">Dialog 与 ConfirmDialog 共用同一套外观：圆角 28、surfaceContainerHigh 底、标题 subtitle、正文 bodyMedium、右下角胶囊操作按钮。按 Esc 或点击遮罩关闭。</p>
+      <h2 class="t-subtitle t-dialog__title" id="dlgDangerTitle">移除配对</h2>
+      <p class="t-body-md t-dialog__message">将忘记这台电脑的地址和令牌，需要重新扫码配对。</p>
     </div>
     <div class="t-dialog__actions">
-      <button type="button" class="t-btn t-btn--primary" data-dialog-close data-result="已确认">确定</button>
+      <button type="button" class="t-btn t-btn--text" data-dialog-close>取消</button>
+      <button type="button" class="t-btn t-btn--danger" data-dialog-close data-result="已移除配对">移除</button>
     </div>
   </div>
 </div>
 
-<div class="g-toast-host" id="toastHost" aria-live="polite"></div>
+<div class="t-rescan" id="rescanLive" role="dialog" aria-modal="true" aria-labelledby="rescanLiveTitle" aria-hidden="true">
+  <div class="t-rescan__backdrop"></div>
+  <div class="t-rescan__card">
+    <span class="t-rescan__icon" data-icon="lock" data-icon-size="32"></span>
+    <h2 class="t-subtitle t-rescan__title" id="rescanLiveTitle">配对已失效</h2>
+    <p class="t-body-md t-rescan__message">这台电脑的配对令牌已更新。请重新扫描电脑上的二维码。</p>
+    <button type="button" class="t-btn t-btn--primary t-btn--block" data-dialog-close data-result="正在打开扫码…">重新扫码</button>
+    <button type="button" class="t-btn t-btn--text t-btn--block" data-dialog-close data-result="已返回设备列表">返回设备列表</button>
+  </div>
+</div>
+
+<!-- ==================== 底部抽屉（实时） ==================== -->
+<div class="t-sheet" id="sheetManual" aria-hidden="true">
+  <div class="t-sheet__backdrop"></div>
+  <div class="t-sheet__panel">
+    <div class="t-sheet__handle"></div>
+    <h2 class="t-title-md t-sheet__title">手动输入地址</h2>
+    <div class="t-sheet__body">
+      <span class="t-caption t-muted">填写电脑地址与配对令牌，或粘贴完整配对链接。</span>
+      <div class="t-field">
+        <label class="t-field__label t-caption" for="manualAddr">地址 / 链接</label>
+        <label class="t-input"><input id="manualAddr" type="text" placeholder="192.168.1.5:47658 或完整配对链接" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      </div>
+      <div class="t-field">
+        <label class="t-field__label t-caption" for="manualToken">令牌</label>
+        <label class="t-input"><input id="manualToken" type="text" placeholder="令牌（地址里带 ?t= 时可留空）" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      </div>
+    </div>
+    <div class="t-sheet__actions">
+      <button type="button" class="t-btn t-btn--text" data-dialog-close>取消</button>
+      <button type="button" class="t-btn t-btn--primary" data-dialog-close data-result="正在连接电脑…">连接</button>
+    </div>
+  </div>
+</div>
+
+<div class="t-sheet" id="sheetDownload" aria-hidden="true">
+  <div class="t-sheet__backdrop"></div>
+  <div class="t-sheet__panel">
+    <div class="t-sheet__handle"></div>
+    <h2 class="t-title-md t-sheet__title">下载文件</h2>
+    <div class="t-sheet__body">
+      <div class="t-ticket-card">
+        <span class="t-ticket-card__icon" data-icon="file" data-icon-size="20"></span>
+        <span class="t-ticket-card__info">
+          <span class="t-ticket-card__name">报表.xlsx</span>
+          <span class="t-ticket-card__meta">2.1 MB · 可续传</span>
+        </span>
+      </div>
+      <div class="t-progress" style="--value:0.48"><span class="t-progress__fill"></span></div>
+      <span class="t-caption t-muted">已下载 1.0 / 2.1 MB</span>
+    </div>
+    <div class="t-sheet__actions">
+      <button type="button" class="t-btn t-btn--outline" data-dialog-close data-result="已暂停，可随时继续">暂停</button>
+      <button type="button" class="t-btn t-btn--text" data-dialog-close>取消</button>
+    </div>
+  </div>
+</div>
+
+<div class="t-sheet" id="sheetRelay" aria-hidden="true">
+  <div class="t-sheet__backdrop"></div>
+  <div class="t-sheet__panel">
+    <div class="t-sheet__handle"></div>
+    <h2 class="t-title-md t-sheet__title">请求另一台电脑</h2>
+    <div class="t-sheet__body">
+      <span class="t-caption t-muted">让这台电脑去联系另一台已信任的电脑。</span>
+      <div class="g-row">
+        <button type="button" class="t-chip is-selected" data-chip-toggle>办公室电脑</button>
+        <button type="button" class="t-chip" data-chip-toggle>客厅电脑</button>
+        <button type="button" class="t-chip" data-chip-toggle>我的电脑</button>
+      </div>
+      <label class="t-input t-input--area"><textarea placeholder="例如：把报告发给我" aria-label="请求文本"></textarea></label>
+    </div>
+    <div class="t-sheet__actions">
+      <button type="button" class="t-btn t-btn--text" data-dialog-close>取消</button>
+      <button type="button" class="t-btn t-btn--primary" data-dialog-close data-result="已发送请求">发送请求</button>
+    </div>
+  </div>
+</div>
+
+<div class="t-toast-host" id="toastHost" aria-live="polite"></div>
 </body>
 </html>

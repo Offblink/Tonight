@@ -1,6 +1,7 @@
-/* Tonight · Expressive design tokens (web port of qml/Expressive.qml)
- * Default theme: dark (matches Tonight/Tender defaults). [data-theme="light"] overrides.
- * Accent: --t-accent / --t-accent-ink (default #0050EF / #FFFFFF).
+/* Tonight · Expressive design tokens — InTend mobile port
+ * Source of truth: Expressive.qml + InTend/docs/DESIGN.md §2.
+ * Default theme: dark in :root; [data-theme="light"] overrides; app picks system via JS if desired.
+ * Accent: --t-accent / --t-accent-ink (InTend default: violet #AA00FF / #FFFFFF, Tender factory default).
  * Reduced motion: [data-motion="reduced"] or prefers-reduced-motion -> 1ms durations.
  */
 :root {
@@ -19,8 +20,8 @@
   --t-shape-xxl: 48px;
   --t-shape-full: 9999px;
 
-  /* ---------- Accent ---------- */
-  --t-accent: #0050EF;
+  /* ---------- Accent (InTend default: Tender factory violet) ---------- */
+  --t-accent: #AA00FF;
   --t-accent-ink: #FFFFFF;
 
   /* ---------- Layout grid ---------- */
@@ -145,6 +146,22 @@
   --t-motion-fast-effects: 1ms;
   --t-motion-default-effects: 1ms;
   --t-motion-slow-effects: 1ms;
+  animation-duration: 1ms !important;
+  transition-duration: 1ms !important;
+}
+[data-motion="reduced"] .t-skeleton,
+[data-motion="reduced"] .t-progress--indeterminate .t-progress__fill,
+[data-motion="reduced"] .t-live-dots span,
+[data-motion="reduced"] .t-spinner,
+[data-motion="reduced"] .t-dialog__card,
+[data-motion="reduced"] .t-dialog__backdrop,
+[data-motion="reduced"] .t-sheet__panel,
+[data-motion="reduced"] .t-sheet__backdrop,
+[data-motion="reduced"] .t-rescan__card,
+[data-motion="reduced"] .t-rescan__backdrop,
+[data-motion="reduced"] .t-toast {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -157,8 +174,15 @@
   }
   .t-skeleton,
   .t-progress--indeterminate .t-progress__fill,
-  .t-ring5,
-  .t-ring5__dot {
+  .t-live-dots span,
+  .t-spinner,
+  .t-dialog__card,
+  .t-dialog__backdrop,
+  .t-sheet__panel,
+  .t-sheet__backdrop,
+  .t-rescan__card,
+  .t-rescan__backdrop,
+  .t-toast {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
   }
