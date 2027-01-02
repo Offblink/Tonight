@@ -632,15 +632,13 @@ button:disabled { cursor: default; }
 @keyframes t-splash-t-a {
   0%   { opacity: 0; color: var(--t-accent); transform: translate(-120px, -10px) rotate(-16deg) scale(0.55); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
   10%  { opacity: 1; color: var(--t-accent); transform: translate(-120px, -10px) rotate(-16deg) scale(1.55); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
-  58%  { color: var(--t-accent); animation-timing-function: linear; }
-  74%  { color: var(--t-accent-ink); animation-timing-function: linear; }
+  32%  { color: var(--t-accent-ink); animation-timing-function: linear; }
   100% { opacity: 1; color: var(--t-accent-ink); transform: translate(-14px, -14px) rotate(0deg) scale(1); }
 }
 @keyframes t-splash-t-b {
   0%   { opacity: 0; color: var(--t-accent); transform: translate(120px, 10px) rotate(16deg) scale(0.55); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
   10%  { opacity: 1; color: var(--t-accent); transform: translate(120px, 10px) rotate(16deg) scale(1.55); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
-  58%  { color: var(--t-accent); animation-timing-function: linear; }
-  74%  { color: var(--t-accent-ink); animation-timing-function: linear; }
+  32%  { color: var(--t-accent-ink); animation-timing-function: linear; }
   100% { opacity: 1; color: var(--t-accent-ink); transform: translate(14px, 14px) rotate(0deg) scale(1); }
 }
 @keyframes t-splash-tile {

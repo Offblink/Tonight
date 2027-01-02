@@ -131,7 +131,7 @@ web/
 - `.t-ticket-card { text-align: left }`（整卡作为按钮时内容左对齐）。
 - `.t-skeleton--bubble` / `.t-skeleton--bubble.is-self`（聊天初始加载的左右气泡骨架；反馈展台加了示例）。
 - `.t-page-enter-forward` / `.t-page-enter-back`（DESIGN.md §5 页面转场：160ms bellEase，±18% 宽；reduced-motion 关闭）。
-- `.t-splash*` 启动页组件 + 画廊第 8 个手机画框（2027-01-02，DESIGN.md §6.11：两个 T 动画合成应用图标 → 底部 InTend 字标；基线态=终态，`.is-play` 播动画，`[data-motion="reduced"]` / reduced-motion 不动画；画框下「重播动画」按钮由 `gallery.js` 重启 `.is-play`）。
+- `.t-splash*` 启动页组件 + 画廊第 8 个手机画框（2027-01-02，DESIGN.md §6.11：两个 T 动画合成应用图标 → 底部 InTend 字标；基线态=终态，`.is-play` 播动画，`[data-motion="reduced"]` / reduced-motion 不动画；画框下「重播动画」按钮由 `gallery.js` 重启 `.is-play`；双 T 颜色在飞行前段（10%–32%）由 `accent` 变 `accentInk`，不与同色图标底重合成隐形）。
 
 ## 验证记录（2027-01-02，无头 Chromium，`file://`）
 
