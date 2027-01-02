@@ -97,7 +97,7 @@ web/
 | §4.12 Toast | `.t-toast-card`；浮层宿主 `.t-toast-host` + `.t-toast`（`.is-shown`） | 48dp 全圆角，停留 2.2s，淡入 + 上移 8dp（`gallery.js`） |
 | §4.13 对话框 | `.t-dialog`（`.is-open`）/ `__backdrop` / `__card` / `__title` / `__message` / `__actions` | 宽 `min(360, 100vw-48)`；确认 primary、危险 `.t-btn--danger`；入场 Y+12 OutBack；Esc/遮罩取消 |
 | §4.14 底部抽屉 | `.t-sheet`（`.is-open`）/ `__backdrop` / `__panel` / `__handle` / `__title` / `__body` / `__actions` | 顶部圆角 28、拖柄 32×4、180ms bellEase 进场、最高 88% |
-| §4.15 聊天组件 | `.t-chat` / `.t-msg--self|--other` / `.t-bubble--self|--other`（`__meta` `__sender` `__time` `__status` `__unread` `__body` `__retry`）；`.t-reasoning`（`__head` `__label` `__toggle` `__body`，`.is-open`，`data-reasoning-toggle`；**DOM 顺序置底** = 回答最后一块）；`.t-tool-card`（`__ok/__fail/__name/__op/__ms/__args/__result/__backup/__toggle`，`.is-expanded`，`data-tool-toggle`）；文件卡 `.t-ticket-card`（列：`__main` 行含 `__icon/__info(__name/__meta/__meta.is-error/__done)/__actions` + `__progress` 进度条；状态 idle 下载 / running 进度+取消 / done ✓已保存+分享 / error 重试）；`.t-system-line`（`.is-multiline`）；`.t-live-bubble`（`t-live-dots` 3 点 / `t-live-placeholder` / `t-live-text`）；`.t-stream-error`；`.t-composer`（`__row`）+ `.t-input--composer` + `.t-composer__upload`（输入框右侧上传圆钮）+ `.t-send-btn`；`.t-upload-tray`（输入栏上方临时上传任务区，无持久记录） | 气泡 max-width 82%、圆角 16、内边距 10/12；自己 `primaryContainer` + accent 35% 边，对方 `surfaceContainerHigh` + outlineVariant 50% 边；正文支持 `b/strong/code/pre/ul/ol/a`（聊天内不再把路径做成下载链接：会话下载只经文件卡）；输入栏玻璃底 + blur 24；`.t-relay-card` 已移除（中转请求并入普通对话） |
+| §4.15 聊天组件 | `.t-chat` / `.t-msg--self|--other` / `.t-bubble--self|--other`（`__meta` `__sender` `__time` `__status` `__unread` `__body` `__retry`）；`.t-reasoning`（`__head` `__label` `__toggle` `__body`，`.is-open`，`data-reasoning-toggle`；**DOM 顺序置顶** = 头行之后第一块：头行 → 思维链 → 正文 → 工具卡 → 传输说明 → 文件卡 → 重试；live 气泡同：头行 → 思维链 → 文本/占位 → 工具卡）；`.t-tool-card`（`__ok/__fail/__name/__op/__ms/__args/__result/__backup/__toggle`，`.is-expanded`，`data-tool-toggle`）；文件卡 `.t-ticket-card`（列：`__main` 行含 `__icon/__info(__name/__meta/__meta.is-error/__done)/__actions` + `__progress` 进度条；状态 idle 下载 / running 进度+取消 / done ✓已保存+打开 / error 重试；`.t-ticket-card--upload` = 本地上传凭据，无操作按钮）；Markdown 渲染：`.t-bubble__body` 与 `.t-md` 共用一套排版（h1–h4 / 段落 / 粗体 / 斜体 / 粗斜体 / 删除线 / 行内代码 / 围栏代码块 / 有序·无序·嵌套·任务列表 / 引用块 / 分隔线 / 表格 `.t-md__table-wrap` + `.t-md__table` / http(s) 链接）；`.t-system-line`（`.is-multiline`）；`.t-live-bubble`（`t-live-dots` 3 点 / `t-live-placeholder` / `t-live-text`）；`.t-stream-error`；`.t-composer`（`__row`）+ `.t-input--composer` + `.t-composer__upload`（输入框右侧上传圆钮）+ `.t-send-btn`；`.t-upload-tray`（输入栏上方临时上传任务区，无持久记录） | 气泡 max-width 82%、圆角 16、内边距 10/12；自己 `primaryContainer` + accent 35% 边，对方 `surfaceContainerHigh` + outlineVariant 50% 边；正文支持 Markdown（h1–h4 / 段落 / 粗体 / 斜体 / 粗斜体 / 删除线 / 行内代码 / 围栏代码块 / 有序·无序·嵌套·任务列表 / 引用块 / 分隔线 / 表格 / http(s) 链接）（聊天内不再把路径做成下载链接：会话下载只经文件卡）；输入栏玻璃底 + blur 24；`.t-relay-card` 已移除（中转请求并入普通对话） |
 | §4.16 rescan 覆盖层 | `.t-rescan`（`.is-open`）/ `__backdrop` / `__card` / `__icon` / `__title` / `__message` | 遮罩点击不关闭；Esc = 返回设备列表；401 / 403 unauthorized 时由应用触发 |
 | §6.5 会话卡 / 左滑操作 | `.t-swipe-row` > `__actions`（`.t-swipe-action` / `--favorite` / `--delete`，72dp 三键）+ `__content`；`.t-session-card`（`.is-unread`，`__title-row` / `__title`（单行省略）/ `__star`（收藏标记）/ `__meta` / `__unread` / `__preview`（display:block 单行省略）） | 左滑露出 收藏 / 重命名 / 删除；42% 阈值吸附、同时只开一行、焦点进操作区自动展开、拖动后点击被吞；`TonightUI.bindSwipeRows(root)`；标题与预览都 min-width:0 + overflow hidden，不撑破卡片；未读边框 error 55% |
 | §6.7 目录浏览 / 最近下载 / 输入栏上传 | `.t-crumbs` + `.t-crumb`（`.is-current`）/ `.t-crumb__sep`；`.t-file-row`（`__icon/__text/__name/__meta/__action/__chev`）；`.t-upload-card`（`__head/__name/__status/__meta/__path/__error`，现用于聊天输入栏上方 `.t-upload-tray` 的临时上传任务） | 文件页 = 从电脑取文件（面包屑 + 目录/文件行，取代路径输入框）+ 最近下载；上传并入聊天输入栏（右侧 `.t-composer__upload`），上传记录不持久显示 |
@@ -108,7 +108,7 @@ web/
 
 1. 首页 · 设备与配对（PageHeader 无返回 / 大按钮 / 文字按钮 / 设备卡）
 2. 设备页 · 会话列表（PageHeader 返回 + SegmentedControl droplet 指示条 + 会话卡标题/收藏星/未读态 + 超长标题省略）
-3. 聊天页（气泡 / 工具卡 / 文件卡 / live 气泡 / 思维链置底 / 玻璃输入栏：上传圆钮 + 发送钮）
+3. 聊天页（气泡 / 工具卡 / 文件卡 / 上传文件卡 / live 气泡 / 思维链置顶 / 玻璃输入栏：上传圆钮 + 发送钮）
 4. 文件页（目录浏览：面包屑 + 文件夹/文件行 / 最近下载分享）
 5. 设置页（本机名称 / KeyValueRow / 权限 / 数据 LinkRow / 关于）
 6. 底部抽屉 · 下载详情（遮罩 + 拖柄 + 进度 + 暂停/取消）
@@ -147,7 +147,15 @@ web/
 - **聊天输入栏**：`.t-composer__upload`（输入框右侧 48dp 圆钮）+ `.t-upload-tray`（输入栏上方临时上传任务，复用 `.t-upload-card`）；画廊聊天画框/交互演示同步。
 - **目录浏览**：`.t-crumbs` / `.t-crumb`（`.is-current`）/ `.t-crumb__sep`、`.t-file-row__chev`；文件页画框改为面包屑 + 文件夹/文件行 + 最近下载（移除上传区与路径输入框）。
 - **移除中转请求**：删 `.t-relay-card*`、画廊中转卡示例、抽屉按钮 `sheetRelay` 与 `#sheetRelay` 实体；聊天顶栏 relay 按钮示例换成 `more`。
-- **思维链置底**：画廊聊天气泡/演示与 live 气泡都把 `.t-reasoning` 放到回答最后；路径文字不再作为下载链接（会话下载只经文件卡）。
+- **思维链置底**（⚠️ 第三轮已改回置顶，见下）：画廊聊天气泡/演示与 live 气泡都把 `.t-reasoning` 放到回答最后；路径文字不再作为下载链接（会话下载只经文件卡）。
+
+### 第三轮补件（2027-01-02 深夜，InTend 追加反馈）
+
+- **思维链改回置顶**：画廊手机画框/交互演示/ live 气泡的 `.t-reasoning` 移回 `.t-bubble__meta` 之后（头行 → 思维链 → 正文 → 工具卡 → 文件卡）；文案「思维链置底」→「思维链置顶」。
+- **文件卡完成态「分享」→「打开」**：`done` 状态的按钮文案改为「打开」（`.md` 在应用内用 `.t-md` 渲染，其它用系统应用打开）。
+- **上传文件卡**：`.t-ticket-card--upload`（本地上传凭据：`upload` 图标 + 文件名 + `✓ 已上传到电脑 · 大小`，无操作按钮）；画廊聊天画框加自己气泡里的上传文件卡示例，文件卡变体列补一张。
+- **Markdown 渲染排版**：`.t-bubble__body` 与 `.t-md`（文件阅读器）新增 h1–h4 / 斜体 / 删除线 / 引用块 / 分隔线 / 表格（`__table-wrap` + `.t-md__table`）/ 嵌套列表 / 任务列表（`.t-md__task` + `.t-md__checkbox`）样式；画廊聊天演示右列加「Markdown 渲染」示例气泡。
+- **文档查看器**：`.t-md` 专属排版（14/22、段落 8px 间距、pre 代码块、链接），配合底部抽屉 `.t-sheet` 使用。
 
 ## 验证记录（2027-01-02，无头 Chromium，`file://`）
 
@@ -164,3 +172,11 @@ web/
 - 左滑实测（`#s-sessions` 第一行）：合成 PointerEvent 拖动 -130px 后 `pointerup` → `.is-open`、`transform: translateX(-216px)`、操作区 216px（收藏 / 重命名 / 删除）；在外部 pointerdown 后收回 `translateX(0)`、`.is-open` 移除。
 - 溢出实测：会话列表手机画框 `scrollWidth 374 = clientWidth 374`，三张卡均 342px；超长标题 `scrollWidth > clientWidth`（省略号生效，不撑破卡片）。
 - 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png` 重出（1280×9074）。
+
+### 第三轮验证（2027-01-02 深夜，无头 Chromium，`file://`，`?theme=dark|light&accent=%23AA00FF`）
+
+- 控制台 / 页面错误 0；8 个手机画框；页面 `scrollWidth - clientWidth = 0`。
+- 气泡顺序：手机画框与交互演示的对方气泡子节点 = `t-bubble__meta` → `t-reasoning` → `t-bubble__body` → `t-tool-card` → `t-ticket-card`；右列 live 气泡 = `t-bubble__meta` → `t-reasoning.is-open` → `t-live-text`。
+- 上传文件卡 `.t-ticket-card--upload` ×2（手机画框自己气泡 + 变体列），无按钮；文件卡完成态按钮为「打开」（无「分享」）；页面文案不再出现「思维链置底」。
+- Markdown 示例：`.t-bubble__body` 内 `.t-md__table-wrap > .t-md__table` ×1、`blockquote` ×1、`del` ×1、嵌套 `ul ul` ×1。
+- 截图：`docs/screenshots/intend-gallery-dark.png`、`intend-gallery-light.png` 重出（**1280×9389**）。

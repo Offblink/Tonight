@@ -205,6 +205,10 @@
                         <span class="t-caption t-bubble__sender">对方信使</span>
                         <span class="t-caption t-bubble__time">14:30</span>
                       </div>
+                      <div class="t-reasoning">
+                        <div class="t-reasoning__head"><span class="t-reasoning__label">思维链</span><span class="t-reasoning__toggle">展开</span></div>
+                        <div class="t-reasoning__body">用户要报表，先确认文件位置，再生成文件卡。</div>
+                      </div>
                       <div class="t-bubble__body"><p>好的，我把<b>报表</b>发给你。</p></div>
                       <div class="t-tool-card">
                         <div class="t-tool-card__head"><span class="t-tool-card__ok">✓</span><span class="t-tool-card__name">读取文件</span><span class="t-tool-card__op">read</span><span class="t-tool-card__ms">12 ms</span></div>
@@ -221,10 +225,6 @@
                           <span class="t-ticket-card__actions"><button type="button" class="t-btn t-btn--primary t-btn--sm">下载</button></span>
                         </div>
                       </div>
-                      <div class="t-reasoning">
-                        <div class="t-reasoning__head"><span class="t-reasoning__label">思维链</span><span class="t-reasoning__toggle">展开</span></div>
-                        <div class="t-reasoning__body">用户要报表，先确认文件位置，再生成文件卡。</div>
-                      </div>
                     </div>
                   </div>
                   <div class="t-msg t-msg--self">
@@ -234,6 +234,23 @@
                         <span class="t-caption t-bubble__time">14:31</span>
                       </div>
                       <div class="t-bubble__body"><p>把 C:\Users\Public\报表.xlsx 发我</p></div>
+                    </div>
+                  </div>
+                  <div class="t-msg t-msg--self">
+                    <div class="t-bubble t-bubble--self">
+                      <div class="t-bubble__meta">
+                        <span class="t-caption t-bubble__sender">我</span>
+                        <span class="t-caption t-bubble__time">14:32</span>
+                      </div>
+                      <div class="t-ticket-card t-ticket-card--upload">
+                        <div class="t-ticket-card__main">
+                          <span class="t-ticket-card__icon" data-icon="upload" data-icon-size="20"></span>
+                          <span class="t-ticket-card__info">
+                            <span class="t-ticket-card__name">report.zip</span>
+                            <span class="t-ticket-card__meta t-ticket-card__done">✓ 已上传到电脑 · 12.4 MB</span>
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                   <div class="t-msg t-msg--other">
@@ -259,7 +276,7 @@
               </div>
             </div>
           </div>
-          <span class="t-caption g-phone-label">聊天页 · 气泡 / 工具卡 / 文件卡 / live / 思维链置底 / 输入栏（上传 + 发送）</span>
+          <span class="t-caption g-phone-label">聊天页 · 气泡 / 工具卡 / 文件卡 / 上传文件卡 / live / 思维链置顶 / 输入栏（上传 + 发送）</span>
         </div>
 
         <!-- 4. 文件 -->
@@ -885,7 +902,7 @@
 
   <!-- ==================== 聊天组件 ==================== -->
   <section class="g-section" id="s-chat">
-    <p class="t-caption g-label">聊天组件 · 气泡 / Markdown / 工具卡 / 文件卡 / 思维链（置底）/ 系统行 / live / 流错误 / 输入栏（上传 + 发送）（DESIGN.md §4.15）</p>
+    <p class="t-caption g-label">聊天组件 · 气泡 / Markdown / 工具卡 / 文件卡 / 上传文件卡 / 思维链（置顶）/ 系统行 / live / 流错误 / 输入栏（上传 + 发送）（DESIGN.md §4.15）</p>
     <div class="g-board">
       <div class="g-grid-2">
         <div class="g-col">
@@ -899,6 +916,14 @@
                       <span class="t-caption t-bubble__unread" style="width:7px;height:7px;border-radius:50%;background:var(--t-error)"></span>
                       <span class="t-caption t-bubble__sender">对方信使</span>
                       <span class="t-caption t-bubble__time">14:30</span>
+                    </div>
+                    <div class="t-reasoning">
+                      <button type="button" class="t-reasoning__head" data-reasoning-toggle>
+                        <span class="t-reasoning__label">思维链</span>
+                        <span class="t-reasoning__toggle" data-reasoning-label>展开</span>
+                      </button>
+                      <div class="t-reasoning__body">用户要季度报表。
+我先在公共文档中找到报表.xlsx，确认存在后调用 send_files 生成文件卡。</div>
                     </div>
                     <div class="t-bubble__body"><p>好的，我把<b>报表</b>发给你。路径：C:\Users\Public\报表.xlsx</p><ol><li>核对文件</li><li>发送文件卡</li></ol></div>
                     <div class="t-tool-card">
@@ -923,14 +948,6 @@
                           <button type="button" class="t-btn t-btn--primary t-btn--sm" data-ticket-download>下载</button>
                         </span>
                       </div>
-                    </div>
-                    <div class="t-reasoning">
-                      <button type="button" class="t-reasoning__head" data-reasoning-toggle>
-                        <span class="t-reasoning__label">思维链</span>
-                        <span class="t-reasoning__toggle" data-reasoning-label>展开</span>
-                      </button>
-                      <div class="t-reasoning__body">用户要季度报表。
-我先在公共文档中找到报表.xlsx，确认存在后调用 send_files 生成文件卡。</div>
                     </div>
                   </div>
                 </div>
@@ -1003,14 +1020,14 @@
                 <span class="t-caption t-bubble__sender">对方信使</span>
                 <span class="t-caption t-bubble__time">14:33</span>
               </div>
-              <div class="t-live-text">好的，我来整理一下文件…</div>
               <div class="t-reasoning is-open">
                 <div class="t-reasoning__head"><span class="t-reasoning__label">思维链</span><span class="t-reasoning__toggle">收起</span></div>
                 <div class="t-reasoning__body">先确认文件列表，再逐个读取。</div>
               </div>
+              <div class="t-live-text">好的，我来整理一下文件…</div>
             </div>
           </div>
-          <span class="t-caption g-muted">文件卡（下载中 / 已完成 / 失败）</span>
+          <span class="t-caption g-muted">文件卡（下载中 / 已完成 / 失败 / 本地上传）</span>
           <div class="g-ticket-variants">
             <div class="t-ticket-card">
               <div class="t-ticket-card__main">
@@ -1030,7 +1047,7 @@
                   <span class="t-ticket-card__name">报表.xlsx</span>
                   <span class="t-ticket-card__meta t-ticket-card__done">✓ 已保存 · 2.1 MB</span>
                 </span>
-                <span class="t-ticket-card__actions"><button type="button" class="t-btn t-btn--text t-btn--xs">分享</button></span>
+                <span class="t-ticket-card__actions"><button type="button" class="t-btn t-btn--text t-btn--xs">打开</button></span>
               </div>
             </div>
             <div class="t-ticket-card">
@@ -1041,6 +1058,15 @@
                   <span class="t-ticket-card__meta is-error">文件已过期，请让电脑重新发送</span>
                 </span>
                 <span class="t-ticket-card__actions"><button type="button" class="t-btn t-btn--primary t-btn--sm" disabled>下载</button></span>
+              </div>
+            </div>
+            <div class="t-ticket-card t-ticket-card--upload">
+              <div class="t-ticket-card__main">
+                <span class="t-ticket-card__icon" data-icon="upload" data-icon-size="20"></span>
+                <span class="t-ticket-card__info">
+                  <span class="t-ticket-card__name">report.zip</span>
+                  <span class="t-ticket-card__meta t-ticket-card__done">✓ 已上传到电脑 · 12.4 MB</span>
+                </span>
               </div>
             </div>
           </div>
@@ -1056,6 +1082,21 @@
             <span class="t-caption t-tool-card__args">C:\Windows\System32\config</span>
             <span class="t-caption t-tool-card__result is-error">没有权限写入这个位置</span>
             <span class="t-caption t-tool-card__backup">写前备份：C:\Users\Public\备份\config.bak</span>
+          </div>
+          <span class="t-caption g-muted">Markdown 渲染（标题 / 表格 / 引用 / 行内格式；文件卡打开 .md 用同一套 .t-md 渲染）</span>
+          <div class="t-bubble t-bubble--other">
+            <div class="t-bubble__body">
+              <h2>季度报表摘要</h2>
+              <p><strong>已完成</strong> <em>重点</em> <del>旧数据</del> 与 <code>send_files</code> 调用，详见 <a class="t-link" href="https://example.com" target="_blank" rel="noopener noreferrer">说明</a>。</p>
+              <div class="t-md__table-wrap">
+                <table class="t-md__table">
+                  <thead><tr><th>季度</th><th style="text-align:right">金额</th></tr></thead>
+                  <tbody><tr><td>Q1</td><td style="text-align:right">12.0 万</td></tr><tr><td>Q2</td><td style="text-align:right">15.5 万</td></tr></tbody>
+                </table>
+              </div>
+              <blockquote><p>引用：先确认文件存在再发送。</p></blockquote>
+              <ul><li>核对文件<ul><li>表头与金额格式</li></ul></li><li>发送文件卡</li></ul>
+            </div>
           </div>
         </div>
       </div>
@@ -1086,7 +1127,7 @@
   <section class="g-section" id="s-notes">
     <div class="t-info-card g-footer">
       <h3 class="t-title-md">关于 InTend 组件库（Web）</h3>
-      <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">按 <span class="t-mono">InTend/docs/DESIGN.md</span> §4 组件规范实现：按钮 / 顶栏 / 分段（droplet 指示条）/ 卡片与分组 / 会话卡与左滑操作 / 输入与开关 / 横幅 / 反馈 / Toast / 对话框 / 底部抽屉 / 聊天组件（工具卡 / 文件卡 / 思维链置底）/ 目录浏览 / rescan 覆盖层 / 图标；§6 的屏幕规格用这些组件拼成手机画框预览。</span></div>
+      <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">按 <span class="t-mono">InTend/docs/DESIGN.md</span> §4 组件规范实现：按钮 / 顶栏 / 分段（droplet 指示条）/ 卡片与分组 / 会话卡与左滑操作 / 输入与开关 / 横幅 / 反馈 / Toast / 对话框 / 底部抽屉 / 聊天组件（工具卡 / 文件卡 / 上传文件卡 / 思维链置顶 / Markdown 渲染）/ 目录浏览 / rescan 覆盖层 / 图标；§6 的屏幕规格用这些组件拼成手机画框预览。</span></div>
       <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">令牌与 Tender 同源（<span class="t-mono">Expressive.qml</span>）：<span class="t-mono">css/expressive.css</span>（颜色 / 玻璃 / 形状 / 排版 / 动效）+ <span class="t-mono">css/intend.css</span>（触屏组件，类名 <span class="t-mono">.t-*</span>）。玻璃等 Qt 8 位色已由 <span class="t-mono">#AARRGGBB</span> 换算为 CSS <span class="t-mono">rgba()</span>。</span></div>
       <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">应用到 InTend：引 <span class="t-mono">css/expressive.css</span> + <span class="t-mono">css/intend.css</span> + <span class="t-mono">js/icons.js</span>，替换旧 <span class="t-mono">css/app.css</span> 的 DOM/样式层；逻辑模块（api / protocol / ndjson / upload / download / storage / platform）与 37 项单测不动。<span class="t-mono">gallery.css</span> / <span class="t-mono">gallery.js</span> 仅演示页，不要带入应用。</span></div>
       <div class="t-bullet"><span class="t-bullet__dot"></span><span class="t-body-md t-bullet__text">默认跟随系统深浅（无偏好为深色），强调色 <span class="t-mono">#AA00FF</span>（Tender 出厂 violet）；表单 / 弹层 / 聊天等交互的参考接线在 <span class="t-mono">js/gallery.js</span>。</span></div>
