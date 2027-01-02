@@ -611,22 +611,7 @@ button:disabled { cursor: default; }
 .t-file-row__action { flex: none; }
 .t-file-row__chev { color: var(--t-content-variant); font-size: 20px; line-height: 1; flex: none; }
 
-/* Folder browser breadcrumb (DESIGN.md §6.7): horizontal scroll, current = primary 600. */
-.t-crumbs {
-  display: flex; align-items: center; gap: 2px; width: 100%; min-width: 0;
-  overflow-x: auto; padding: 2px 0; -webkit-overflow-scrolling: touch;
-}
-.t-crumb {
-  display: inline-flex; align-items: center; height: 32px; padding: 0 10px; flex: none;
-  border-radius: var(--t-shape-full); background: transparent; color: var(--t-content-variant);
-  font-family: var(--t-font); font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap;
-  transition: background-color var(--t-motion-fast-effects), color var(--t-motion-fast-effects);
-}
-.t-crumb:active { background: color-mix(in srgb, var(--t-content) 10%, transparent); }
-.t-crumb.is-current { color: var(--t-primary); font-weight: 600; }
-.t-crumb__sep { color: var(--t-content-variant); font-size: 14px; flex: none; opacity: 0.7; }
-
-/* Folder browser navigation bar (DESIGN.md §6.7): back/forward/up + crumbs on one row.
+/* Folder browser navigation bar (DESIGN.md §6.7): back/forward/up + search on one row.
  * Mirrors Tender FileWindow NavButton: 36dp round ›‹↑ glyph buttons, disabled 0.35. */
 .t-dir-toolbar { display: flex; align-items: center; gap: 4px; width: 100%; min-width: 0; }
 .t-dir-nav { display: inline-flex; align-items: center; gap: 2px; flex: none; }
@@ -639,7 +624,7 @@ button:disabled { cursor: default; }
 }
 .t-dir-nav__btn:active { background: color-mix(in srgb, var(--t-content) 10%, transparent); }
 .t-dir-nav__btn:disabled { opacity: 0.35; pointer-events: none; }
-.t-dir-toolbar .t-crumbs { flex: 1 1 auto; width: auto; }
+.t-dir-toolbar .t-search { flex: 1 1 auto; width: auto; }
 
 /* Search box (DESIGN.md §4.6, Tender SearchBox mobile port): pill 40dp, magnifier + input + clear. */
 .t-search {
